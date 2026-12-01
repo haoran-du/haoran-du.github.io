@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Towards an integrated multiscale modeling of the atmospheric flow in urban environments | Haoran Du</title>
+  <title>Note: Towards an integrated multiscale modeling of the atmospheric flow in urban environments | Haoran Du</title>
   <meta name="description" content="A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once.">
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=043b30117432"></script>
   <link rel="canonical" href="https://haoran-du.github.io/note-ac923ae7f8b8d9b8.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Towards an integrated multiscale modeling of the atmospheric flow in urban environments | Haoran Du">
+  <meta property="og:title" content="Note: Towards an integrated multiscale modeling of the atmospheric flow in urban environments | Haoran Du">
   <meta property="og:description" content="A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once.">
   <meta property="og:url" content="https://haoran-du.github.io/note-ac923ae7f8b8d9b8.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=fd4d761dabd4">
+  <link rel="stylesheet" href="style.css?v=589f98448e24">
   <script src="scripts.js?v=249138b86cff" defer></script>
 </head>
 <body data-page="blog">
@@ -45,9 +45,17 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Towards an integrated multiscale modeling of the atmospheric flow in urban environments</h1><dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Quentin Bucquet</dd></div><div><dt>Publication date</dt><dd>2023-12-15</dd></div></dl>
-    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    <div class="note-body"><h2>English</h2>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container blog-post reading-note">
+    <header class="page-heading">
+      <a class="post-back" href="blog.html">← All posts</a>
+      <p class="post-meta">Research note</p>
+      <h1>Note: Towards an integrated multiscale modeling of the atmospheric flow in urban environments</h1>
+      <p class="post-meta">Notes by Haoran Du · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    </header>
+    <div class="post-body note-body">
+    <dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Quentin Bucquet</dd></div><div><dt>Publication date</dt><dd>2023-12-15</dd></div></dl>
+    <aside class="presentation-note note-notice"><p>Personal reading notes and summaries of the cited research. The original work belongs to its authors; consult the source paper for the full findings.</p></aside>
+    <h2>English</h2>
 <h3>Reader’s guide</h3>
 <p>A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once. This thesis compares drag–porosity and obstacle-resolving approaches, asking which above-canopy statistics survive simplification and which within-canopy flows require resolved geometry.</p>
 <h3>Research notes</h3>
@@ -65,8 +73,8 @@
 <p>The result depends on the tested morphology, location and upstream flow; a single mean profile can obscure spatial variability.</p>
 <h3>Related Notes</h3>
 <ul>
-<li><a href="note-ccca83c8448979e3.html">Tian 2019</a> — <strong>Obstacle-resolving versus drag-porosity models:</strong> Both compare drag–porosity with obstacle-resolving methods in their results, distinguishing agreement above the canopy from errors in within-canopy structures and TKE budgets. Tian’s thesis details budget and quadrant-event limitations; Bucquet extends the drag model and combines it with an immersed-boundary method. The linked Tian item is the thesis in this vault, not a separate 2021 journal article.</li>
-<li><a href="note-40853c86426039e8.html">Varghese 2020</a> — <strong>Drag parameterization tested across studies:</strong> Both test whether distributed drag can reproduce turbulence above roughness without resolving every element. Bucquet explicitly compares its results with Varghese and notes that a drag-only canopy cannot recover local recirculation within the canopy. Together they identify where the efficient drag–porosity approximation works and where resolved geometry is needed.</li>
+<li><a href="note-ccca83c8448979e3.html">Note: Tian 2019</a> — <strong>Obstacle-resolving versus drag-porosity models:</strong> Both compare drag–porosity with obstacle-resolving methods in their results, distinguishing agreement above the canopy from errors in within-canopy structures and TKE budgets. Tian’s thesis details budget and quadrant-event limitations; Bucquet extends the drag model and combines it with an immersed-boundary method. The linked Tian item is the thesis in this vault, not a separate 2021 journal article.</li>
+<li><a href="note-40853c86426039e8.html">Note: Varghese 2020</a> — <strong>Drag parameterization tested across studies:</strong> Both test whether distributed drag can reproduce turbulence above roughness without resolving every element. Bucquet explicitly compares its results with Varghese and notes that a drag-only canopy cannot recover local recirculation within the canopy. Together they identify where the efficient drag–porosity approximation works and where resolved geometry is needed.</li>
 </ul>
 <details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
 <h3>读者导读</h3>
@@ -86,8 +94,8 @@
 <p>结论依赖所测试的形态、位置及上游流动；单一平均廓线可能掩盖空间变化。</p>
 <h3>相关文献</h3>
 <ul>
-<li><a href="note-ccca83c8448979e3.html">Tian 2019</a> — <strong>解析障碍物与阻力模型比较：</strong>两篇都在研究结果中比较 drag–porosity 与解析障碍物的方法，区分冠层上方统计量的一致性和冠层内部结构／TKE 预算的偏差。Tian 的论文第5章给出预算和象限事件局限，Bucquet 第3、5章扩展阻力模型及其与 IBM 的组合。这里链接的是库内 Tian 学位论文，不把它误写成另一篇 Tian 2021 期刊论文。（依据 / Evidence：Tian §5.5–5.6（PDF 第145–146页）；Bucquet §3.3、§5.2（PDF 第118、172页）。）</li>
-<li><a href="note-40853c86426039e8.html">Varghese 2020</a> — <strong>阻力参数化的结果互证：</strong>两篇在结果中检验不显式解析全部粗糙元时，体积阻力能否再现上方粗糙壁面湍流。Bucquet 的结论直接对照 Varghese，并指出缺少显式障碍物时仍不能恢复冠层内局地回流；这给出 drag–porosity 模型的适用边界。（依据 / Evidence：Bucquet §3.3（PDF 第118页，正文第83页）；Varghese §8（PDF 第18–19页）。）</li>
+<li><a href="note-ccca83c8448979e3.html">Note: Tian 2019</a> — <strong>解析障碍物与阻力模型比较：</strong>两篇都在研究结果中比较 drag–porosity 与解析障碍物的方法，区分冠层上方统计量的一致性和冠层内部结构／TKE 预算的偏差。Tian 的论文第5章给出预算和象限事件局限，Bucquet 第3、5章扩展阻力模型及其与 IBM 的组合。这里链接的是库内 Tian 学位论文，不把它误写成另一篇 Tian 2021 期刊论文。（依据 / Evidence：Tian §5.5–5.6（PDF 第145–146页）；Bucquet §3.3、§5.2（PDF 第118、172页）。）</li>
+<li><a href="note-40853c86426039e8.html">Note: Varghese 2020</a> — <strong>阻力参数化的结果互证：</strong>两篇在结果中检验不显式解析全部粗糙元时，体积阻力能否再现上方粗糙壁面湍流。Bucquet 的结论直接对照 Varghese，并指出缺少显式障碍物时仍不能恢复冠层内局地回流；这给出 drag–porosity 模型的适用边界。（依据 / Evidence：Bucquet §3.3（PDF 第118页，正文第83页）；Varghese §8（PDF 第18–19页）。）</li>
 </ul>
 <hr />
 <h2>Original research notes</h2>

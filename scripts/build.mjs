@@ -59,13 +59,13 @@ for (const hub of hubs) {
 }
 const entries = [
   ...posts.map(p => ({...p, url: `blog-${p.slug}.html`, search: [p.title, p.summary, p.author].join(' ')})),
-  ...researchNotes.map(n => ({title:n.title, summary:n.summary_en || n.summary, category:'Research note', url:n.url, node:n.id,
+  ...researchNotes.map(n => ({title:n.title, date:n.modified, updated:true, summary:n.summary_en || n.summary, category:'Research note', url:n.url, node:n.id,
     search:[n.title,n.label,n.authors,n.summary,n.summary_en,...n.tags].join(' '), groups:[...memberships.get(n.id)].join(' ')}))
 ];
 const categoryCounts = new Map([...postCategories].map(([key]) => [key, entries.filter(e => e.category === key).length]));
 const postFilters = [...postCategories].map(([value, label]) => `<option value="${escape(value)}">${escape(label)} (${categoryCounts.get(value)})</option>`).join('\n');
 const postList = entries.map(entry => `<article class="blog-entry" data-category="${escape(entry.category)}" data-search="${escape(entry.search)}" data-groups="${entry.groups || ''}"${entry.node ? ` data-node="${entry.node}"` : ''}>
-  <div class="post-meta"><span>${escape(postCategories.get(entry.category) || entry.category)}</span>${entry.date ? `<time datetime="${escape(entry.date)}">${dateLabel(entry.date)}</time>` : '<span>Working note</span>'}</div>
+  <div class="post-meta"><span>${escape(postCategories.get(entry.category) || entry.category)}</span>${entry.date ? `<time datetime="${escape(entry.date)}">${entry.updated ? 'Updated ' : ''}${dateLabel(entry.date)}</time>` : '<span>Working note</span>'}</div>
   <div><h3><a href="${entry.url}">${escape(entry.title)}</a></h3><p>${escape(entry.summary)}</p></div>
 </article>`).join('\n');
 const newsDate = date => new Intl.DateTimeFormat('en-US', {month:'short', ...(date.length === 10 ? {day:'numeric'} : {}), year:'numeric', timeZone:'UTC'}).format(new Date(`${date.length === 7 ? date + '-01' : date}T00:00:00Z`));
@@ -142,9 +142,17 @@ for (const note of knowledge.nodes) {
     return `<div><dt>${escape(label)}</dt><dd>${content}</dd></div>`;
   }).join('');
   await buildPage({ id: 'blog', file: note.url, title: `${note.title} | ${config.name}`, description: note.summary_en || note.summary || note.title },
-    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>${metadata ? `<dl class="note-metadata" aria-label="Paper details">${metadata}</dl>` : ''}
-    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    <div class="note-body">${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}</div>
+    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container blog-post reading-note">
+    <header class="page-heading">
+      <a class="post-back" href="blog.html">← All posts</a>
+      <p class="post-meta">${note.kind === 'paper' ? 'Research note' : 'Research topic'}</p>
+      <h1>${escape(note.title)}</h1>
+      <p class="post-meta">Notes by ${escape(config.name)} · Updated <time datetime="${note.modified}">${dateLabel(note.modified)}</time></p>
+    </header>
+    <div class="post-body note-body">
+    ${metadata ? `<dl class="note-metadata" aria-label="Paper details">${metadata}</dl>` : ''}
+    <aside class="presentation-note note-notice"><p>Personal reading notes and summaries of the cited research. The original work belongs to its authors; consult the source paper for the full findings.</p></aside>
+    ${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}</div>
     </article>`);
 }
 // Keep existing bookmarks useful after a page is consolidated.

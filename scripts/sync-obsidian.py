@@ -2,6 +2,8 @@
 """Export only Knowledge Planet and Zotero notes; never export the whole vault."""
 import argparse, hashlib, html, json, re
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import markdown
 import yaml
 
@@ -9,7 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 TOPIC_LABELS = json.loads((ROOT / 'scripts/topic-labels.json').read_text(encoding='utf-8'))
 WIKI = re.compile(r'!?\[\[([^\]]+)\]\]')
 
-def export(vault):
+def export(vault, initial_date=None):
+    output = ROOT / "assets/knowledge.json"
+    previous = {n["id"]: n for n in json.loads(output.read_text())["nodes"]} if output.exists() else {}
+    initial_date = initial_date or datetime.now(ZoneInfo("America/Toronto")).date().isoformat()
     paths = [vault / '01-Diary/知识星球.md']
     paths += sorted((vault / '01-Diary/知识星球').glob('*.md'))
     paths += sorted((vault / '02-Reading/4-zoteronotes').glob('*.md'))
@@ -40,6 +45,18 @@ def export(vault):
                     if value:
                         record['metadata'][field] = value
             record['body'] = re.sub(r'^(?:Authors|DOI|Publication|Date):[^\n]*\n?', '', body, flags=re.M)
+        source_hash = hashlib.sha256(raw.encode()).hexdigest()
+        old = previous.get(identifier, {})
+        if old.get('sourceHash') == source_hash and old.get('modified'):
+            modified = old['modified']
+        elif old.get('sourceHash'):
+            modified = datetime.fromtimestamp(path.stat().st_mtime, ZoneInfo('America/Toronto')).date().isoformat()
+        else:
+            modified = initial_date
+        record.update(sourceHash=source_hash, modified=modified)
+        if kind == 'paper':
+            record['title'] = 'Note: ' + record['title'].removeprefix('Note: ')
+            record['label'] = 'Note: ' + record['label'].removeprefix('Note: ')
         records.append(record)
         lookup[key] = lookup[path.stem] = record
     edges = set()
@@ -81,7 +98,8 @@ def export(vault):
             target = html.unescape(match[1])
             other = resolve(target)
             label = target.split('|', 1)[-1] if '|' in target else target.split('/')[-1]
-            if other and other['kind'] != 'paper': label = other['title']
+            if other:
+                label = other['title'] if other['kind'] != 'paper' else 'Note: ' + label.removeprefix('Note: ')
             return f'<a href="{other["url"]}">{html.escape(label)}</a>' if other else html.escape(label)
         body = WIKI.sub(wikilink, body)
         # Local/private attachment links have no public destination.
@@ -101,4 +119,6 @@ def export(vault):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('vault', type=Path)
-    export(parser.parse_args().vault.resolve())
+    parser.add_argument('--initial-date', help='Date for notes without tracked modification history (YYYY-MM-DD)')
+    args = parser.parse_args()
+    export(args.vault.resolve(), args.initial_date)

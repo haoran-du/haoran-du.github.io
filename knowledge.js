@@ -112,7 +112,9 @@
    const heading=document.createElement('h3');heading.textContent=`Connections (${adjacent.get(n.id).size})`;
    const list=document.createElement('ul');
    adjacent.get(n.id).forEach(id=>{const li=document.createElement('li');li.append(linkTo(byId.get(id)));list.append(li);});
-   panel.append(label,title,summary,open,heading,list);render();
+   const updated=document.createElement('p');updated.className='post-meta';
+   updated.textContent='Updated '+new Intl.DateTimeFormat('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(n.modified+'T00:00:00Z'));
+   panel.append(label,title,updated,summary,open,heading,list);render();
   }
   function fit(){
    const shown=nodes.filter(n=>visible.has(n.id));if(!shown.length)return;

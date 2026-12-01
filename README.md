@@ -185,3 +185,5 @@ On touch devices, swiping over the graph scrolls the page by default. A short ta
 Interact with graph control explicitly enables node dragging and panning; Done
 interacting restores normal scrolling. Touch movement does not trigger hover
 labels or capture a node while the page is in scrolling mode.
+
+Research note titles carry `Note:` in the listing, graph, topic links, and article header. Note pages share the conference article typography and layout. `Updated` is the note's modification date; `Publication date` in source metadata remains the original paper date. The exporter stores a source content hash and modification date per note: unchanged exports preserve the date, and changed sources use the file modification date in America/Toronto. The initial migration uses 2026-12-01; new notes without history use the sync date (overridable with `--initial-date YYYY-MM-DD`). Synchronize the vault and rebuild to publish later edits.

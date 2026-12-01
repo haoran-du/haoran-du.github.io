@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis | Haoran Du</title>
+  <title>Note: Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis | Haoran Du</title>
   <meta name="description" content="How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence? The authors derive frequency-domain SPOD from the cross-spectral density and clarify when it agrees with, or differs from, DMD and resolvent analysis.">
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=043b30117432"></script>
   <link rel="canonical" href="https://haoran-du.github.io/note-a30ee4895d0a7b72.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis | Haoran Du">
+  <meta property="og:title" content="Note: Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis | Haoran Du">
   <meta property="og:description" content="How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence? The authors derive frequency-domain SPOD from the cross-spectral density and clarify when it agrees with, or differs from, DMD and resolvent analysis.">
   <meta property="og:url" content="https://haoran-du.github.io/note-a30ee4895d0a7b72.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=fd4d761dabd4">
+  <link rel="stylesheet" href="style.css?v=589f98448e24">
   <script src="scripts.js?v=249138b86cff" defer></script>
 </head>
 <body data-page="blog">
@@ -45,9 +45,17 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis</h1><dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Aaron Towne, Oliver T. Schmidt, Tim Colonius</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1017/jfm.2018.283">10.1017/jfm.2018.283</a></dd></div><div><dt>Publication</dt><dd>Journal of Fluid Mechanics</dd></div><div><dt>Publication date</dt><dd>2018-07-25</dd></div></dl>
-    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    <div class="note-body"><h2>English</h2>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container blog-post reading-note">
+    <header class="page-heading">
+      <a class="post-back" href="blog.html">← All posts</a>
+      <p class="post-meta">Research note</p>
+      <h1>Note: Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis</h1>
+      <p class="post-meta">Notes by Haoran Du · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    </header>
+    <div class="post-body note-body">
+    <dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Aaron Towne, Oliver T. Schmidt, Tim Colonius</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1017/jfm.2018.283">10.1017/jfm.2018.283</a></dd></div><div><dt>Publication</dt><dd>Journal of Fluid Mechanics</dd></div><div><dt>Publication date</dt><dd>2018-07-25</dd></div></dl>
+    <aside class="presentation-note note-notice"><p>Personal reading notes and summaries of the cited research. The original work belongs to its authors; consult the source paper for the full findings.</p></aside>
+    <h2>English</h2>
 <h3>Reader’s guide</h3>
 <p>How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence? The authors derive frequency-domain SPOD from the cross-spectral density and clarify when it agrees with, or differs from, DMD and resolvent analysis.</p>
 <h3>Research notes</h3>
@@ -65,8 +73,8 @@
 <p>Mode energy, reconstruction error and physical importance need not rank structures in the same order.</p>
 <h3>Related Notes</h3>
 <ul>
-<li><a href="note-08cfb346133d4755.html">Sieber 2016</a> — <strong>Important distinction between two SPOD definitions:</strong> Both use the name SPOD, but the definitions differ. Sieber filters the snapshot correlation matrix along its diagonals to constrain modal frequency content. Towne decomposes the cross-spectral density of a stationary flow into single-frequency, space–time-coherent modes. Their modes and assumptions should be compared before choosing an algorithm.</li>
-<li><a href="note-21e29cdbd2659ca7.html">Zeng 2023</a> — <strong>Theory tested against experimental data:</strong> Towne defines frequency-domain SPOD for stationary flows and explains the coherence of its modes. Zeng estimates the cross-spectral density with Welch’s method and compares frequency-domain and time-domain SPOD on swirling-jet measurements. The direct connection is single-frequency modes, spectral separation, and reconstruction trade-offs.</li>
+<li><a href="note-08cfb346133d4755.html">Note: Sieber 2016</a> — <strong>Important distinction between two SPOD definitions:</strong> Both use the name SPOD, but the definitions differ. Sieber filters the snapshot correlation matrix along its diagonals to constrain modal frequency content. Towne decomposes the cross-spectral density of a stationary flow into single-frequency, space–time-coherent modes. Their modes and assumptions should be compared before choosing an algorithm.</li>
+<li><a href="note-21e29cdbd2659ca7.html">Note: Zeng 2023</a> — <strong>Theory tested against experimental data:</strong> Towne defines frequency-domain SPOD for stationary flows and explains the coherence of its modes. Zeng estimates the cross-spectral density with Welch’s method and compares frequency-domain and time-domain SPOD on swirling-jet measurements. The direct connection is single-frequency modes, spectral separation, and reconstruction trade-offs.</li>
 </ul>
 <details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
 <h3>读者导读</h3>
@@ -86,8 +94,8 @@
 <p>模态能量、重建误差与物理重要性未必会给结构排出相同顺序。</p>
 <h3>相关文献</h3>
 <ul>
-<li><a href="note-08cfb346133d4755.html">Sieber 2016</a> — <strong>同名方法的关键区别：</strong>两篇都称 SPOD，但定义不能混用：Sieber 对快照相关矩阵沿对角线过滤，用时间尺度调节模态的谱内容；Towne 对平稳流的互谱密度分解，得到单频率的时空相干模态。选择算法和解释模态前应对照两者的定义。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Towne §2–3、§7（PDF 第7–12、37–38页）；差异亦见 Perret 2019 方法 §2.3.2。）</li>
-<li><a href="note-21e29cdbd2659ca7.html">Zeng 2023</a> — <strong>理论到实验比较：</strong>Towne 定义平稳流的频域 SPOD 并解释其时空相干性；Zeng 通过 Welch 估计互谱张量，在旋流射流实验中将频域 SPOD 与时域方法直接比较。关联集中在单频率模态、频谱分离和重建取舍。（依据 / Evidence：Towne §3、§7（PDF 第10–12、37–38页）；Zeng §5（PDF 第23–24页）。）</li>
+<li><a href="note-08cfb346133d4755.html">Note: Sieber 2016</a> — <strong>同名方法的关键区别：</strong>两篇都称 SPOD，但定义不能混用：Sieber 对快照相关矩阵沿对角线过滤，用时间尺度调节模态的谱内容；Towne 对平稳流的互谱密度分解，得到单频率的时空相干模态。选择算法和解释模态前应对照两者的定义。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Towne §2–3、§7（PDF 第7–12、37–38页）；差异亦见 Perret 2019 方法 §2.3.2。）</li>
+<li><a href="note-21e29cdbd2659ca7.html">Note: Zeng 2023</a> — <strong>理论到实验比较：</strong>Towne 定义平稳流的频域 SPOD 并解释其时空相干性；Zeng 通过 Welch 估计互谱张量，在旋流射流实验中将频域 SPOD 与时域方法直接比较。关联集中在单频率模态、频谱分离和重建取舍。（依据 / Evidence：Towne §3、§7（PDF 第10–12、37–38页）；Zeng §5（PDF 第23–24页）。）</li>
 </ul>
 <hr />
 <h2>Zotero annotations</h2>

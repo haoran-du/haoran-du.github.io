@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spectral proper orthogonal decomposition | Haoran Du</title>
+  <title>Note: Spectral proper orthogonal decomposition | Haoran Du</title>
   <meta name="description" content="Standard POD can mix coherent structures at different frequencies.">
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=043b30117432"></script>
   <link rel="canonical" href="https://haoran-du.github.io/note-08cfb346133d4755.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Spectral proper orthogonal decomposition | Haoran Du">
+  <meta property="og:title" content="Note: Spectral proper orthogonal decomposition | Haoran Du">
   <meta property="og:description" content="Standard POD can mix coherent structures at different frequencies.">
   <meta property="og:url" content="https://haoran-du.github.io/note-08cfb346133d4755.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=fd4d761dabd4">
+  <link rel="stylesheet" href="style.css?v=589f98448e24">
   <script src="scripts.js?v=249138b86cff" defer></script>
 </head>
 <body data-page="blog">
@@ -45,9 +45,17 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Spectral proper orthogonal decomposition</h1><dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Moritz Sieber, C. Oliver Paschereit, Kilian Oberleithner</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1017/jfm.2016.103">10.1017/jfm.2016.103</a></dd></div><div><dt>Publication</dt><dd>Journal of Fluid Mechanics</dd></div><div><dt>Publication date</dt><dd>2016-04-10</dd></div></dl>
-    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    <div class="note-body"><h2>English</h2>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container blog-post reading-note">
+    <header class="page-heading">
+      <a class="post-back" href="blog.html">← All posts</a>
+      <p class="post-meta">Research note</p>
+      <h1>Note: Spectral proper orthogonal decomposition</h1>
+      <p class="post-meta">Notes by Haoran Du · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    </header>
+    <div class="post-body note-body">
+    <dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Moritz Sieber, C. Oliver Paschereit, Kilian Oberleithner</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1017/jfm.2016.103">10.1017/jfm.2016.103</a></dd></div><div><dt>Publication</dt><dd>Journal of Fluid Mechanics</dd></div><div><dt>Publication date</dt><dd>2016-04-10</dd></div></dl>
+    <aside class="presentation-note note-notice"><p>Personal reading notes and summaries of the cited research. The original work belongs to its authors; consult the source paper for the full findings.</p></aside>
+    <h2>English</h2>
 <h3>Reader’s guide</h3>
 <p>Standard POD can mix coherent structures at different frequencies. This paper filters the correlation matrix along its diagonals to constrain modal time scales and separate phenomena. Its use of “SPOD” should be distinguished from the frequency-domain formulation.</p>
 <h3>Research notes</h3>
@@ -65,10 +73,10 @@
 <p>Mode energy, reconstruction error and physical importance need not rank structures in the same order.</p>
 <h3>Related Notes</h3>
 <ul>
-<li><a href="note-10142b5c28673a60.html">Mendez 2019</a> — <strong>Filtering and orthogonality compared:</strong> Both filter correlation information to avoid mixing frequencies within POD modes. Mendez partitions the correlation matrix by frequency band, performs POD within each band, and uses QR correction to restore orthogonality. Sieber filters along the matrix diagonals. Mendez explicitly contrasts the two methods, making filter choice and modal orthogonality the key comparison.</li>
-<li><a href="note-e81d9d09ef4bdeb2.html">Perret 2019</a> — <strong>Algorithm adopted and modified:</strong> Perret explicitly adopts Sieber’s time-domain SPOD and modifies the spatial-mode definition to obtain orthogonal modes. Those modes extract long-range coherent structures over a cube array. This is a direct application and modification of the method, rather than a shared keyword.</li>
-<li><a href="note-a30ee4895d0a7b72.html">Towne 2018</a> — <strong>Important distinction between two SPOD definitions:</strong> Both use the name SPOD, but the definitions differ. Sieber filters the snapshot correlation matrix along its diagonals to constrain modal frequency content. Towne decomposes the cross-spectral density of a stationary flow into single-frequency, space–time-coherent modes. Their modes and assumptions should be compared before choosing an algorithm.</li>
-<li><a href="note-21e29cdbd2659ca7.html">Zeng 2023</a> — <strong>Experimental comparison of methods:</strong> Zeng applies time-domain SPOD, frequency-domain SPOD, POD, and DFT to the same swirling-jet Tomo-PIV data; the time-domain variant changes the filter width. Its structure-identification and reconstruction results provide a direct experimental setting in which to assess the filtering choices of Sieber-style SPOD.</li>
+<li><a href="note-10142b5c28673a60.html">Note: Mendez 2019</a> — <strong>Filtering and orthogonality compared:</strong> Both filter correlation information to avoid mixing frequencies within POD modes. Mendez partitions the correlation matrix by frequency band, performs POD within each band, and uses QR correction to restore orthogonality. Sieber filters along the matrix diagonals. Mendez explicitly contrasts the two methods, making filter choice and modal orthogonality the key comparison.</li>
+<li><a href="note-e81d9d09ef4bdeb2.html">Note: Perret 2019</a> — <strong>Algorithm adopted and modified:</strong> Perret explicitly adopts Sieber’s time-domain SPOD and modifies the spatial-mode definition to obtain orthogonal modes. Those modes extract long-range coherent structures over a cube array. This is a direct application and modification of the method, rather than a shared keyword.</li>
+<li><a href="note-a30ee4895d0a7b72.html">Note: Towne 2018</a> — <strong>Important distinction between two SPOD definitions:</strong> Both use the name SPOD, but the definitions differ. Sieber filters the snapshot correlation matrix along its diagonals to constrain modal frequency content. Towne decomposes the cross-spectral density of a stationary flow into single-frequency, space–time-coherent modes. Their modes and assumptions should be compared before choosing an algorithm.</li>
+<li><a href="note-21e29cdbd2659ca7.html">Note: Zeng 2023</a> — <strong>Experimental comparison of methods:</strong> Zeng applies time-domain SPOD, frequency-domain SPOD, POD, and DFT to the same swirling-jet Tomo-PIV data; the time-domain variant changes the filter width. Its structure-identification and reconstruction results provide a direct experimental setting in which to assess the filtering choices of Sieber-style SPOD.</li>
 </ul>
 <details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
 <h3>读者导读</h3>
@@ -88,10 +96,10 @@
 <p>模态能量、重建误差与物理重要性未必会给结构排出相同顺序。</p>
 <h3>相关文献</h3>
 <ul>
-<li><a href="note-10142b5c28673a60.html">Mendez 2019</a> — <strong>过滤与正交性的比较：</strong>两篇都用过滤改善 POD 的频率混合问题，但 mPOD 用分频带的相关矩阵与各尺度 POD，再通过 QR 修正正交性；Sieber 用相关矩阵对角过滤。Mendez 在算法正文明确比较两种方法的正交性，因此可直接对照频带选择和模态性质。（依据 / Evidence：Mendez §3.2–3.3（尤其 PDF 第19页）；Sieber §4.2（PDF 第25页）。）</li>
-<li><a href="note-e81d9d09ef4bdeb2.html">Perret 2019</a> — <strong>采用并修改算法：</strong>Perret 的方法章节明确采用 Sieber 的时域 SPOD，并修改空间模态定义以获得正交模态，用于从立方体阵列上方流动中提取长程相干的大尺度结构。这是算法到具体物理问题的直接应用和修改。（依据 / Evidence：Perret §2.3.2（PDF 第8–9页）；Sieber §4.2（PDF 第25页）。）</li>
-<li><a href="note-a30ee4895d0a7b72.html">Towne 2018</a> — <strong>同名方法的关键区别：</strong>两篇都称 SPOD，但定义不能混用：Sieber 对快照相关矩阵沿对角线过滤，用时间尺度调节模态的谱内容；Towne 对平稳流的互谱密度分解，得到单频率的时空相干模态。选择算法和解释模态前应对照两者的定义。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Towne §2–3、§7（PDF 第7–12、37–38页）；差异亦见 Perret 2019 方法 §2.3.2。）</li>
-<li><a href="note-21e29cdbd2659ca7.html">Zeng 2023</a> — <strong>方法的实验对照：</strong>Zeng 在同一套旋流射流 Tomo-PIV 数据上比较时域 SPOD、频域 SPOD、POD 与 DFT，其中时域方法通过不同过滤宽度实现。可用其结构识别和低阶重建结果，检查 Sieber 的时间过滤选择在实验数据中的效果。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Zeng §5（PDF 第23–24页）。）</li>
+<li><a href="note-10142b5c28673a60.html">Note: Mendez 2019</a> — <strong>过滤与正交性的比较：</strong>两篇都用过滤改善 POD 的频率混合问题，但 mPOD 用分频带的相关矩阵与各尺度 POD，再通过 QR 修正正交性；Sieber 用相关矩阵对角过滤。Mendez 在算法正文明确比较两种方法的正交性，因此可直接对照频带选择和模态性质。（依据 / Evidence：Mendez §3.2–3.3（尤其 PDF 第19页）；Sieber §4.2（PDF 第25页）。）</li>
+<li><a href="note-e81d9d09ef4bdeb2.html">Note: Perret 2019</a> — <strong>采用并修改算法：</strong>Perret 的方法章节明确采用 Sieber 的时域 SPOD，并修改空间模态定义以获得正交模态，用于从立方体阵列上方流动中提取长程相干的大尺度结构。这是算法到具体物理问题的直接应用和修改。（依据 / Evidence：Perret §2.3.2（PDF 第8–9页）；Sieber §4.2（PDF 第25页）。）</li>
+<li><a href="note-a30ee4895d0a7b72.html">Note: Towne 2018</a> — <strong>同名方法的关键区别：</strong>两篇都称 SPOD，但定义不能混用：Sieber 对快照相关矩阵沿对角线过滤，用时间尺度调节模态的谱内容；Towne 对平稳流的互谱密度分解，得到单频率的时空相干模态。选择算法和解释模态前应对照两者的定义。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Towne §2–3、§7（PDF 第7–12、37–38页）；差异亦见 Perret 2019 方法 §2.3.2。）</li>
+<li><a href="note-21e29cdbd2659ca7.html">Note: Zeng 2023</a> — <strong>方法的实验对照：</strong>Zeng 在同一套旋流射流 Tomo-PIV 数据上比较时域 SPOD、频域 SPOD、POD 与 DFT，其中时域方法通过不同过滤宽度实现。可用其结构识别和低阶重建结果，检查 Sieber 的时间过滤选择在实验数据中的效果。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Zeng §5（PDF 第23–24页）。）</li>
 </ul>
 <hr />
 <h2>Zotero annotations</h2>

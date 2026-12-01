@@ -24,6 +24,10 @@ console.log(`Verified ${nodes.size} reachable nodes, ${edges.size} directed link
 
 for (const note of data.nodes.filter(n => n.kind === 'paper')) {
   const page = await readFile(new URL(`../${note.url}`, import.meta.url), 'utf8');
+  assert(note.title.startsWith('Note: ') && note.label.startsWith('Note: '), 'Research titles must identify themselves as notes');
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(note.modified), 'Notes must have an update date');
+  assert(page.includes(`Updated <time datetime="${note.modified}">`), 'Article must display the note update date');
+  assert(page.includes('class="post-body note-body"') && page.includes('container blog-post reading-note'), 'Notes share conference article styles');
   assert(page.includes('class="note-metadata"'), `Missing metadata block: ${note.id}`);
   for (const [field, value] of Object.entries(note.metadata)) {
     assert(page.includes(`<dt>${field === 'Date' ? 'Publication date' : field}</dt>`), `Missing metadata row: ${note.id}/${field}`);

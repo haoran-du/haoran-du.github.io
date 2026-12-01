@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction | Haoran Du</title>
+  <title>Note: On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction | Haoran Du</title>
   <meta name="description" content="Can coarse measurements of one velocity component recover a fuller turbulent field? This study combines POD with linear stochastic estimation, mapping sparse measurements to state-space modal coefficients and testing which large and small scales can be reconstructed.">
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=043b30117432"></script>
   <link rel="canonical" href="https://haoran-du.github.io/note-d38726b1d703eaf5.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction | Haoran Du">
+  <meta property="og:title" content="Note: On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction | Haoran Du">
   <meta property="og:description" content="Can coarse measurements of one velocity component recover a fuller turbulent field? This study combines POD with linear stochastic estimation, mapping sparse measurements to state-space modal coefficients and testing which large and small scales can be reconstructed.">
   <meta property="og:url" content="https://haoran-du.github.io/note-d38726b1d703eaf5.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=fd4d761dabd4">
+  <link rel="stylesheet" href="style.css?v=589f98448e24">
   <script src="scripts.js?v=249138b86cff" defer></script>
 </head>
 <body data-page="blog">
@@ -45,9 +45,17 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction</h1><dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Bérengère Podvin, Sylvain Nguimatsia, Jean-Marc Foucaut, Christophe Cuvier, Yann Fraigneau</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1007/s00348-018-2513-4">10.1007/s00348-018-2513-4</a></dd></div><div><dt>Publication</dt><dd>Experiments in Fluids</dd></div><div><dt>Publication date</dt><dd>2018-03-01</dd></div></dl>
-    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    <div class="note-body"><h2>English</h2>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container blog-post reading-note">
+    <header class="page-heading">
+      <a class="post-back" href="blog.html">← All posts</a>
+      <p class="post-meta">Research note</p>
+      <h1>Note: On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction</h1>
+      <p class="post-meta">Notes by Haoran Du · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    </header>
+    <div class="post-body note-body">
+    <dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Bérengère Podvin, Sylvain Nguimatsia, Jean-Marc Foucaut, Christophe Cuvier, Yann Fraigneau</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1007/s00348-018-2513-4">10.1007/s00348-018-2513-4</a></dd></div><div><dt>Publication</dt><dd>Experiments in Fluids</dd></div><div><dt>Publication date</dt><dd>2018-03-01</dd></div></dl>
+    <aside class="presentation-note note-notice"><p>Personal reading notes and summaries of the cited research. The original work belongs to its authors; consult the source paper for the full findings.</p></aside>
+    <h2>English</h2>
 <h3>Reader’s guide</h3>
 <p>Can coarse measurements of one velocity component recover a fuller turbulent field? This study combines POD with linear stochastic estimation, mapping sparse measurements to state-space modal coefficients and testing which large and small scales can be reconstructed.</p>
 <h3>Research notes</h3>
@@ -65,8 +73,8 @@
 <p>Mode energy, reconstruction error and physical importance need not rank structures in the same order.</p>
 <h3>Related Notes</h3>
 <ul>
-<li><a href="note-da5deb05b81c91bb.html">Durgesh 2010</a> — <strong>Flow-reconstruction frameworks compared:</strong> Both estimate POD coefficients from limited measurements and then reconstruct a flow field. Durgesh uses surface pressure and multiple time delays to recover wake dynamics; Podvin maps POD coefficients from measurement space to state space with linear stochastic estimation. Compare their time windows, mode truncation, and limits on recovering small scales.</li>
-<li><a href="note-d4802ac7420d430e.html">Perret 2016</a> — <strong>Complementary sparse-measurement reconstruction:</strong> Perret uses quadratic stochastic estimation trained on wind-tunnel PIV to extend a few field sonic-anemometer signals into a spatial street-canyon field. Podvin uses a linear map between POD coefficients to recover a field from sparse observations. Both solve observation-to-state estimation, but differ in basis and nonlinearity; full instantaneous validation of the Perret field is limited.</li>
+<li><a href="note-da5deb05b81c91bb.html">Note: Durgesh 2010</a> — <strong>Flow-reconstruction frameworks compared:</strong> Both estimate POD coefficients from limited measurements and then reconstruct a flow field. Durgesh uses surface pressure and multiple time delays to recover wake dynamics; Podvin maps POD coefficients from measurement space to state space with linear stochastic estimation. Compare their time windows, mode truncation, and limits on recovering small scales.</li>
+<li><a href="note-d4802ac7420d430e.html">Note: Perret 2016</a> — <strong>Complementary sparse-measurement reconstruction:</strong> Perret uses quadratic stochastic estimation trained on wind-tunnel PIV to extend a few field sonic-anemometer signals into a spatial street-canyon field. Podvin uses a linear map between POD coefficients to recover a field from sparse observations. Both solve observation-to-state estimation, but differ in basis and nonlinearity; full instantaneous validation of the Perret field is limited.</li>
 </ul>
 <details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
 <h3>读者导读</h3>
@@ -86,8 +94,8 @@
 <p>模态能量、重建误差与物理重要性未必会给结构排出相同顺序。</p>
 <h3>相关文献</h3>
 <ul>
-<li><a href="note-da5deb05b81c91bb.html">Durgesh 2010</a> — <strong>重建框架比较：</strong>两篇把有限观测映射到 POD 系数后重建流场。Durgesh 用表面压力及多时间延迟恢复尾流动态；Podvin 在观测空间与状态空间的 POD 系数之间做 LSE。可以直接比较时间窗口、截断模态、过拟合及小尺度信息不可恢复的问题。（依据 / Evidence：Durgesh §5.5–6（PDF 第11–12页）；Podvin §4（PDF 第11页）。）</li>
-<li><a href="note-d4802ac7420d430e.html">Perret 2016</a> — <strong>稀疏观测重建的互补实现：</strong>Perret 用风洞 PIV 训练的二次随机估计，将现场少量声速风速仪信号扩展为空间流场；Podvin 用 POD 空间中的线性映射恢复稀疏观测未覆盖的速度场。二者直接对应“观测到状态”的估计问题，可比较基函数截断与非线性项的作用；Perret 的现场完整瞬时场验证受限。（依据 / Evidence：Perret §6（PDF 第23–24页）；Podvin §4（PDF 第11页）。）</li>
+<li><a href="note-da5deb05b81c91bb.html">Note: Durgesh 2010</a> — <strong>重建框架比较：</strong>两篇把有限观测映射到 POD 系数后重建流场。Durgesh 用表面压力及多时间延迟恢复尾流动态；Podvin 在观测空间与状态空间的 POD 系数之间做 LSE。可以直接比较时间窗口、截断模态、过拟合及小尺度信息不可恢复的问题。（依据 / Evidence：Durgesh §5.5–6（PDF 第11–12页）；Podvin §4（PDF 第11页）。）</li>
+<li><a href="note-d4802ac7420d430e.html">Note: Perret 2016</a> — <strong>稀疏观测重建的互补实现：</strong>Perret 用风洞 PIV 训练的二次随机估计，将现场少量声速风速仪信号扩展为空间流场；Podvin 用 POD 空间中的线性映射恢复稀疏观测未覆盖的速度场。二者直接对应“观测到状态”的估计问题，可比较基函数截断与非线性项的作用；Perret 的现场完整瞬时场验证受限。（依据 / Evidence：Perret §6（PDF 第23–24页）；Podvin §4（PDF 第11页）。）</li>
 </ul>
 <hr />
 <h2>Zotero annotations</h2>

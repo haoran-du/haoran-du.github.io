@@ -1398,16 +1398,9 @@ main {
 .knowledge-directory summary { cursor:pointer; color:var(--accent); }
 #knowledge-list { columns:2; padding-left:1.25rem; }
 #knowledge-list li { break-inside:avoid; margin:.65rem 0; }
-.reading-note { max-width:var(--max); margin:3rem auto; padding:0; overflow-wrap:anywhere; }
-.reading-note .note-body { max-width:80ch; }
 .post-body > p,.post-body > ul,.post-body > ol { max-width:80ch; }
-.reading-note h1 { font-size:clamp(1.8rem,4vw,2.7rem); }
-.reading-note h2 { font-size:1.6rem; margin-top:2.5rem; }
-.reading-note h3 { font-size:1.3rem; margin-top:2rem; }
-.reading-note h4 { font-size:1.1rem; margin-top:1.6rem; }
-.reading-note blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:.5rem 1.2rem; background:var(--white); }
-.reading-note table { display:block; max-width:100%; overflow:auto; }
-.note-notice { padding:1rem; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--muted); font-size:.875rem; }
+.post-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:.5rem 1.2rem; background:var(--white); }
+.post-body table { display:block; max-width:100%; overflow:auto; }
 @media(max-width:800px) {
  .graph-workspace { grid-template-columns:1fr; }
  #knowledge-graph { height:460px; }

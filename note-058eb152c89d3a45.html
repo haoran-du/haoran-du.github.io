@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Exploration and prediction of fluid dynamical systems using auto-encoder technology | Haoran Du</title>
+  <title>Note: Exploration and prediction of fluid dynamical systems using auto-encoder technology | Haoran Du</title>
   <meta name="description" content="How can a high-dimensional flow be compressed without losing the dynamics needed for prediction? Using a cylinder wake, the paper combines an autoencoder with clustering and predictive networks for reduced representations, forecasting, and sparse reconstruction.">
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=043b30117432"></script>
   <link rel="canonical" href="https://haoran-du.github.io/note-058eb152c89d3a45.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Exploration and prediction of fluid dynamical systems using auto-encoder technology | Haoran Du">
+  <meta property="og:title" content="Note: Exploration and prediction of fluid dynamical systems using auto-encoder technology | Haoran Du">
   <meta property="og:description" content="How can a high-dimensional flow be compressed without losing the dynamics needed for prediction? Using a cylinder wake, the paper combines an autoencoder with clustering and predictive networks for reduced representations, forecasting, and sparse reconstruction.">
   <meta property="og:url" content="https://haoran-du.github.io/note-058eb152c89d3a45.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=fd4d761dabd4">
+  <link rel="stylesheet" href="style.css?v=589f98448e24">
   <script src="scripts.js?v=249138b86cff" defer></script>
 </head>
 <body data-page="blog">
@@ -45,9 +45,17 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Exploration and prediction of fluid dynamical systems using auto-encoder technology</h1><dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Lionel Agostini</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1063/5.0012906">10.1063/5.0012906</a></dd></div><div><dt>Publication</dt><dd>Physics of Fluids</dd></div><div><dt>Publication date</dt><dd>2020-06-01</dd></div></dl>
-    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    <div class="note-body"><h2>English</h2>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container blog-post reading-note">
+    <header class="page-heading">
+      <a class="post-back" href="blog.html">← All posts</a>
+      <p class="post-meta">Research note</p>
+      <h1>Note: Exploration and prediction of fluid dynamical systems using auto-encoder technology</h1>
+      <p class="post-meta">Notes by Haoran Du · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    </header>
+    <div class="post-body note-body">
+    <dl class="note-metadata" aria-label="Paper details"><div><dt>Authors</dt><dd>Lionel Agostini</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1063/5.0012906">10.1063/5.0012906</a></dd></div><div><dt>Publication</dt><dd>Physics of Fluids</dd></div><div><dt>Publication date</dt><dd>2020-06-01</dd></div></dl>
+    <aside class="presentation-note note-notice"><p>Personal reading notes and summaries of the cited research. The original work belongs to its authors; consult the source paper for the full findings.</p></aside>
+    <h2>English</h2>
 <h3>Reader’s guide</h3>
 <p>How can a high-dimensional flow be compressed without losing the dynamics needed for prediction? Using a cylinder wake, the paper combines an autoencoder with clustering and predictive networks for reduced representations, forecasting, and sparse reconstruction. Good compression and physical interpretability are separate tests.</p>
 <h3>Research notes</h3>
@@ -65,8 +73,8 @@
 <p>A good reconstruction score does not by itself establish physical interpretability or transfer to unseen flow conditions.</p>
 <h3>Related Notes</h3>
 <ul>
-<li><a href="note-56e60b7c11855727.html">Agostini 2022</a> — <strong>One tool used for different physical tasks:</strong> The 2020 paper uses an autoencoder representation with other models for low-dimensional prediction and sparse reconstruction. The 2022 paper uses an autoencoder to separate large and small scales in full DNS fields before conditional analysis of near-wall modulation. Compare state compression with physical scale diagnosis; a low-dimensional code is not automatically an interpretable scale separation.</li>
-<li><a href="note-a02e0ce2de1b9330.html">Maulik 2021</a> — <strong>Dynamics in a learned latent space:</strong> Both separate spatial compression from temporal evolution in a learned latent space. Agostini combines an autoencoder with a second network for cylinder-wake prediction. Maulik uses a CAE–LSTM for advection-dominated systems, compares it with POD–Galerkin, and includes parameters. Their tests differ, so compare representation, temporal model, and stability rather than raw errors.</li>
+<li><a href="note-56e60b7c11855727.html">Note: Agostini 2022</a> — <strong>One tool used for different physical tasks:</strong> The 2020 paper uses an autoencoder representation with other models for low-dimensional prediction and sparse reconstruction. The 2022 paper uses an autoencoder to separate large and small scales in full DNS fields before conditional analysis of near-wall modulation. Compare state compression with physical scale diagnosis; a low-dimensional code is not automatically an interpretable scale separation.</li>
+<li><a href="note-a02e0ce2de1b9330.html">Note: Maulik 2021</a> — <strong>Dynamics in a learned latent space:</strong> Both separate spatial compression from temporal evolution in a learned latent space. Agostini combines an autoencoder with a second network for cylinder-wake prediction. Maulik uses a CAE–LSTM for advection-dominated systems, compares it with POD–Galerkin, and includes parameters. Their tests differ, so compare representation, temporal model, and stability rather than raw errors.</li>
 </ul>
 <details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
 <h3>读者导读</h3>
@@ -86,8 +94,8 @@
 <p>重建误差小并不自动说明模型具有物理可解释性，或能迁移到未见过的流动条件。</p>
 <h3>相关文献</h3>
 <ul>
-<li><a href="note-56e60b7c11855727.html">Agostini 2022</a> — <strong>共同工具的不同物理用途：</strong>2020 年用 autoencoder 的低维表示配合预测或稀疏重建；2022 年用 autoencoder 分离完整 DNS 场中的大小尺度，再做条件统计以分析近壁调制。两篇可对照网络输出如何从“紧凑状态表示”转为“物理尺度诊断”，不能把低维编码自动等同于可解释的尺度分离。（依据 / Evidence：Agostini 2020 §VIII（PDF 第20页）；Agostini 2022 §VII（PDF 第17页）。）</li>
-<li><a href="note-a02e0ce2de1b9330.html">Maulik 2021</a> — <strong>隐空间动力学：</strong>两篇都把空间压缩与隐空间时间演化分开。Agostini 在圆柱尾流中用 AE 配合第二个网络预测动态；Maulik 使用 CAE–LSTM，对流主导方程中与 POD–Galerkin 比较，并加入参数信息。可直接比较编码维数、时间模型和预测稳定性，但测试流动不同。（依据 / Evidence：Agostini §VIII（PDF 第20页）；Maulik §V（PDF 第16–17页）。）</li>
+<li><a href="note-56e60b7c11855727.html">Note: Agostini 2022</a> — <strong>共同工具的不同物理用途：</strong>2020 年用 autoencoder 的低维表示配合预测或稀疏重建；2022 年用 autoencoder 分离完整 DNS 场中的大小尺度，再做条件统计以分析近壁调制。两篇可对照网络输出如何从“紧凑状态表示”转为“物理尺度诊断”，不能把低维编码自动等同于可解释的尺度分离。（依据 / Evidence：Agostini 2020 §VIII（PDF 第20页）；Agostini 2022 §VII（PDF 第17页）。）</li>
+<li><a href="note-a02e0ce2de1b9330.html">Note: Maulik 2021</a> — <strong>隐空间动力学：</strong>两篇都把空间压缩与隐空间时间演化分开。Agostini 在圆柱尾流中用 AE 配合第二个网络预测动态；Maulik 使用 CAE–LSTM，对流主导方程中与 POD–Galerkin 比较，并加入参数信息。可直接比较编码维数、时间模型和预测稳定性，但测试流动不同。（依据 / Evidence：Agostini §VIII（PDF 第20页）；Maulik §V（PDF 第16–17页）。）</li>
 </ul>
 <hr />
 <h2>Original research notes</h2>

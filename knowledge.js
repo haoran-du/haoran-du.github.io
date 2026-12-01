@@ -59,9 +59,8 @@
    l.length=Math.hypot(l.a.ax-l.b.ax,l.a.ay-l.b.ay);
    l.el=element('line',{'class':`graph-edge ${l.structural?'hierarchy':'related'}`,'vector-effect':'non-scaling-stroke'},edgeLayer);
   });
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let selected=null,hovered=null,visible=new Set(nodes.map(n=>n.id)),matches=new Set(visible);
-  let paused=reduced,energy=1,frame=null,zoom=1,pan={x:0,y:0},drag=null,width=800,height=580,filterKey='';
+  let paused=true,energy=1,frame=null,zoom=1,pan={x:0,y:0},drag=null,width=800,height=580,filterKey='';
   const radius=n=>({root:12,hub:9,topic:6,paper:3.5}[n.kind]);
   nodes.forEach(n=>{
    n.x=n.ax;n.y=n.ay;n.vx=n.vy=0;

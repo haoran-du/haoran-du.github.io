@@ -134,7 +134,6 @@ for (const post of posts) {
     'post.content': await read(`site/posts/${post.slug}.html`)
   });
 }
-await buildPage({ id:'home', file:'news.html', title:`News | ${config.name}`, description:'Research updates, publications, presentations, and academic milestones.' }, await read('site/pages/news.html'));
 for (const note of knowledge.nodes) {
   const metadata = Object.entries(note.metadata || {}).map(([key, value]) => {
     const label = key === 'Date' ? 'Publication date' : key;

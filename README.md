@@ -162,8 +162,11 @@ with separate author, DOI, publication, and publication-date rows.
 
 Home shows the latest five records from `site/news.json`; `news.html` contains the
 complete archive. Dates are first-online publication dates for journal papers and
-conference ranges where only event dates are documented. Each news record keeps
+the second conference or symposium day for event news, as requested by the owner.
+The original event ranges remain in the source JSON. Each news record keeps
 its date source in the source JSON. Personal milestones use the owner’s latest
 provided dates. Desktop screens at least 1100px wide use 80% page scaling; mobile
 retains its normal scale. Note pages omit the generated Linked notes footer;
 source-note references and graph connections remain intact.
+
+All news is a primary navigation tab; Home continues to show only the latest five entries.

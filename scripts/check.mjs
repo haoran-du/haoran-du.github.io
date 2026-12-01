@@ -7,7 +7,7 @@ const config = JSON.parse(await readFile(path.join(root, 'site/config.json'), 'u
 const publications = JSON.parse(await readFile(path.join(root, 'publications.json'), 'utf8'));
 const posts = JSON.parse(await readFile(path.join(root, 'site/posts.json'), 'utf8'));
 const knowledge = JSON.parse(await readFile(path.join(root, 'assets/knowledge.json'), 'utf8'));
-const pageRecords = [...config.pages, {id:'home',file:'news.html'}, ...knowledge.nodes.map(n => ({ id: 'blog', file: n.url })), ...posts.map((post) => ({ id: 'blog', file: `blog-${post.slug}.html` }))];
+const pageRecords = [...config.pages, ...knowledge.nodes.map(n => ({ id: 'blog', file: n.url })), ...posts.map((post) => ({ id: 'blog', file: `blog-${post.slug}.html` }))];
 const pages = new Map(await Promise.all(pageRecords.map(async (page) => [page.file, await readFile(path.join(root, page.file), 'utf8')])));
 let links = 0;
 for (const [file, html] of pages) {

@@ -7,18 +7,22 @@
     "source": "https://link.springer.com/article/10.1007/s00348-026-04330-y"
   },
   {
-    "date": "2026-08-25",
+    "date": "2026-08-26",
     "text": "Presented our sparse-measurement flow reconstruction at PHYSMOD 2026 in Potsdam.",
-    "endDate": "2026-08-28",
     "url": "blog-physmod-2026.html",
     "linkLabel": "Slides",
-    "source": "CV, page 3; existing conference post"
+    "source": "CV, page 3; existing conference post",
+    "eventStartDate": "2026-08-25",
+    "eventEndDate": "2026-08-28",
+    "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
-    "date": "2026-05-04",
+    "date": "2026-05-05",
     "text": "Presented our flow-reconstruction research at Western’s Graduate Student Symposium.",
-    "endDate": "2026-05-05",
-    "source": "CV, page 3: 2026 Annual Graduate Student Symposium, Mechanical and Materials Engineering"
+    "source": "CV, page 3: 2026 Annual Graduate Student Symposium, Mechanical and Materials Engineering",
+    "eventStartDate": "2026-05-04",
+    "eventEndDate": "2026-05-05",
+    "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
     "date": "2026-02-20",
@@ -33,12 +37,14 @@
     "source": "https://link.springer.com/article/10.1007/s10546-025-00922-z"
   },
   {
-    "date": "2025-05-25",
+    "date": "2025-05-26",
     "text": "Presented our street-canyon LES study at CFDSC / CSME 2025 in Montréal.",
-    "endDate": "2025-05-28",
     "url": "blog-cfdsc-csme-2025.html",
     "linkLabel": "Slides",
-    "source": "CV, page 3; existing conference post"
+    "source": "CV, page 3; existing conference post",
+    "eventStartDate": "2025-05-25",
+    "eventEndDate": "2025-05-28",
+    "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
     "date": "2025-05-01",
@@ -46,12 +52,14 @@
     "source": "User-provided date; CV, page 1"
   },
   {
-    "date": "2024-08-28",
+    "date": "2024-08-29",
     "text": "Presented our boundary-layer and street-canyon research at PHYSMOD 2024 in Lyon.",
-    "endDate": "2024-08-30",
     "url": "blog-physmod-2024.html",
     "linkLabel": "Slides",
-    "source": "CV, page 3; existing conference post"
+    "source": "CV, page 3; existing conference post",
+    "eventStartDate": "2024-08-28",
+    "eventEndDate": "2024-08-30",
+    "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
     "date": "2024-05-01",
@@ -88,12 +96,14 @@
     "source": "Publisher PDF, page 1: Available online 1 June 2023"
   },
   {
-    "date": "2022-08-29",
+    "date": "2022-08-30",
     "text": "Presented our street-canyon flow research at PHYSMOD 2022 in Prague.",
-    "endDate": "2022-08-31",
     "url": "blog-physmod-2022.html",
     "linkLabel": "Slides",
-    "source": "CV, page 3; conference date range confirmed by user"
+    "source": "CV, page 3; conference date range confirmed by user",
+    "eventStartDate": "2022-08-29",
+    "eventEndDate": "2022-08-31",
+    "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
     "date": "2022-04-26",

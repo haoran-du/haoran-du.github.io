@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exploration and prediction of fluid dynamical systems using auto-encoder technology | Haoran Du</title>
+  <meta name="description" content="How can a high-dimensional flow be compressed without losing the dynamics needed for prediction? Using a cylinder wake, the paper combines an autoencoder with clustering and predictive networks for reduced representations, forecasting, and sparse reconstruction.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-058eb152c89d3a45.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Exploration and prediction of fluid dynamical systems using auto-encoder technology | Haoran Du">
+  <meta property="og:description" content="How can a high-dimensional flow be compressed without losing the dynamics needed for prediction? Using a cylinder wake, the paper combines an autoencoder with clustering and predictive networks for reduced representations, forecasting, and sparse reconstruction.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-058eb152c89d3a45.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Exploration and prediction of fluid dynamical systems using auto-encoder technology</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Lionel Agostini
+DOI: <a href="https://doi.org/10.1063/5.0012906">10.1063/5.0012906</a> 
+Publication: Physics of Fluids
+Date: 2020-06-01</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>How can a high-dimensional flow be compressed without losing the dynamics needed for prediction? Using a cylinder wake, the paper combines an autoencoder with clustering and predictive networks for reduced representations, forecasting, and sparse reconstruction. Good compression and physical interpretability are separate tests.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>How can a high-dimensional flow be compressed without losing the dynamics needed for prediction?</p>
+<h4>Problem Statement</h4>
+<p>The central difficulty is separating a useful low-dimensional prediction or reconstruction from a physically meaningful one.</p>
+<h4>Methods</h4>
+<p>The paper reviews neural networks and autoencoders, then illustrates dimensionality reduction and prediction on flow examples.</p>
+<h4>Evaluation</h4>
+<p>The discussion compares nonlinear autoencoder representations with POD and considers reconstruction, prediction and physical interpretability on flow examples.</p>
+<h4>Conclusion</h4>
+<p>The paper presents autoencoders as nonlinear alternatives to POD for flow representation and prediction, while noting that a compact latent space is not automatically physically interpretable.</p>
+<h4>Additional Notes</h4>
+<p>A good reconstruction score does not by itself establish physical interpretability or transfer to unseen flow conditions.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-56e60b7c11855727.html">Agostini 2022</a> — <strong>One tool used for different physical tasks:</strong> The 2020 paper uses an autoencoder representation with other models for low-dimensional prediction and sparse reconstruction. The 2022 paper uses an autoencoder to separate large and small scales in full DNS fields before conditional analysis of near-wall modulation. Compare state compression with physical scale diagnosis; a low-dimensional code is not automatically an interpretable scale separation.</li>
+<li><a href="note-a02e0ce2de1b9330.html">Maulik 2021</a> — <strong>Dynamics in a learned latent space:</strong> Both separate spatial compression from temporal evolution in a learned latent space. Agostini combines an autoencoder with a second network for cylinder-wake prediction. Maulik uses a CAE–LSTM for advection-dominated systems, compares it with POD–Galerkin, and includes parameters. Their tests differ, so compare representation, temporal model, and stability rather than raw errors.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>流场数据维度很高，怎样压缩后仍能预测运动？论文以圆柱尾流为例，把自编码器与聚类、预测网络结合，展示降维、时序预测和稀疏观测重建；阅读时要区分“压缩得好”与“物理上可解释”。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>流场数据维度很高，怎样压缩后仍能预测运动？</p>
+<h4>问题陈述</h4>
+<p>关键难点是区分低维预测或重建的效果与其物理意义。</p>
+<h4>方法</h4>
+<p>论文梳理神经网络与自编码器，并以流动案例展示降维和预测。</p>
+<h4>评估</h4>
+<p>论文以流动案例比较非线性自编码器与 POD 表征，并讨论重建、预测及物理可解释性。</p>
+<h4>结论</h4>
+<p>论文将自编码器作为 POD 之外的非线性流场表征与预测方法，同时指出紧凑的潜在空间并不自动具有物理可解释性。</p>
+<h4>补充笔记</h4>
+<p>重建误差小并不自动说明模型具有物理可解释性，或能迁移到未见过的流动条件。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-56e60b7c11855727.html">Agostini 2022</a> — <strong>共同工具的不同物理用途：</strong>2020 年用 autoencoder 的低维表示配合预测或稀疏重建；2022 年用 autoencoder 分离完整 DNS 场中的大小尺度，再做条件统计以分析近壁调制。两篇可对照网络输出如何从“紧凑状态表示”转为“物理尺度诊断”，不能把低维编码自动等同于可解释的尺度分离。（依据 / Evidence：Agostini 2020 §VIII（PDF 第20页）；Agostini 2022 §VII（PDF 第17页）。）</li>
+<li><a href="note-a02e0ce2de1b9330.html">Maulik 2021</a> — <strong>隐空间动力学：</strong>两篇都把空间压缩与隐空间时间演化分开。Agostini 在圆柱尾流中用 AE 配合第二个网络预测动态；Maulik 使用 CAE–LSTM，对流主导方程中与 POD–Galerkin 比较，并加入参数信息。可直接比较编码维数、时间模型和预测稳定性，但测试流动不同。（依据 / Evidence：Agostini §VIII（PDF 第20页）；Maulik §V（PDF 第16–17页）。）</li>
+</ul>
+<hr />
+<h2>Original research notes</h2>
+<h3>Notes</h3>
+<h6>Research Objective</h6>
+<p>How can machine learning be used in fluid mechanics research.  </p>
+<h6>Problem Statement</h6>
+<p>Explain Auto-encoder for dimensionality reduction + CNN for prediction.</p>
+<h6>Methods</h6>
+<p>Auto-encoder, TensorFlow, Spectral clustering algorithm, CNN</p>
+<h6>Evaluation</h6>
+<p>Comparison with POD, using a parameter $\phi$ as in Equation 6.</p>
+<h6>Conclusion</h6>
+<p>Harder to use in comparison with POD, but could solve non-linear problems</p>
+<h6>Notes</h6>
+<p>Pasted image 20240701215850.png<br />
+These five steps are the so-called Dimensionality reduction.
+Pasted image 20240702110445.png
+The author selected the Spectral clustering algorithm, which is the right one. The left one is KMeans and it is not selected.
+What should be done after the dimensionality reduction is as below.
+Pasted image 20240702125025.png
+The author used Auto-encoder + Convolutional Neural Network (CNN) in this paper. He mentioned that AE can be used along with Long short-term memory networks (LSTMs) (able to learn long term dependency) and SINDy (able to unveil governing equations from raw data)
+Pasted image 20240702132959.png
+So I can also use my HWA data for reconstruction, through this AE+CNN method.</p>
+<hr />
+<p>&gt;  Annotations
+&gt; As previously mentioned, an AE is a multi-layered neural network, composed of an encoder and a decoder, separated by a “bottleneck.”
+&gt; p. 7
+&gt;
+&gt; As a first step, the input data are compressed into a lower-dimensional space by the encoder.
+&gt; p. 7
+&gt;
+&gt; Then, the decoder reconstitutes the original input by using the compressed information embedded in the “latent space,”
+&gt; Note: Latent space: 潜在空间（？）
+&gt; p. 7
+&gt;
+&gt; leveraged
+&gt; Note: 杠杆作用
+&gt; p. 7
+&gt;
+&gt; The size of the bottleneck constrains the amount of information allowed to traverse the full network by imposing a bottleneck dimension (much) smaller than the dimension required to express the original data.
+&gt; p. 7
+&gt;
+&gt; POD is intrinsically a linear regression method, and it essentially learns a linear transformation that projects the data into another space
+&gt; p. 7
+&gt;
+&gt; The AE is capable of modeling complex non-linear functions and consequently is more effective
+&gt; p. 7
+&gt;
+&gt; The compression performance operated by an AE can be drastically increased with respect to POD by using non-linear activation functions with bias, and by increasing the number of layers (depth). However, the more elaborate the AE becomes, the harder it is to extract the modes, and ultimately to interpret them.
+&gt; p. 7
+&gt;
+&gt; Even if the dynamics in the latent space mimics the fluid dynamics in the original space, data in the latent space cannot be directly easily related to the physics of the flow.
+&gt; p. 8
+&gt;
+&gt; The role of convolutional layers is to identify patterns by tuning the filters and the bias, while the role of pooling layers is to select only the most important of them by reducing the dimensionality of each feature map (pooling is also referred to as sub-sampling or down-sampling)
+&gt; p. 8
+&gt;
+&gt; fluid flows, even if turbulent and thus chaotic, contain influential coherent structures and feature certain aspects of order and organization. By defining “libraries” of filters able to describe coherent scales, the CNN can thus be applied to the identification of patterns featuring in such flows.
+&gt; p. 8
+&gt;
+&gt; gradient descent method during the training process
+&gt; p. 9
+&gt;
+&gt; The cost function introduced is designed for flows populated by a broad spectrum of eddy sizes; the advantage of using this method over the standard MSE requires further investigations.
+&gt; p. 9
+&gt;
+&gt; As the POD’s temporal coefficients describe the fluid dynamics, and because the AE with a bottleneck dimension of 3 yields only three temporal coefficients, only three POD modes will be used for the reconstruction.
+&gt; p. 12
+&gt;
+&gt; In the present study, the dimensionality reduction is performed in five steps
+&gt; p. 13
+&gt;
+&gt; ● In the first step, a low-dimensional projection subspace is identified by using the AE. ● In the second step, this low-dimensional representation is exploited to efficiently cluster the data set by similarity principles. ● In the third step, a dynamical model describing the transition probabilities from one cluster to another is derived. ● Finally, in steps 4 and 5, the decoder layer is used to determine a low-dimensional dynamical system in the original data space.
+&gt; p. 13
+&gt;
+&gt; The encoded features form a loop, where a revolution is equivalent to a shedding cycle.
+&gt; p. 14
+&gt;
+&gt; They can be arranged, broadly, in two groups:
+&gt; p. 14
+&gt;
+&gt; (i) based on their “distance” to neighbors—the “K-means” clustering method being probably the most popular algorithm
+&gt; p. 14
+&gt;
+&gt; (ii) based on their connectivity—in which case points widely separated may lie in the same cluster and points even extremely close can be split into different clusters.
+&gt; p. 14
+&gt;
+&gt; Spectral clustering is one method, among others, based on the principle of connectivity.
+&gt; p. 14
+&gt;
+&gt; In the second method, based on the principle of connectivity between points, items that share a common attribute—in this case, position within an identifiable coherent region, belong to the same cluster.
+&gt; p. 14
+&gt;
+&gt; spectral clustering algorithm
+&gt; p. 15
+&gt;
+&gt; ach FIG. 14. Probabilistic clustered dynamical model. Probability values are estimated in percentage terms and given by the integers. (a) Probabilities for the flow to stay in its current configuration (same cluster) and (b) probabilities for the flow to navigate from one state to another. cluster is associated with a flow state, forming the “skeleton” of the flow-dynamical system.
+&gt; Note: Each cluster is like a mode, as represented in Fig. 14
+&gt; p. 15
+&gt;
+&gt; cluster-based reduced-order modeling
+&gt; p. 15
+&gt;
+&gt; Convolutional Neural Network (CNN)
+&gt; p. 16
+&gt;
+&gt; once the training phase is completed, the combination of the AE with the CNN can be used to predict the flow evolution from an initial condition.
+&gt; p. 16
+&gt;
+&gt; long short-term memory networks27 (LSTMs), which are capable of learning longterm dependencies, connecting previous time-delayed information to the current time step
+&gt; p. 19
+&gt;
+&gt; By combining an AE with another data-driven method called SINDy
+&gt; p. 19</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-56e60b7c11855727.html">Auto-encoder-assisted analysis of amplitude and wavelength modulation of near-wall turbulence by outer large-scale structures in channel flow at friction Reynolds number of 5200</a></li><li><a href="note-a02e0ce2de1b9330.html">Reduced-order modeling of advection-dominated systems with recurrent neural networks and convolutional autoencoders</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-1210b0975d0c6aa4.html">Machine Learning and Flow Reconstruction</a></li><li><a href="note-56e60b7c11855727.html">Auto-encoder-assisted analysis of amplitude and wavelength modulation of near-wall turbulence by outer large-scale structures in channel flow at friction Reynolds number of 5200</a></li><li><a href="note-a02e0ce2de1b9330.html">Reduced-order modeling of advection-dominated systems with recurrent neural networks and convolutional autoencoders</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-scale proper orthogonal decomposition of complex fluid flows | Haoran Du</title>
+  <meta name="description" content="POD retains energetic structures but can mix distinct time scales within one mode.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-10142b5c28673a60.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Multi-scale proper orthogonal decomposition of complex fluid flows | Haoran Du">
+  <meta property="og:description" content="POD retains energetic structures but can mix distinct time scales within one mode.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-10142b5c28673a60.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Multi-scale proper orthogonal decomposition of complex fluid flows</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: M. A. Mendez, M. Balabane, J.-M. Buchlin
+DOI: <a href="https://doi.org/10.1017/jfm.2019.212">10.1017/jfm.2019.212</a> 
+Publication: Journal of Fluid Mechanics
+Date: 2019-07-10</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>POD retains energetic structures but can mix distinct time scales within one mode. How can energy optimality and spectral separation be balanced? mPOD filters correlation information into frequency bands, extracts modes within each band, and compares the result with other decompositions.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>POD retains energetic structures but can mix distinct time scales within one mode.</p>
+<h4>Problem Statement</h4>
+<p>A decomposition or correlation is useful only if its assumptions and retained scales match the flow question.</p>
+<h4>Methods</h4>
+<p>Multiscale POD combines frequency filtering with POD and is compared against Fourier, DMD and POD on synthetic, simulated and PIV datasets.</p>
+<h4>Evaluation</h4>
+<p>Mode convergence, feature detection and time–frequency localization are compared with DFT, DMD and POD in three test cases.</p>
+<h4>Conclusion</h4>
+<p>The multiscale POD method separates structures by time–frequency content and is evaluated against POD, DMD and Fourier methods on synthetic, numerical and time-resolved PIV cases.</p>
+<h4>Additional Notes</h4>
+<p>Mode energy, reconstruction error and physical importance need not rank structures in the same order.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-08cfb346133d4755.html">Sieber 2016</a> — <strong>Filtering and orthogonality compared:</strong> Both filter correlation information to avoid mixing frequencies within POD modes. Mendez partitions the correlation matrix by frequency band, performs POD within each band, and uses QR correction to restore orthogonality. Sieber filters along the matrix diagonals. Mendez explicitly contrasts the two methods, making filter choice and modal orthogonality the key comparison.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>POD 擅长保留能量，却常把不同时间尺度混在一个模态中；怎样兼顾能量与频带分离？mPOD 在相关矩阵上分频过滤，再提取各尺度的最优模态，并与其他分解方法比较。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>POD 擅长保留能量，却常把不同时间尺度混在一个模态中；怎样兼顾能量与频带分离？</p>
+<h4>问题陈述</h4>
+<p>分解或相关分析是否有用，取决于其假设和保留尺度是否符合流动问题。</p>
+<h4>方法</h4>
+<p>多尺度 POD 结合频率滤波与 POD，并在合成、模拟和 PIV 数据上与傅里叶、DMD、POD 方法比较。</p>
+<h4>评估</h4>
+<p>在三个案例中，以模态收敛、特征识别及时频定位能力与 DFT、DMD、POD 比较。</p>
+<h4>结论</h4>
+<p>多尺度 POD 按时频内容分离结构，并在合成、数值和时间分辨 PIV 案例中与 POD、DMD 及傅里叶方法比较。</p>
+<h4>补充笔记</h4>
+<p>模态能量、重建误差与物理重要性未必会给结构排出相同顺序。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-08cfb346133d4755.html">Sieber 2016</a> — <strong>过滤与正交性的比较：</strong>两篇都用过滤改善 POD 的频率混合问题，但 mPOD 用分频带的相关矩阵与各尺度 POD，再通过 QR 修正正交性；Sieber 用相关矩阵对角过滤。Mendez 在算法正文明确比较两种方法的正交性，因此可直接对照频带选择和模态性质。（依据 / Evidence：Mendez §3.2–3.3（尤其 PDF 第19页）；Sieber §4.2（PDF 第25页）。）</li>
+</ul>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; No Zotero annotations imported yet.</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-08cfb346133d4755.html">Spectral proper orthogonal decomposition</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-08cfb346133d4755.html">Spectral proper orthogonal decomposition</a></li><li><a href="note-489625c919463d0e.html">Modal Decomposition and Stochastic Estimation</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -101,3 +101,54 @@ To add a People page when a group is established:
 3. Run `npm run build` and `npm run check`. The new page automatically appears in every navigation bar and has its own active state.
 
 Use the same pattern for News, Resources, or Opportunities when real content is available. To adopt a group identity, update the shared `name`, `tagline`, and contact values in `site/config.json`, revise each page's title/description, and update the homepage, biography, portrait, social-preview image, and favicon. Academic background can move into a member biography. Existing research and publication pages remain reusable.
+
+## Obsidian Knowledge Planet
+
+`blog.html` opens with an interactive graph of the Knowledge Planet hubs, topics,
+Zotero reading notes, and their real wiki links. Research notes and conference
+slides share one journal listing, category filter, search, and card style. Topic
+filtering applies to research notes and updates both the graph and listing.
+Selecting another category hides the research graph; readers can also collapse it.
+JavaScript initially shows 12 results with a Show more button; without JavaScript
+all entries remain visible. Each node has a static `note-<stable-id>.html` reading page with outgoing
+links and backlinks. Search, topic filtering, dragging, zooming and panning are
+available in the graph; the complete static post list also works without JavaScript.
+Light and dark themes use Obsidian's default neutral surfaces and violet accent.
+The existing Auto mode continues to use local time (07:00–19:00 light).
+
+### Refresh from the vault
+
+Requires Python 3, the packages below, and Node 20 or newer. From this repository:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements-obsidian.txt
+.venv/bin/python scripts/sync-obsidian.py ../Research_Haoran
+npm run build
+npm run check
+npm run preview
+```
+
+The exporter reads only `01-Diary/知识星球.md`, `01-Diary/知识星球/*.md`, and
+`02-Reading/4-zoteronotes/*.md`. It does not copy the vault, PDF library, daily
+journals, or application settings. Local Zotero/PDF links are removed from the
+public rendering; DOI links and imported textual annotations remain. Unknown
+wiki targets display as text. Existing editorial-draft status is visible on every
+reading page. Review the generated content before publishing further additions.
+
+The resulting `assets/knowledge.json` and `note-*.html` files are committed static
+artifacts; visitors need neither Obsidian nor Zotero. This is an explicit snapshot
+sync, not a background watcher. After a refresh, commit and push the changed files
+to the GitHub Pages source branch using your normal deployment workflow.
+
+KaTeX 0.16.22 is bundled locally for mathematical notation; its MIT license is in
+`assets/vendor/katex/LICENSE`. The graph itself has no external runtime dependency.
+
+Checks cover all static pages/assets, unique/reachable graph nodes, resolved edges,
+backlinks, and persistent day/night switching. The exporter preserves original
+vault files unchanged.
+
+The public interface, topic titles, graph summaries, and default reading content
+use English. Original Chinese paper notes and annotations remain in a collapsed
+section on each bilingual reading page. Topic translations live in
+`scripts/topic-labels.json`; adding a new topic requires an English label there.

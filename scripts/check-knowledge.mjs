@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const data=JSON.parse(await readFile(new URL('../assets/knowledge.json',import.meta.url),'utf8'));
+const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+assert.equal(nodes.size,data.nodes.length,'Node IDs must be unique');
+assert.equal(data.nodes.filter(n=>n.kind==='root').length,1);
+const edges=new Set();
+for(const link of data.links){
+ assert(nodes.has(link.source)&&nodes.has(link.target),'Every link must resolve');
+ const key=`${link.source}:${link.target}`;
+ assert(!edges.has(key),'No duplicate directed links');edges.add(key);
+}
+const root=data.nodes.find(n=>n.kind==='root');
+const reached=new Set();
+function visit(id){if(reached.has(id))return;reached.add(id);for(const l of data.links)if(l.source===id)visit(l.target);}
+visit(root.id);
+assert.equal(reached.size,nodes.size,'Every note must be reachable from Knowledge Planet');
+for(const n of data.nodes){
+ const page=await readFile(new URL(`../${n.url}`,import.meta.url),'utf8');
+ assert(!/zotero:\/\/|file:\/\/|\/home\/|<script[^>]*>[^<]+/i.test(n.html),'No local-only links or executable inline markup');
+ for(const l of data.links.filter(l=>l.target===n.id))assert(page.includes(`href="${nodes.get(l.source).url}"`),'Backlink missing');
+}
+console.log(`Verified ${nodes.size} reachable nodes, ${edges.size} directed links and all backlinks.`);

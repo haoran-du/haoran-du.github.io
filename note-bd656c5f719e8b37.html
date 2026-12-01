@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimizing turbulent inflow conditions for large-eddy simulations of the atmospheric boundary layer | Haoran Du</title>
+  <meta name="description" content="An LES of the atmospheric boundary layer depends on the turbulence prescribed at its inlet.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-bd656c5f719e8b37.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Optimizing turbulent inflow conditions for large-eddy simulations of the atmospheric boundary layer | Haoran Du">
+  <meta property="og:description" content="An LES of the atmospheric boundary layer depends on the turbulence prescribed at its inlet.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-bd656c5f719e8b37.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Optimizing turbulent inflow conditions for large-eddy simulations of the atmospheric boundary layer</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Giacomo Lamberti, Clara García-Sánchez, Jorge Sousa, Catherine Gorlé
+DOI: <a href="https://doi.org/10.1016/j.jweia.2018.04.004">10.1016/j.jweia.2018.04.004</a> 
+Publication: Journal of Wind Engineering and Industrial Aerodynamics
+Date: 2018-06-01</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>An LES of the atmospheric boundary layer depends on the turbulence prescribed at its inlet. This paper studies how to choose inflow conditions, and its value lies in the link between boundary setup and downstream flow quality.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>An LES of the atmospheric boundary layer depends on the turbulence prescribed at its inlet.</p>
+<h4>Problem Statement</h4>
+<p>The observed boundary layer changes with stability, surface conditions and measurement scale.</p>
+<h4>Methods</h4>
+<p>Gradient-based optimization adjusts divergence-free digital-filter inflow parameters to match downstream LES turbulence statistics.</p>
+<h4>Evaluation</h4>
+<p>Downstream Reynolds stresses and length scales are compared with targets before and after gradient-based inflow adjustment.</p>
+<h4>Conclusion</h4>
+<p>Gradient-based adjustment of digital-filter inflow parameters brings downstream LES turbulence statistics closer to targets; spanwise and vertical stresses and length scales are especially influential.</p>
+<h4>Additional Notes</h4>
+<p>Stability and surface heterogeneity can change which mechanism dominates, so the stated flow regime is part of the result.</p>
+<h3>Related Notes</h3>
+<p>No close paper-to-paper connection has been established yet.</p>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>大气边界层 LES 的结果依赖入口湍流条件。本文研究如何设置来流，核心是入口配置与下游流场质量之间的关系。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>大气边界层 LES 的结果依赖入口湍流条件。</p>
+<h4>问题陈述</h4>
+<p>边界层观测结果会随稳定度、地表条件和测量尺度变化。</p>
+<h4>方法</h4>
+<p>通过梯度优化调整无散度数字滤波入口参数，使下游 LES 湍流统计量接近目标。</p>
+<h4>评估</h4>
+<p>比较梯度调整入口参数前后下游雷诺应力和长度尺度与目标值的差异。</p>
+<h4>结论</h4>
+<p>通过梯度优化调整数字滤波入口参数，可使下游 LES 湍流统计量更接近目标；横向和垂向应力及长度尺度尤其关键。</p>
+<h4>补充笔记</h4>
+<p>稳定度和地表非均匀性会改变主导机制，因此研究所限定的流态本身也是结论的一部分。</p>
+<h3>相关文献</h3>
+<p>尚未建立足够紧密的论文间关联。</p>
+<hr />
+<h2>Original research notes</h2>
+<h3>Notes</h3>
+<h6>Research Objective</h6>
+<p>作者的研究目标。  </p>
+<h6>Problem Statement</h6>
+<p>问题陈述，要解决什么问题？  </p>
+<h6>Methods</h6>
+<p>We employ the divergence-free turbulent inflow condition developed by Xie and Castro (Kim et al., 2013), which uses the mean velocity profile, Reynolds stress profiles and turbulence length scales as input parameters.</p>
+<h6>Evaluation</h6>
+<p>作者如何评估自己的方法，有没有问题或者可以借鉴的地方。  </p>
+<h6>Conclusion</h6>
+<p>作者给了哪些strong conclusion, 又给了哪些weak conclusion?  </p>
+<h6>Notes</h6>
+<hr />
+<p>&gt;  Annotations
+&gt; We employ the divergence-free turbulent inflow condition developed by Xie and Castro (Kim et al., 2013), which uses the mean velocity profile, Reynolds stress profiles and turbulence length scales as input parameters.
+&gt; p. 33
+&gt;
+&gt; The computational domain is 10 m in the streamwise direction (x), 4 m in the vertical direction (y) and 3 m in the spanwise direction (z). I
+&gt; p. 34
+&gt;
+&gt; a slip boundary condition at the top
+&gt; p. 34
+&gt;
+&gt; At the lower wall, a rough-wall logarithmic wall function is employed.
+&gt; p. 34
+&gt;
+&gt; The left and right boundaries are periodic, and the outlet is a pressureoutlet.
+&gt; p. 34
+&gt;
+&gt; At the inlet we impose the logarithmic mean velocity profile from the experiment.
+&gt; p. 34
+&gt;
+&gt; Synthetic turbulence is inserted just downstream of the inlet at the inflow generation plane, using the digital filter method developed by Xie and Castro (Xie and Castro, 2008; Kim et al., 2013).
+&gt; p. 34
+&gt;
+&gt; 5 m downstream of the inflow generation plane
+&gt; p. 35
+&gt;
+&gt; a decrease in turbulence kinetic energy of up to 50%
+&gt; p. 35</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><p>None yet.</p><h3>Backlinks</h3><ul><li><a href="note-f382028481320177.html">LES and Roughness Modelling</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

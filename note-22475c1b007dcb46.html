@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Towards a simplified dynamic wake model using POD analysis | Haoran Du</title>
+  <meta name="description" content="Can a few modes describe the dominant motion of a changing turbine wake? The authors apply a modified POD to an LES wake and connect leading modes to horizontal and vertical wake meandering and rotor-load variations.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-22475c1b007dcb46.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Towards a simplified dynamic wake model using POD analysis | Haoran Du">
+  <meta property="og:description" content="Can a few modes describe the dominant motion of a changing turbine wake? The authors apply a modified POD to an LES wake and connect leading modes to horizontal and vertical wake meandering and rotor-load variations.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-22475c1b007dcb46.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Towards a simplified dynamic wake model using POD analysis</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: David Bastine, Björn Witha, Matthias Wächter, Joachim Peinke
+DOI: <a href="https://doi.org/10.3390/en8020895">10.3390/en8020895</a> 
+Publication: Energies
+Date: 2015-01-28</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>Can a few modes describe the dominant motion of a changing turbine wake? The authors apply a modified POD to an LES wake and connect leading modes to horizontal and vertical wake meandering and rotor-load variations.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>Can a few modes describe the dominant motion of a changing turbine wake?</p>
+<h4>Problem Statement</h4>
+<p>Wake or performance changes can reflect the rotor, inflow, operating point or surrounding terrain; these effects need to be distinguished.</p>
+<h4>Methods</h4>
+<p>Actuator-disk LES of a wind-turbine wake is post-processed with modified POD to link spatial modes and time-dependent wake quantities.</p>
+<h4>Evaluation</h4>
+<p>Modal reconstructions are judged using wake-center motion and turbine-relevant quantities, not only recovered turbulent kinetic energy.</p>
+<h4>Conclusion</h4>
+<p>A small set of modified POD modes captures key wake dynamics, but mode value depends on the downstream quantity of interest; kinetic-energy recovery alone is an insufficient model criterion.</p>
+<h4>Additional Notes</h4>
+<p>Separate changes in the incoming wind from changes caused by rotor control, placement or terrain before attributing power or wake differences.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-b4bf2248a53a9487.html">Dar 2022</a> — <strong>Wake-center and meandering diagnostics:</strong> Dar tracks the velocity-deficit center to quantify terrain-dependent wake meandering and cites Bastine at that methodological point. Bastine relates deficit-center motion to the first POD modes. The diagnostics are directly comparable, but their weighting differs: Dar uses the velocity deficit while Bastine uses the square of a preprocessed deficit.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>风机尾流变化很复杂，能否用少数几个模态描述主要运动？作者对大涡模拟的尾流作经过预处理的 POD，将前几个模态与尾流左右、上下摆动及转子受力联系起来。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>风机尾流变化很复杂，能否用少数几个模态描述主要运动？</p>
+<h4>问题陈述</h4>
+<p>尾流或性能变化可能来自转子、来流、运行工况或周围地形，需要区分这些因素。</p>
+<h4>方法</h4>
+<p>对风机致动盘 LES 尾流应用改进 POD，将空间模态与随时间变化的尾流量联系起来。</p>
+<h4>评估</h4>
+<p>用尾流中心运动和风机相关量评价模态重建，而不只看恢复的湍动能。</p>
+<h4>结论</h4>
+<p>少量经修改的 POD 模态可捕捉关键尾流动力学，但模态价值取决于下游关注的量；仅凭湍动能恢复率不足以评价模型。</p>
+<h4>补充笔记</h4>
+<p>归因功率或尾流差异前，要区分来流变化与转子控制、安装位置或地形造成的变化。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-b4bf2248a53a9487.html">Dar 2022</a> — <strong>尾流中心与摆动诊断：</strong>Dar 的结果章节用速度亏损中心刻画地形后的尾流摆动，并在该方法处引用 Bastine；Bastine 将亏损中心轨迹与前两阶 POD 系数联系起来。可比较中心轨迹与模态对摆动的描述，但两文的亏损权重不同：Dar 的公式用速度亏损，Bastine 的公式用预处理亏损的平方。（依据 / Evidence：Dar §3.6、式(11–12)（PDF 第13–14页）；Bastine §5.1、式(18)（PDF 第16页）。）</li>
+</ul>
+<hr />
+<h2>Original research notes</h2>
+<h3>Notes</h3>
+<h6>Research Objective</h6>
+<p>Try the POD modes on actuator disk model wake  </p>
+<h6>Problem Statement</h6>
+<p>/</p>
+<h6>Methods</h6>
+<p>A modified POD analysis has been applied to the large eddy simulation of an actuator disk in a turbulent atmospheric boundary layer.  </p>
+<h6>Evaluation</h6>
+<p>/</p>
+<h6>Conclusion</h6>
+<p>/</p>
+<h6>Notes</h6>
+<p>/</p>
+<hr />
+<p>&gt;  Annotations
+&gt; No Zotero annotations imported yet.</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-b4bf2248a53a9487.html">Wind turbine wakes on escarpments: A wind-tunnel study</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-03ced3d8fc3451ec.html">Wind-Turbine Wakes and Modelling</a></li><li><a href="note-b4bf2248a53a9487.html">Wind turbine wakes on escarpments: A wind-tunnel study</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

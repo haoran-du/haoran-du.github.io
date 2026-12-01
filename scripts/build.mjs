@@ -8,6 +8,7 @@ const read = (file) => readFile(path.join(root, file), 'utf8');
 const config = JSON.parse(await read('site/config.json'));
 const publications = JSON.parse(await read('publications.json')).sort((a, b) => b.year - a.year);
 const posts = JSON.parse(await read('site/posts.json'));
+const knowledge = JSON.parse(await read('assets/knowledge.json')); 
 if (!Array.isArray(posts)) throw new Error('site/posts.json must contain an array');
 const slugs = new Set();
 for (const post of posts) {
@@ -21,7 +22,7 @@ const dateLabel = (date) => new Intl.DateTimeFormat('en-US', { year: 'numeric', 
 const layout = await read('site/layout.html');
 // Change asset URLs when their content changes so cached Pages styles stay current.
 const assetUrl = async (file) => `${file}?v=${createHash('sha256').update((await read(file)).replace(/\r\n/g, '\n')).digest('hex').slice(0, 12)}`;
-const assets = { 'asset.stylesheet': await assetUrl('style.css'), 'asset.script': await assetUrl('scripts.js'), 'asset.theme': await assetUrl('theme.js') };
+const assets = { 'asset.stylesheet': await assetUrl('style.css'), 'asset.script': await assetUrl('scripts.js'), 'asset.theme': await assetUrl('theme.js'), 'asset.graph': await assetUrl('knowledge.js') };
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const doi = (value = '') => {
   const clean = value.trim().replace(/^doi:\s*/i, '').replace(/^https?:\/\/doi\.org\//i, '');
@@ -42,11 +43,30 @@ for (const post of posts) {
   const category = post.category || 'Note';
   if (!postCategories.has(category)) postCategories.set(category, category);
 }
-const postFilters = [...postCategories].map(([value, label]) => `<option value="${escape(value)}">${escape(label)}</option>`).join('\n');
-const postList = posts.length ? posts.map((post) => `<article class="blog-entry" data-category="${escape(post.category || 'Note')}">
-  <div class="post-meta"><span>${escape(post.category || 'Note')}</span><time datetime="${escape(post.date)}">${dateLabel(post.date)}</time></div>
-  <div><h3><a href="blog-${escape(post.slug)}.html">${escape(post.title)}</a></h3><p>${escape(post.summary)}</p></div>
-</article>`).join('\n') : '<p class="blog-empty">No posts published yet. Research notes and course materials will appear here as they become available.</p>';
+const researchNotes = knowledge.nodes.filter(n => n.kind === 'paper');
+const hubs = knowledge.nodes.filter(n => n.kind === 'hub');
+const nodeMap = new Map(knowledge.nodes.map(n => [n.id, n]));
+const memberships = new Map(knowledge.nodes.map(n => [n.id, new Set()]));
+for (const hub of hubs) {
+  const seen = new Set();
+  function visit(id) {
+    if (seen.has(id)) return;
+    seen.add(id); memberships.get(id).add(hub.id);
+    if (nodeMap.get(id).kind !== 'paper') knowledge.links.filter(l => l.source === id).forEach(l => visit(l.target));
+  }
+  visit(hub.id);
+}
+const entries = [
+  ...posts.map(p => ({...p, url: `blog-${p.slug}.html`, search: [p.title, p.summary, p.author].join(' ')})),
+  ...researchNotes.map(n => ({title:n.title, summary:n.summary_en || n.summary, category:'Research note', url:n.url, node:n.id,
+    search:[n.title,n.label,n.authors,n.summary,n.summary_en,...n.tags].join(' '), groups:[...memberships.get(n.id)].join(' ')}))
+];
+const categoryCounts = new Map([...postCategories].map(([key]) => [key, entries.filter(e => e.category === key).length]));
+const postFilters = [...postCategories].map(([value, label]) => `<option value="${escape(value)}">${escape(label)} (${categoryCounts.get(value)})</option>`).join('\n');
+const postList = entries.map(entry => `<article class="blog-entry" data-category="${escape(entry.category)}" data-search="${escape(entry.search)}" data-groups="${entry.groups || ''}"${entry.node ? ` data-node="${entry.node}"` : ''}>
+  <div class="post-meta"><span>${escape(postCategories.get(entry.category) || entry.category)}</span>${entry.date ? `<time datetime="${escape(entry.date)}">${dateLabel(entry.date)}</time>` : '<span>Working note</span>'}</div>
+  <div><h3><a href="${entry.url}">${escape(entry.title)}</a></h3><p>${escape(entry.summary)}</p></div>
+</article>`).join('\n');
 let stale = false;
 const files = new Set();
 const ids = new Set();
@@ -75,6 +95,9 @@ async function buildPage(page, content, extra = {}) {
     publications: papers,
     posts: postList,
     postFilters,
+    'knowledge.count': knowledge.nodes.filter(n => n.kind !== 'paper').length,
+    'knowledge.groups': hubs.map(n => `<option value="${n.id}">${escape(n.title)}</option>`).join(''),
+    'knowledge.list': knowledge.nodes.filter(n => n.kind !== 'paper').map(n => `<li data-node="${n.id}"><a href="${n.url}">${escape(n.title)}</a></li>`).join('\n'),
     ...extra
   };
   const render = (template) => template.replace(/\{\{([\w.-]+)\}\}/g, (_, key) => {
@@ -99,6 +122,16 @@ for (const post of posts) {
     'post.dateLabel': dateLabel(post.date),
     'post.content': await read(`site/posts/${post.slug}.html`)
   });
+}
+for (const note of knowledge.nodes) {
+  const incoming = knowledge.links.filter(l => l.target === note.id).map(l => knowledge.nodes.find(n => n.id === l.source));
+  const outgoing = knowledge.links.filter(l => l.source === note.id).map(l => knowledge.nodes.find(n => n.id === l.target));
+  const list = notes => notes.length ? `<ul>${notes.map(n => `<li><a href="${n.url}">${escape(n.title)}</a></li>`).join('')}</ul>` : '<p>None yet.</p>';
+  await buildPage({ id: 'blog', file: note.url, title: `${note.title} | ${config.name}`, description: note.summary_en || note.summary || note.title },
+    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    ${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3>${list(outgoing)}<h3>Backlinks</h3>${list(incoming)}</section></article>`);
 }
 // Keep existing bookmarks useful after a page is consolidated.
 for (const redirect of config.redirects ?? []) {

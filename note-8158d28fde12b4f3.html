@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparison of four large-eddy simulation research codes and effects of model coefficient and inflow turbulence in actuator-line-based wind turbine modeling | Haoran Du</title>
+  <meta name="description" content="If four LES codes use similar actuator-line settings, will they predict the same wake? This comparison separates agreement in blade loads and near-wake quantities from differences driven by inflow, discretization, and subgrid modeling.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-8158d28fde12b4f3.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Comparison of four large-eddy simulation research codes and effects of model coefficient and inflow turbulence in actuator-line-based wind turbine modeling | Haoran Du">
+  <meta property="og:description" content="If four LES codes use similar actuator-line settings, will they predict the same wake? This comparison separates agreement in blade loads and near-wake quantities from differences driven by inflow, discretization, and subgrid modeling.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-8158d28fde12b4f3.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Comparison of four large-eddy simulation research codes and effects of model coefficient and inflow turbulence in actuator-line-based wind turbine modeling</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Luis A. Martínez-Tossas, Matthew J. Churchfield, Ali Emre Yilmaz, Hamid Sarlak, Perry L. Johnson, Jens N. Sørensen, Johan Meyers, Charles Meneveau
+DOI: <a href="https://doi.org/10.1063/1.5004710">10.1063/1.5004710</a>
+Publication: Journal of Renewable and Sustainable Energy
+Date: 2018-05-01</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>If four LES codes use similar actuator-line settings, will they predict the same wake? This comparison separates agreement in blade loads and near-wake quantities from differences driven by inflow, discretization, and subgrid modeling.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>If four LES codes use similar actuator-line settings, will they predict the same wake?</p>
+<h4>Problem Statement</h4>
+<p>Wake or performance changes can reflect the rotor, inflow, operating point or surrounding terrain; these effects need to be distinguished.</p>
+<h4>Methods</h4>
+<p>Four actuator-line LES codes are compared while varying subgrid coefficient and inflow turbulence, using blade loads and wake metrics.</p>
+<h4>Evaluation</h4>
+<p>Four codes are compared on blade loads and wake breakdown while subgrid coefficient and inflow turbulence are varied.</p>
+<h4>Conclusion</h4>
+<p>Across four actuator-line LES codes, subgrid-model coefficient changes have little effect on mean blade loads but can strongly shift wake breakdown under uniform laminar inflow.</p>
+<h4>Additional Notes</h4>
+<p>Separate changes in the incoming wind from changes caused by rotor control, placement or terrain before attributing power or wake differences.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-8afe6bba7802bc08.html">Wang 2019</a> — <strong>ALM validation and error sources:</strong> Both test rotor and wake predictions from LES with actuator-line models. Martínez-Tossas compares four solvers, SGS choices, and inflow conditions, showing that matched blade loads need not imply matched wake transition. Wang compares normal and controlled operation with wind-tunnel data and discusses grid, airfoil-polar, and unsteady-aerodynamics errors. Together they help design validation metrics.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>四套大涡模拟代码使用相近的 actuator-line 设置，是否会得到相同的风机尾流？论文对照叶片载荷与近尾流，展示模型一致性、入流条件、数值离散和亚格子模型可能分别影响哪些结果。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>四套大涡模拟代码使用相近的 actuator-line 设置，是否会得到相同的风机尾流？</p>
+<h4>问题陈述</h4>
+<p>尾流或性能变化可能来自转子、来流、运行工况或周围地形，需要区分这些因素。</p>
+<h4>方法</h4>
+<p>比较四种致动线 LES 代码，并改变亚格子系数及入口湍流，以叶片载荷和尾流指标评估。</p>
+<h4>评估</h4>
+<p>改变亚格子系数和入口湍流时，以叶片载荷和尾流破碎比较四种代码。</p>
+<h4>结论</h4>
+<p>在四种致动线 LES 代码对比中，亚格子模型系数对平均叶片载荷影响较小，却能在均匀层流入口下显著改变尾流破碎位置。</p>
+<h4>补充笔记</h4>
+<p>归因功率或尾流差异前，要区分来流变化与转子控制、安装位置或地形造成的变化。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-8afe6bba7802bc08.html">Wang 2019</a> — <strong>ALM验证与误差来源：</strong>两篇都检验 LES–ALM 的转子量和尾流。Martínez-Tossas 比较四个求解器、SGS 和入流条件，显示叶片载荷一致并不保证尾流转捩一致；Wang 对照风洞的正常／控制工况，讨论网格、翼型极曲线及非定常气动误差。可联合设计验证指标，分辨转子模型与尾流分辨率的问题。（依据 / Evidence：Martínez-Tossas §VII（PDF 第13页）；Wang §6（PDF 第13–14页）。）</li>
+</ul>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; No Zotero annotations imported yet.</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-8afe6bba7802bc08.html">Wake behavior and control: comparison of LES simulations and wind tunnel measurements</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-03ced3d8fc3451ec.html">Wind-Turbine Wakes and Modelling</a></li><li><a href="note-8afe6bba7802bc08.html">Wake behavior and control: comparison of LES simulations and wind tunnel measurements</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

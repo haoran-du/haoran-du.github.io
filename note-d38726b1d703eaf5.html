@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction | Haoran Du</title>
+  <meta name="description" content="Can coarse measurements of one velocity component recover a fuller turbulent field? This study combines POD with linear stochastic estimation, mapping sparse measurements to state-space modal coefficients and testing which large and small scales can be reconstructed.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-d38726b1d703eaf5.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction | Haoran Du">
+  <meta property="og:description" content="Can coarse measurements of one velocity component recover a fuller turbulent field? This study combines POD with linear stochastic estimation, mapping sparse measurements to state-space modal coefficients and testing which large and small scales can be reconstructed.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-d38726b1d703eaf5.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>On combining linear stochastic estimation and proper orthogonal decomposition for flow reconstruction</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Bérengère Podvin, Sylvain Nguimatsia, Jean-Marc Foucaut, Christophe Cuvier, Yann Fraigneau
+DOI: <a href="https://doi.org/10.1007/s00348-018-2513-4">10.1007/s00348-018-2513-4</a> 
+Publication: Experiments in Fluids
+Date: 2018-03-01</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>Can coarse measurements of one velocity component recover a fuller turbulent field? This study combines POD with linear stochastic estimation, mapping sparse measurements to state-space modal coefficients and testing which large and small scales can be reconstructed.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>Can coarse measurements of one velocity component recover a fuller turbulent field?</p>
+<h4>Problem Statement</h4>
+<p>A decomposition or correlation is useful only if its assumptions and retained scales match the flow question.</p>
+<h4>Methods</h4>
+<p>Linear stochastic estimation and POD reconstruct turbulent flow fields from limited measurements, with scale-by-scale comparison to reference data.</p>
+<h4>Evaluation</h4>
+<p>Energy capture and space–time statistics of reconstructed modes are compared with the reference flow scale by scale.</p>
+<h4>Conclusion</h4>
+<p>LSE–POD reconstructs energetic large-scale modes well; small scales cannot be recovered exactly, yet the estimated fields retain broadly similar spatial and temporal statistics.</p>
+<h4>Additional Notes</h4>
+<p>Mode energy, reconstruction error and physical importance need not rank structures in the same order.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-da5deb05b81c91bb.html">Durgesh 2010</a> — <strong>Flow-reconstruction frameworks compared:</strong> Both estimate POD coefficients from limited measurements and then reconstruct a flow field. Durgesh uses surface pressure and multiple time delays to recover wake dynamics; Podvin maps POD coefficients from measurement space to state space with linear stochastic estimation. Compare their time windows, mode truncation, and limits on recovering small scales.</li>
+<li><a href="note-d4802ac7420d430e.html">Perret 2016</a> — <strong>Complementary sparse-measurement reconstruction:</strong> Perret uses quadratic stochastic estimation trained on wind-tunnel PIV to extend a few field sonic-anemometer signals into a spatial street-canyon field. Podvin uses a linear map between POD coefficients to recover a field from sparse observations. Both solve observation-to-state estimation, but differ in basis and nonlinearity; full instantaneous validation of the Perret field is limited.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>测量只有粗网格和单一速度分量时，能否重建更完整的湍流场？论文把 POD 与线性随机估计结合，在模态系数空间中从稀疏观测推断完整速度场，并检查大尺度和小尺度分别能恢复到什么程度。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>测量只有粗网格和单一速度分量时，能否重建更完整的湍流场？</p>
+<h4>问题陈述</h4>
+<p>分解或相关分析是否有用，取决于其假设和保留尺度是否符合流动问题。</p>
+<h4>方法</h4>
+<p>结合线性随机估计与 POD 从有限测量重建湍流场，并逐尺度与参考数据比较。</p>
+<h4>评估</h4>
+<p>逐尺度比较重建模态与参考流场的能量捕获及时空统计量。</p>
+<h4>结论</h4>
+<p>LSE–POD 能较好重建高能大尺度模态；小尺度无法精确恢复，但估计场仍保留大体相近的时空统计特征。</p>
+<h4>补充笔记</h4>
+<p>模态能量、重建误差与物理重要性未必会给结构排出相同顺序。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-da5deb05b81c91bb.html">Durgesh 2010</a> — <strong>重建框架比较：</strong>两篇把有限观测映射到 POD 系数后重建流场。Durgesh 用表面压力及多时间延迟恢复尾流动态；Podvin 在观测空间与状态空间的 POD 系数之间做 LSE。可以直接比较时间窗口、截断模态、过拟合及小尺度信息不可恢复的问题。（依据 / Evidence：Durgesh §5.5–6（PDF 第11–12页）；Podvin §4（PDF 第11页）。）</li>
+<li><a href="note-d4802ac7420d430e.html">Perret 2016</a> — <strong>稀疏观测重建的互补实现：</strong>Perret 用风洞 PIV 训练的二次随机估计，将现场少量声速风速仪信号扩展为空间流场；Podvin 用 POD 空间中的线性映射恢复稀疏观测未覆盖的速度场。二者直接对应“观测到状态”的估计问题，可比较基函数截断与非线性项的作用；Perret 的现场完整瞬时场验证受限。（依据 / Evidence：Perret §6（PDF 第23–24页）；Podvin §4（PDF 第11页）。）</li>
+</ul>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; No Zotero annotations imported yet.</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-d4802ac7420d430e.html">Combining wind-tunnel and field measurements of street-canyon flow via stochastic estimation</a></li><li><a href="note-da5deb05b81c91bb.html">Multi-time-delay LSE-POD complementary approach applied to unsteady high-Reynolds-number near wake flow</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-489625c919463d0e.html">Modal Decomposition and Stochastic Estimation</a></li><li><a href="note-d4802ac7420d430e.html">Combining wind-tunnel and field measurements of street-canyon flow via stochastic estimation</a></li><li><a href="note-da5deb05b81c91bb.html">Multi-time-delay LSE-POD complementary approach applied to unsteady high-Reynolds-number near wake flow</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

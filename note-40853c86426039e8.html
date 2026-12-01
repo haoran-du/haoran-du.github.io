@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Representing surface roughness in eddy resolving simulation | Haoran Du</title>
+  <meta name="description" content="Must every roughness element be meshed to simulate a rough wall? This study replaces resolved geometry with distributed quadratic drag and compares the resulting flow with obstacle-resolving cases to identify effects driven primarily by form drag.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-40853c86426039e8.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Representing surface roughness in eddy resolving simulation | Haoran Du">
+  <meta property="og:description" content="Must every roughness element be meshed to simulate a rough wall? This study replaces resolved geometry with distributed quadratic drag and compares the resulting flow with obstacle-resolving cases to identify effects driven primarily by form drag.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-40853c86426039e8.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Representing surface roughness in eddy resolving simulation</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Joel Varghese, Paul A. Durbin
+DOI: <a href="https://doi.org/10.1017/jfm.2020.368">10.1017/jfm.2020.368</a> 
+Publication: Journal of Fluid Mechanics
+Date: 2020-08-25</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>Must every roughness element be meshed to simulate a rough wall? This study replaces resolved geometry with distributed quadratic drag and compares the resulting flow with obstacle-resolving cases to identify effects driven primarily by form drag.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>Must every roughness element be meshed to simulate a rough wall?</p>
+<h4>Problem Statement</h4>
+<p>The flow structure must be interpreted in relation to the stated geometry, Reynolds number and incoming boundary layer.</p>
+<h4>Methods</h4>
+<p>Eddy-resolving simulations compare roughness representations, including a drag model and geometrically resolved obstacles.</p>
+<h4>Evaluation</h4>
+<p>Eddy-resolving drag-model results are compared with geometrically resolved roughness through mean flow and near-wall structures.</p>
+<h4>Conclusion</h4>
+<p>A near-wall quadratic drag representation can reproduce dominant roughness effects in eddy-resolving simulation without explicitly meshing every asperity, though it changes detailed near-wall structures.</p>
+<h4>Additional Notes</h4>
+<p>Compare the Reynolds-number and roughness regimes before transferring the structure or scaling to another flow.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-ac923ae7f8b8d9b8.html">Bucquet 2023</a> — <strong>Drag parameterization tested across studies:</strong> Both test whether distributed drag can reproduce turbulence above roughness without resolving every element. Bucquet explicitly compares its results with Varghese and notes that a drag-only canopy cannot recover local recirculation within the canopy. Together they identify where the efficient drag–porosity approximation works and where resolved geometry is needed.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>模拟粗糙壁面时，是否必须把每个粗糙元都画进网格？作者用分布式二次阻力代替显式几何，再与解析粗糙元的流动比较，以判断上方湍流中哪些效应主要来自阻力。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>模拟粗糙壁面时，是否必须把每个粗糙元都画进网格？</p>
+<h4>问题陈述</h4>
+<p>流动结构需要结合研究中的几何、雷诺数与来流边界层解释。</p>
+<h4>方法</h4>
+<p>用解析涡流的数值模拟比较粗糙度表示方式，包括阻力模型与显式几何障碍物。</p>
+<h4>评估</h4>
+<p>通过平均流和近壁结构，将解析涡流阻力模型结果与显式几何粗糙度比较。</p>
+<h4>结论</h4>
+<p>近壁二次阻力表示无需逐一划分粗糙凸起网格，也能在解析涡流模拟中重现粗糙度的主要影响，但会改变近壁细节结构。</p>
+<h4>补充笔记</h4>
+<p>把结构或尺度律推广到其他流动前，应先比较雷诺数与粗糙度工况。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-ac923ae7f8b8d9b8.html">Bucquet 2023</a> — <strong>阻力参数化的结果互证：</strong>两篇在结果中检验不显式解析全部粗糙元时，体积阻力能否再现上方粗糙壁面湍流。Bucquet 的结论直接对照 Varghese，并指出缺少显式障碍物时仍不能恢复冠层内局地回流；这给出 drag–porosity 模型的适用边界。（依据 / Evidence：Bucquet §3.3（PDF 第118页，正文第83页）；Varghese §8（PDF 第18–19页）。）</li>
+</ul>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; Quite interestingly, the dominant, large eddies, seen over rough walls, do not depend on the presence of geometrical elements.
+&gt; p. 1
+&gt;
+&gt; They form in the mean shear
+&gt; p. 1
+&gt;
+&gt; Rough surfaces break up the streaks that are seen over smooth walls
+&gt; p. 1
+&gt;
+&gt; The Townsend hypothesis is that, beyond a few roughness heights from the wall, the Reynolds stresses scale on friction velocity, irregardless of whether the wall is rough or smooth.
+&gt; p. 2
+&gt;
+&gt; Flack, Schultz &amp; Shapiro (2005) confirmed experimentally, that the Reynolds stresses for two types of surface roughness agree, above 3ks, with those on smooth wall,
+&gt; p. 2
+&gt;
+&gt; A corollary to Townsend’s hypothesis is that roughness can be replaced by a force that produces the same drag as the geometrical roughness.
+&gt; Note: 推论
+&gt; p. 2
+&gt;
+&gt; The distributed force is less popular in Reynolds-averaged Navier–Stokes (RANS) models, but is more attractive for present purposes
+&gt; p. 2
+&gt;
+&gt; The force is a quadratic drag, times a shape function of wall distance
+&gt; p. 2
+&gt;
+&gt; Busse &amp; Sandham (2012) applied the quadratic drag model
+&gt; p. 2
+&gt;
+&gt; The quadratic drag model was also studied by Krumbein et al. (2017) in the context of very large eddy simulation.
+&gt; p. 2
+&gt;
+&gt; Solver details
+&gt; Note: Since we are looking at transient but not steady state...we should use unbounded instead of bounded
+&gt; p. 3
+&gt;
+&gt; The pressure–velocity equations were solved by the PISO (pressureimplicit with splitting of operators) algorithm, with two corrector steps. Gaussian finite volume integration with linear interpolation (second-order accurate) was employed for spatial discretization. The Sweby limiter was applied on the advective terms of the
+&gt; p. 3
+&gt;
+&gt; The
+&gt; p. 3
+&gt;
+&gt; Sweby
+&gt; Note: Limited schemes on divScheme(?) - limitedLinear?
+&gt; https://doc.cfd.direct/openfoam/user-guide-v12/fvschemes
+&gt; p. 3
+&gt;
+&gt; k and ω equations. A second-order, implicit, finite difference scheme was used for temporal discretization. The matrix system of the pressure equation was solved by the generalized geometric-algebraic multigrid method, with Gauss–Seidel as the smoother. The U, k and ω equations were solved by the symmetric Gauss–Seidel method.
+&gt; p. 4
+&gt;
+&gt; temporal
+&gt; Note: ddtscheme-very likely it used Backward
+&gt; p. 4
+&gt;
+&gt; geometric-algebraic
+&gt; Note: GAMG method in fvSolution
+&gt; p. 4
+&gt;
+&gt; Gauss–Seidel
+&gt; Note: smoother in fvScheme
+&gt; p. 4
+&gt;
+&gt; The U, k and ω equations were solved by the symmetric Gauss–Seidel method.
+&gt; Note: solver: smooth solver (?)
+&gt; smoother: GaussSeidel
+&gt; p. 4
+&gt;
+&gt; where Ub is the averaged streamwise bulk velocity
+&gt; p. 4
+&gt;
+&gt; The cube-roughened channel (CR)
+&gt; p. 5
+&gt;
+&gt; kp
+&gt; Note: kp=k=height of a cube
+&gt; p. 5
+&gt;
+&gt; roughness model (RM)
+&gt; p. 5
+&gt;
+&gt; smooth channel (SM)
+&gt; p. 5
+&gt;
+&gt; The flow at the inlet was recycled from the downstream plane at x = Lrc = 6δ to create fully developed turbulent flow.
+&gt; p. 5
+&gt;
+&gt; n the side view of figure 6, CR and RM have similar appearances
+&gt; p. 7
+&gt;
+&gt; the large eddies are of roughly similar intensity and size.
+&gt; p. 7
+&gt;
+&gt; Do the cubes break up streaks because they are a physical obstruction, because they generate eddies in their wakes; or is breakup due to form drag, exerted as a body force?
+&gt; Note: at y/k=2...
+&gt; p. 7
+&gt;
+&gt; y/k = 2.02 or y/δ = 0.17. The large eddies are similar for RM and CR in figure 8.
+&gt; p. 8
+&gt;
+&gt; at y/k = 4.13, y/δ = 0.34. This is in the outer region, outside the roughness sublayer. Both CR and RM are virtually indistinguishable.
+&gt; Note: Question: since the large scales are formed by the drag in the boundary layer (?), why the SM model is so different from the RM and CR case?
+&gt; Answer: Rough surfaces break up the streaks that are seen over smooth walls
+&gt; p. 8
+&gt;
+&gt; CR (y/k = 0.2)
+&gt; p. 9
+&gt;
+&gt; Specifically, that roughness would only modify the velocity scale (u?), and that the Reynolds stress profiles would collapse, when normalized by u?.
+&gt; p. 9
+&gt;
+&gt; That can be attributed to Reτ being lower for SM
+&gt; p. 9
+&gt;
+&gt; expand on Townsend’s hypothesis: beyond a few roughness heights from the wall, the Reynolds stresses scale on friction velocity, and the turbulence has a similar spectrum of scales for a given Reτ , regardless of whether the wall is rough or smooth.
+&gt; p. 9
+&gt;
+&gt; u′/Ub
+&gt; p. 10
+&gt;
+&gt; u′/u?
+&gt; Note: why is this so different from the Fig.9c? The pattern is the same but the absolute values are bigger in this figure.
+&gt; Answered in the context
+&gt; p. 11</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-ac923ae7f8b8d9b8.html">Towards an integrated multiscale modeling of the atmospheric flow in urban environments</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-ac923ae7f8b8d9b8.html">Towards an integrated multiscale modeling of the atmospheric flow in urban environments</a></li><li><a href="note-f382028481320177.html">LES and Roughness Modelling</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

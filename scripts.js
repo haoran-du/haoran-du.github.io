@@ -2,26 +2,41 @@
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
-// Keep all posts readable without JavaScript; enhance the static list with a filter.
+// One shared search/category/topic state drives the journal and its research graph.
 const blogFilter = document.getElementById('blog-filter');
 const blogCategory = document.getElementById('blog-category');
-const blogFilterStatus = document.getElementById('blog-filter-status');
-const blogFilterEmpty = document.getElementById('blog-filter-empty');
+const blogSearch = document.getElementById('graph-search');
+const blogGroup = document.getElementById('graph-group');
 const blogEntries = [...document.querySelectorAll('#blog-posts .blog-entry')];
-if (blogFilter && blogCategory && blogFilterStatus && blogFilterEmpty && blogEntries.length) {
-  const filterPosts = () => {
-    let visible = 0;
-    for (const entry of blogEntries) {
-      entry.hidden = Boolean(blogCategory.value && entry.dataset.category !== blogCategory.value);
-      if (!entry.hidden) visible++;
-    }
-    blogFilterEmpty.hidden = visible !== 0;
-    blogFilterStatus.textContent = `Showing ${visible} of ${blogEntries.length} ${blogEntries.length === 1 ? 'post' : 'posts'}.`;
+if (blogFilter && blogCategory && blogEntries.length) {
+  const more = document.getElementById('blog-more');
+  let limit = 12;
+  const filterPosts = (reset = true) => {
+    if (reset) limit = 12;
+    const category = blogCategory.value;
+    const research = !category || category === 'Research note';
+    if (!research) blogGroup.value = '';
+    blogGroup.disabled = !research;
+    document.getElementById('graph-explorer').hidden = !research;
+    const query = blogSearch.value.trim().toLowerCase();
+    const matching = blogEntries.filter(entry => (!category || entry.dataset.category === category)
+      && (!query || entry.dataset.search.toLowerCase().includes(query))
+      && (!blogGroup.value || entry.dataset.groups.split(' ').includes(blogGroup.value)));
+    const shown = new Set(matching.slice(0,limit));
+    blogEntries.forEach(entry => { entry.hidden = !shown.has(entry); });
+    document.getElementById('blog-filter-empty').hidden = matching.length !== 0;
+    document.getElementById('blog-filter-status').textContent = `${matching.length} matching posts · ${Math.min(limit,matching.length)} shown`;
+    document.getElementById('results-heading').textContent = category ? blogCategory.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '') : 'All posts';
+    more.hidden = matching.length <= limit;
+    more.textContent = `Show more (${Math.max(0,matching.length-limit)} remaining)`;
+    document.dispatchEvent(new CustomEvent('journal:filter'));
   };
-  blogCategory.addEventListener('change', filterPosts);
-  window.addEventListener('pageshow', filterPosts);
-  filterPosts();
-  blogFilter.hidden = false;
+  blogCategory.addEventListener('change', () => filterPosts());
+  blogSearch.addEventListener('input', () => filterPosts());
+  blogGroup.addEventListener('change', () => filterPosts());
+  more.addEventListener('click', () => { limit += 12; filterPosts(false); });
+  window.addEventListener('pageshow', () => filterPosts());
+  filterPosts(); blogFilter.hidden = false;
 }
 
 // Preserve bookmarks to sections on the former single-page website.

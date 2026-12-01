@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Large-Eddy Simulation of the Atmospheric Boundary Layer | Haoran Du</title>
+  <meta name="description" content="How did LES become a major tool for studying the atmospheric boundary layer, and where are its limits? This review organizes the evidence around subgrid models, convective and stable layers, vegetation and urban canopies, validation, and remaining needs.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-db23cf517c4027a0.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Large-Eddy Simulation of the Atmospheric Boundary Layer | Haoran Du">
+  <meta property="og:description" content="How did LES become a major tool for studying the atmospheric boundary layer, and where are its limits? This review organizes the evidence around subgrid models, convective and stable layers, vegetation and urban canopies, validation, and remaining needs.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-db23cf517c4027a0.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Large-Eddy Simulation of the Atmospheric Boundary Layer</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Rob Stoll, Jeremy A. Gibbs, Scott T. Salesky, William Anderson, Marc Calaf
+DOI: <a href="https://doi.org/10.1007/s10546-020-00556-3">10.1007/s10546-020-00556-3</a> 
+Publication: Boundary-Layer Meteorology
+Date: 2020-12-01</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>How did LES become a major tool for studying the atmospheric boundary layer, and where are its limits? This review organizes the evidence around subgrid models, convective and stable layers, vegetation and urban canopies, validation, and remaining needs.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>How did LES become a major tool for studying the atmospheric boundary layer, and where are its limits?</p>
+<h4>Problem Statement</h4>
+<p>The observed boundary layer changes with stability, surface conditions and measurement scale.</p>
+<h4>Methods</h4>
+<p>This review organizes ABL–LES applications, numerical practice and subgrid closures across major atmospheric regimes.</p>
+<h4>Evaluation</h4>
+<p>The review contrasts SGS closures, numerical practices and application evidence across seven major ABL–LES research areas.</p>
+<h4>Conclusion</h4>
+<p>This review maps ABL–LES development across convective, stable and transitional layers, canopies, urban dispersion, surface heterogeneity and subgrid models rather than reporting one universal closure.</p>
+<h4>Additional Notes</h4>
+<p>Stability and surface heterogeneity can change which mechanism dominates, so the stated flow regime is part of the result.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-47cf2b4f608be285.html">LeMone 2019</a> — <strong>Complementary reviews:</strong> Both papers examine ABL large-eddy simulation, subgrid closures, and convective and stable boundary layers in their main text. LeMone frames the physical questions and history; Stoll compares SGS choices, resolution issues under stable stratification, and model intercomparisons. Read them together to connect the physical overview with numerical evidence.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>大涡模拟如何成为研究大气边界层的主要工具，它在哪些情形下仍有限制？这篇综述按亚格子模型、对流和稳定边界层、植被与城市冠层等问题梳理方法、验证和未来需求。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>大涡模拟如何成为研究大气边界层的主要工具，它在哪些情形下仍有限制？</p>
+<h4>问题陈述</h4>
+<p>边界层观测结果会随稳定度、地表条件和测量尺度变化。</p>
+<h4>方法</h4>
+<p>这篇综述按主要大气流态梳理 ABL–LES 应用、数值实践及亚格子闭合。</p>
+<h4>评估</h4>
+<p>综述跨七类主要 ABL–LES 研究方向比较亚格子闭合、数值实践和应用证据。</p>
+<h4>结论</h4>
+<p>这篇综述梳理 ABL–LES 在对流、稳定和过渡边界层、冠层、城市扩散、地表非均匀性及亚格子模型中的发展，而非提出单一通用闭合。</p>
+<h4>补充笔记</h4>
+<p>稳定度和地表非均匀性会改变主导机制，因此研究所限定的流态本身也是结论的一部分。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-47cf2b4f608be285.html">LeMone 2019</a> — <strong>综述互补：</strong>两篇都在正文讨论 ABL 的 LES、亚格子闭合以及对流和稳定边界层。LeMone 给出物理问题及历史背景，Stoll 进一步比较 SGS 模型、稳定层结下的分辨率和模型互比；可沿同一个物理问题从概念进入数值证据。（依据 / Evidence：LeMone §2c、§4–5（PDF 第6、20–29页）；Stoll §2、§3.1–3.2（PDF 第5–17页）。）</li>
+</ul>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; Some areas of research are conspicuously missing, e.g., LES of the cloud-topped boundary layer.
+&gt; p. 544
+&gt;
+&gt; distinguish between SFS and subgridscale (SGS)
+&gt; p. 545
+&gt;
+&gt; The latter refers to scales that fall below the grid spacing increment and is often used when the numerical grid spacing acts as the filter width in the LES conservation equations, while the former is meant to describe motions whose scales fall below the width of any explicit filter operation. In other words, SGS motions are always unresolved on the computational mesh, while SFS motions may be partially resolved (Fig. 3).
+&gt; p. 545
+&gt;
+&gt; Sullivan et al. (2016) used very high resolution simulations of the GALBS1 case for a detailed examination of the structure of turbulence in the SBL. They identified three-dimensional inclined vortical structures similar to those identified in the neutral ABL
+&gt; p. 557</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-47cf2b4f608be285.html">100 Years of Progress in Boundary Layer Meteorology</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-47cf2b4f608be285.html">100 Years of Progress in Boundary Layer Meteorology</a></li><li><a href="note-745f407f219f0ab4.html">Atmospheric Boundary Layers and Stability</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

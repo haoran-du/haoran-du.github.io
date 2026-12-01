@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis | Haoran Du</title>
+  <meta name="description" content="How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence? The authors derive frequency-domain SPOD from the cross-spectral density and clarify when it agrees with, or differs from, DMD and resolvent analysis.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-a30ee4895d0a7b72.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis | Haoran Du">
+  <meta property="og:description" content="How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence? The authors derive frequency-domain SPOD from the cross-spectral density and clarify when it agrees with, or differs from, DMD and resolvent analysis.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-a30ee4895d0a7b72.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Aaron Towne, Oliver T. Schmidt, Tim Colonius
+DOI: <a href="https://doi.org/10.1017/jfm.2018.283">10.1017/jfm.2018.283</a> 
+Publication: Journal of Fluid Mechanics
+Date: 2018-07-25</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence? The authors derive frequency-domain SPOD from the cross-spectral density and clarify when it agrees with, or differs from, DMD and resolvent analysis.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>How can one identify modes that are both frequency-specific and spatially coherent in statistically stationary turbulence?</p>
+<h4>Problem Statement</h4>
+<p>A decomposition or correlation is useful only if its assumptions and retained scales match the flow question.</p>
+<h4>Methods</h4>
+<p>A theoretical comparison of SPOD, DMD and resolvent analysis establishes their relationships under statistical assumptions.</p>
+<h4>Evaluation</h4>
+<p>Analytical relationships and statistical assumptions distinguish coherent SPOD modes from DMD and resolvent modes.</p>
+<h4>Conclusion</h4>
+<p>The paper shows that SPOD, DMD and resolvent analysis answer different questions; under the stated statistical assumptions, SPOD modes are the ones coherent in both space and time.</p>
+<h4>Additional Notes</h4>
+<p>Mode energy, reconstruction error and physical importance need not rank structures in the same order.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-08cfb346133d4755.html">Sieber 2016</a> — <strong>Important distinction between two SPOD definitions:</strong> Both use the name SPOD, but the definitions differ. Sieber filters the snapshot correlation matrix along its diagonals to constrain modal frequency content. Towne decomposes the cross-spectral density of a stationary flow into single-frequency, space–time-coherent modes. Their modes and assumptions should be compared before choosing an algorithm.</li>
+<li><a href="note-21e29cdbd2659ca7.html">Zeng 2023</a> — <strong>Theory tested against experimental data:</strong> Towne defines frequency-domain SPOD for stationary flows and explains the coherence of its modes. Zeng estimates the cross-spectral density with Welch’s method and compares frequency-domain and time-domain SPOD on swirling-jet measurements. The direct connection is single-frequency modes, spectral separation, and reconstruction trade-offs.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>在统计平稳的湍流中，怎样找到既有单一频率又有空间相干性的模态？作者从互谱密度推导频域 SPOD，并说明它与 DMD 和 resolvent 分析何时相同、何时分歧。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>在统计平稳的湍流中，怎样找到既有单一频率又有空间相干性的模态？</p>
+<h4>问题陈述</h4>
+<p>分解或相关分析是否有用，取决于其假设和保留尺度是否符合流动问题。</p>
+<h4>方法</h4>
+<p>在统计假设下从理论上比较 SPOD、DMD 与预解分析，阐明彼此关系。</p>
+<h4>评估</h4>
+<p>用解析关系与统计假设区分具有时空相干性的 SPOD 模态及 DMD、预解模态。</p>
+<h4>结论</h4>
+<p>论文说明 SPOD、DMD 和预解分析回答的问题不同；在给定统计假设下，SPOD 模态才同时具有空间和时间相干性。</p>
+<h4>补充笔记</h4>
+<p>模态能量、重建误差与物理重要性未必会给结构排出相同顺序。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-08cfb346133d4755.html">Sieber 2016</a> — <strong>同名方法的关键区别：</strong>两篇都称 SPOD，但定义不能混用：Sieber 对快照相关矩阵沿对角线过滤，用时间尺度调节模态的谱内容；Towne 对平稳流的互谱密度分解，得到单频率的时空相干模态。选择算法和解释模态前应对照两者的定义。（依据 / Evidence：Sieber §4.2（PDF 第25页）；Towne §2–3、§7（PDF 第7–12、37–38页）；差异亦见 Perret 2019 方法 §2.3.2。）</li>
+<li><a href="note-21e29cdbd2659ca7.html">Zeng 2023</a> — <strong>理论到实验比较：</strong>Towne 定义平稳流的频域 SPOD 并解释其时空相干性；Zeng 通过 Welch 估计互谱张量，在旋流射流实验中将频域 SPOD 与时域方法直接比较。关联集中在单频率模态、频谱分离和重建取舍。（依据 / Evidence：Towne §3、§7（PDF 第10–12、37–38页）；Zeng §5（PDF 第23–24页）。）</li>
+</ul>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; No Zotero annotations imported yet.</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-08cfb346133d4755.html">Spectral proper orthogonal decomposition</a></li><li><a href="note-21e29cdbd2659ca7.html">Time- and frequency-domain spectral proper orthogonal decomposition of a swirling jet by tomographic particle image velocimetry</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-08cfb346133d4755.html">Spectral proper orthogonal decomposition</a></li><li><a href="note-21e29cdbd2659ca7.html">Time- and frequency-domain spectral proper orthogonal decomposition of a swirling jet by tomographic particle image velocimetry</a></li><li><a href="note-489625c919463d0e.html">Modal Decomposition and Stochastic Estimation</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

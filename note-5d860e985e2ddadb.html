@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedding hard physical constraints in neural network coarse-graining of three-dimensional turbulence | Haoran Du</title>
+  <meta name="description" content="Can a learned turbulence coarse-graining model obey physical constraints by construction? This paper focuses on embedding hard constraints in a neural network, making conservation and model behavior central reading questions.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-5d860e985e2ddadb.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Embedding hard physical constraints in neural network coarse-graining of three-dimensional turbulence | Haoran Du">
+  <meta property="og:description" content="Can a learned turbulence coarse-graining model obey physical constraints by construction? This paper focuses on embedding hard constraints in a neural network, making conservation and model behavior central reading questions.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-5d860e985e2ddadb.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Embedding hard physical constraints in neural network coarse-graining of three-dimensional turbulence</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Arvind T. Mohan, Nicholas Lubbers, Misha Chertkov, Daniel Livescu
+DOI: <a href="https://doi.org/10.1103/PhysRevFluids.8.014604">10.1103/PhysRevFluids.8.014604</a> 
+Publication: Physical Review Fluids
+Date: 2023-01-31</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>Can a learned turbulence coarse-graining model obey physical constraints by construction? This paper focuses on embedding hard constraints in a neural network, making conservation and model behavior central reading questions.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>Can a learned turbulence coarse-graining model obey physical constraints by construction?</p>
+<h4>Problem Statement</h4>
+<p>The central difficulty is separating a useful low-dimensional prediction or reconstruction from a physically meaningful one.</p>
+<h4>Methods</h4>
+<p>A neural coarse-graining model with hard physical constraints is tested on three-dimensional turbulence against conservation and flow metrics.</p>
+<h4>Evaluation</h4>
+<p>The constrained network is assessed on local mass conservation and other three-dimensional flow metrics against unconstrained approaches.</p>
+<h4>Conclusion</h4>
+<p>Embedding hard constraints in the neural coarse-graining model markedly improves local mass conservation in three-dimensional turbulence without sacrificing other reported flow metrics.</p>
+<h4>Additional Notes</h4>
+<p>A good reconstruction score does not by itself establish physical interpretability or transfer to unseen flow conditions.</p>
+<h3>Related Notes</h3>
+<p>No close paper-to-paper connection has been established yet.</p>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>学习型湍流粗粒化模型能否在结构上满足物理约束？本文关注在神经网络中嵌入硬约束，因此守恒性质与模型行为是阅读重点。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>学习型湍流粗粒化模型能否在结构上满足物理约束？</p>
+<h4>问题陈述</h4>
+<p>关键难点是区分低维预测或重建的效果与其物理意义。</p>
+<h4>方法</h4>
+<p>在三维湍流上测试含硬物理约束的神经网络粗粒化模型，并评估守恒及流动指标。</p>
+<h4>评估</h4>
+<p>用局部质量守恒及其他三维流动指标比较受约束网络与无约束方法。</p>
+<h4>结论</h4>
+<p>在神经网络粗粒化模型中嵌入硬约束，显著改善三维湍流的局部质量守恒，同时未牺牲论文报告的其他流动指标。</p>
+<h4>补充笔记</h4>
+<p>重建误差小并不自动说明模型具有物理可解释性，或能迁移到未见过的流动条件。</p>
+<h3>相关文献</h3>
+<p>尚未建立足够紧密的论文间关联。</p>
+<hr />
+<h2>Zotero annotations</h2>
+<p>&gt;  Annotations
+&gt; No Zotero annotations imported yet.</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><p>None yet.</p><h3>Backlinks</h3><ul><li><a href="note-1210b0975d0c6aa4.html">Machine Learning and Flow Reconstruction</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

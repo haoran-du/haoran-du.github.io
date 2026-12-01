@@ -1,17 +1,33 @@
 <div class="container page-heading">
-  <h1>Blog</h1>
-  <p class="page-lead">Conference slides, research notes, practical tutorials, and teaching materials.</p>
+ <p class="eyebrow">RESEARCH JOURNAL</p>
+ <h1>Blog</h1>
+ <p class="page-lead">Research notes, conference slides, and the ideas that connect them.</p>
 </div>
-<section class="container blog-section" aria-labelledby="posts-heading">
-  <h2 id="posts-heading" class="eyebrow">Presentations &amp; notes</h2>
-  <div class="blog-filter" id="blog-filter" hidden>
-    <label for="blog-category">Filter by category</label>
-    <select id="blog-category" aria-controls="blog-posts">
-      <option value="">All posts</option>
-      {{postFilters}}
-    </select>
-    <p class="blog-filter-status" id="blog-filter-status" role="status" aria-live="polite"></p>
+<section class="container blog-section unified-blog" aria-labelledby="posts-heading">
+ <h2 id="posts-heading" class="visually-hidden">Browse the research journal</h2>
+ <div class="blog-filter graph-toolbar" id="blog-filter" hidden>
+  <label for="blog-category">Filter by category<select id="blog-category" aria-controls="blog-posts graph-explorer"><option value="">All posts</option>{{postFilters}}</select></label>
+  <label for="graph-search">Search<input id="graph-search" type="search" placeholder="Title, author, keyword…" aria-controls="blog-posts"></label>
+  <label for="graph-group">Research topic<select id="graph-group" aria-controls="blog-posts"><option value="">All topics</option>{{knowledge.groups}}</select></label>
+ </div>
+ <p class="blog-filter-status" id="blog-filter-status" role="status" aria-live="polite"></p>
+ <details class="knowledge graph-explorer" id="graph-explorer" open>
+  <summary><span>Explore research notes</span><span class="muted">Graph view</span></summary>
+  <div class="graph-controls"><p id="graph-status" role="status">Loading graph…</p><button id="graph-reset" type="button">Reset view</button><button id="graph-pause" type="button" aria-pressed="false">Pause layout</button></div>
+  <div class="graph-workspace">
+   <div class="graph-stage">
+    <svg id="knowledge-graph" viewBox="0 0 1000 680" role="img" aria-label="Interactive research graph. All reading notes are also linked in the post list below."></svg>
+    <div class="graph-zoom"><button type="button" id="graph-zoom-in" aria-label="Zoom in">+</button><button type="button" id="graph-zoom-out" aria-label="Zoom out">−</button></div>
+    <p class="graph-hint">Drag nodes · Scroll to zoom · Drag background to pan · Click to read</p>
+   </div>
+   <aside id="graph-detail" aria-label="Selected note" aria-live="polite"><p class="eyebrow">RESEARCH NOTES</p><h2>Connect your reading</h2><p>Explore connections between topics, or browse the same research notes in the list below.</p><p>Select a node to see its summary and linked notes.</p><p class="muted">Working research notes</p></aside>
   </div>
-  <div id="blog-posts">{{posts}}</div>
-  <p class="blog-empty" id="blog-filter-empty" hidden>No posts in this category yet. Choose another category or All posts.</p>
+  <details class="knowledge-directory"><summary>Topic index · {{knowledge.count}}</summary><ul id="knowledge-list">{{knowledge.list}}</ul></details>
+  <noscript><p>JavaScript is needed for the graph. Read research notes in the post list below.</p></noscript>
+ </details>
+ <div class="journal-list-heading"><h2 id="results-heading">All posts</h2><p class="muted">Reading, presenting, and connecting ideas.</p></div>
+ <div id="blog-posts">{{posts}}</div>
+ <p class="blog-empty" id="blog-filter-empty" hidden>No matching posts. Try another category, topic, or search.</p>
+ <button id="blog-more" type="button" hidden>Show more</button>
 </section>
+<script src="{{asset.graph}}" defer></script>

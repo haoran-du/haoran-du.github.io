@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check && node scripts/check.mjs && node --test scripts/theme.test.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/check.mjs && node --test scripts/theme.test.mjs && node scripts/check-knowledge.mjs",
     "preview": "node scripts/serve.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

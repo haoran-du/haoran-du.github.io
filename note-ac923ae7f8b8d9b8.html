@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Towards an integrated multiscale modeling of the atmospheric flow in urban environments | Haoran Du</title>
+  <meta name="description" content="A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-ac923ae7f8b8d9b8.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Towards an integrated multiscale modeling of the atmospheric flow in urban environments | Haoran Du">
+  <meta property="og:description" content="A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-ac923ae7f8b8d9b8.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Towards an integrated multiscale modeling of the atmospheric flow in urban environments</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: Quentin Bucquet
+DOI: <a href="https://doi.org/Publication:">Publication:</a> 
+Date: 2023-12-15</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once. This thesis compares drag–porosity and obstacle-resolving approaches, asking which above-canopy statistics survive simplification and which within-canopy flows require resolved geometry.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>A city-scale model cannot cheaply resolve every building and the full atmospheric boundary layer at once.</p>
+<h4>Problem Statement</h4>
+<p>Local geometry and upstream or outer-layer flow can both shape the measured urban flow; their effects should be separated.</p>
+<h4>Methods</h4>
+<p>This thesis develops numerical multiscale models; use the chapter-specific method description rather than treating the entire thesis as one experiment.</p>
+<h4>Evaluation</h4>
+<p>The thesis contains multiple model components and validation cases; evidence and limitations should be assessed within each chapter rather than pooled into one score.</p>
+<h4>Conclusion</h4>
+<p>This thesis treats urban atmospheric flow as a multiscale modeling problem; its claims should be assessed chapter by chapter because no single experiment or closure summarizes the full work.</p>
+<h4>Additional Notes</h4>
+<p>The result depends on the tested morphology, location and upstream flow; a single mean profile can obscure spatial variability.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-ccca83c8448979e3.html">Tian 2019</a> — <strong>Obstacle-resolving versus drag-porosity models:</strong> Both compare drag–porosity with obstacle-resolving methods in their results, distinguishing agreement above the canopy from errors in within-canopy structures and TKE budgets. Tian’s thesis details budget and quadrant-event limitations; Bucquet extends the drag model and combines it with an immersed-boundary method. The linked Tian item is the thesis in this vault, not a separate 2021 journal article.</li>
+<li><a href="note-40853c86426039e8.html">Varghese 2020</a> — <strong>Drag parameterization tested across studies:</strong> Both test whether distributed drag can reproduce turbulence above roughness without resolving every element. Bucquet explicitly compares its results with Varghese and notes that a drag-only canopy cannot recover local recirculation within the canopy. Together they identify where the efficient drag–porosity approximation works and where resolved geometry is needed.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>城市尺度模型难以同时解析每栋建筑与整个大气边界层。这篇学位论文比较阻力孔隙模型和显式障碍物方法，讨论何时能保留冠层上方的湍流统计、何时必须解析冠层内部的局地流动。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>城市尺度模型难以同时解析每栋建筑与整个大气边界层。</p>
+<h4>问题陈述</h4>
+<p>局部几何以及上游或外层流动都可能塑造城市流场，需要区分两类影响。</p>
+<h4>方法</h4>
+<p>这篇学位论文建立数值多尺度模型；应按章节记录方法，而非把整篇论文当作单一实验。</p>
+<h4>评估</h4>
+<p>学位论文包含多个模型组成和验证案例；证据与局限应逐章评估，不能合并成单一分数。</p>
+<h4>结论</h4>
+<p>这篇学位论文把城市大气流动作为多尺度建模问题；其结论需要逐章评估，不能用单一实验或闭合模型概括全文。</p>
+<h4>补充笔记</h4>
+<p>结论依赖所测试的形态、位置及上游流动；单一平均廓线可能掩盖空间变化。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-ccca83c8448979e3.html">Tian 2019</a> — <strong>解析障碍物与阻力模型比较：</strong>两篇都在研究结果中比较 drag–porosity 与解析障碍物的方法，区分冠层上方统计量的一致性和冠层内部结构／TKE 预算的偏差。Tian 的论文第5章给出预算和象限事件局限，Bucquet 第3、5章扩展阻力模型及其与 IBM 的组合。这里链接的是库内 Tian 学位论文，不把它误写成另一篇 Tian 2021 期刊论文。（依据 / Evidence：Tian §5.5–5.6（PDF 第145–146页）；Bucquet §3.3、§5.2（PDF 第118、172页）。）</li>
+<li><a href="note-40853c86426039e8.html">Varghese 2020</a> — <strong>阻力参数化的结果互证：</strong>两篇在结果中检验不显式解析全部粗糙元时，体积阻力能否再现上方粗糙壁面湍流。Bucquet 的结论直接对照 Varghese，并指出缺少显式障碍物时仍不能恢复冠层内局地回流；这给出 drag–porosity 模型的适用边界。（依据 / Evidence：Bucquet §3.3（PDF 第118页，正文第83页）；Varghese §8（PDF 第18–19页）。）</li>
+</ul>
+<hr />
+<h2>Original research notes</h2>
+<h3>Notes</h3>
+<h6>Research Objective</h6>
+<p>作者的研究目标。  </p>
+<h6>Problem Statement</h6>
+<p>问题陈述，要解决什么问题？  </p>
+<h6>Methods</h6>
+<p>解决问题的方法/算法是什么？  </p>
+<h6>Evaluation</h6>
+<p>作者如何评估自己的方法，有没有问题或者可以借鉴的地方。  </p>
+<h6>Conclusion</h6>
+<p>作者给了哪些strong conclusion, 又给了哪些weak conclusion?  </p>
+<h6>Notes</h6>
+<p>Pasted image 20241028124323.png
+Pasted image 20241028135725.png
+<strong>Pasted image 20241030132436.png</strong></p>
+<hr />
+<p>&gt;  Annotations
+&gt; tilde symbol denotes the resolved component
+&gt; p. 15
+&gt;
+&gt; SGS subscript de-
+&gt; p. 15
+&gt;
+&gt; notes the subgrid-scale component
+&gt; p. 16
+&gt;
+&gt; a characteristic cutoff length
+&gt; p. 16
+&gt;
+&gt; practically equal to the spatial resolution
+&gt; p. 16
+&gt;
+&gt; A commonly adopted criterion for assessing the quality of LES considers that 80% of the turbulent kinetic energy should reside in the resolved scales (Pope, 2000).
+&gt; p. 16
+&gt;
+&gt; but its influence on the flow is directly accounted for by adding a drag force term in the momentum equations.
+&gt; p. 16
+&gt;
+&gt; often referred to as the drag approach, porous approach, or drag-porosity approach
+&gt; p. 16
+&gt;
+&gt; Despite its evident advantages, this method requires high near-wall resolution, where velocity gradients are important.
+&gt; p. 16
+&gt;
+&gt; This limitation makes it challenging to combine obstacle-resolving methods with unsteady turbulent modeling for large-scale ABL studies, but it can be used in simplified academic configurations
+&gt; p. 16
+&gt;
+&gt; Immersed Boundary Method (IBM)
+&gt; p. 16
+&gt;
+&gt; ⟨φ⟩ is the horizontal average of φ, and φ′′ the spatial deviations therefrom
+&gt; p. 26
+&gt;
+&gt; Therefore, the commutation Reynolds rule (Eq. (2.5)) requires corrections
+&gt; p. 27
+&gt;
+&gt; 1 V0 ZZ Sint ψu.ndS
+&gt; p. 27
+&gt;
+&gt; by applying the superficial or intrinsic spatial averaging operator to the momentum equation
+&gt; p. 27
+&gt;
+&gt; ⟨u′′ i u′′ j ⟩
+&gt; p. 27
+&gt;
+&gt; with the superficial spatial averaging operator, Raupach and Shaw (1982) obtained the following
+&gt; p. 28
+&gt;
+&gt; the TKE budget with the intrinsic spatial average can be obtained, with some additional terms representing corrections for variations of geometry
+&gt; p. 28
+&gt;
+&gt; ⟩iφs
+&gt; p. 28
+&gt;
+&gt; i
+&gt; p. 28
+&gt;
+&gt; i
+&gt; p. 28
+&gt;
+&gt; i
+&gt; p. 28
+&gt;
+&gt; i
+&gt; p. 28
+&gt;
+&gt; A comparison between intrinsic and superficial averages
+&gt; p. 29
+&gt;
+&gt; constant-flux layer approaches were found to be ineffective in the RSL over plant (or urban) canopies
+&gt; p. 31
+&gt;
+&gt; The development of a multilayer urban canopy parameterization based on a drag approach for mesoscale modeling is then carried out with the work of
+&gt; p. 32
+&gt;
+&gt; effect of urban trees
+&gt; p. 32
+&gt;
+&gt; by Mache (2012) in ARPS
+&gt; p. 32
+&gt;
+&gt; However, while its effectiveness for canopy modeling has been demonstrated on flow above the canopy, the drag-porosity model does not capture the flow structure within the canopy, as the obstacles are not explicitly represented.
+&gt; p. 32
+&gt;
+&gt; Therefore, both steady and unsteady flow structures within the canopy are absent
+&gt; p. 32
+&gt;
+&gt; The drag-porosity approach is thus an efficient multilayer model for representing the canopy at the local scale but ineffective at smaller scales like the microscale.
+&gt; p. 32
+&gt;
+&gt; Mache (2012)
+&gt; p. 33
+&gt;
+&gt; Three-dimensional simulations of the atmospheric flow over homogeneous urban canopies on flat terrain were performed within 280h × 140h × 140h m3
+&gt; p. 58
+&gt;
+&gt; 560 × 280 × 59
+&gt; p. 59
+&gt;
+&gt; The lateral boundary conditions are periodic, bottom and top boundary conditions are rigid walls and a 400 m deep Rayleigh damping layer is set at the top of the computational domain in order to absorb upward propagating waves and suppress wave reflection from the rigid top boundary.
+&gt; p. 59
+&gt;
+&gt; The vertical profiles of the initial velocity field
+&gt; p. 59
+&gt;
+&gt; No Coriolis force is applied in our simulations as this study aims to compare results obtained from a drag-porosity atmospheric LES model with experimental results obtained from wind tunnel experiments where Coriolis force does not apply.
+&gt; p. 59
+&gt;
+&gt; u′′ i= ̄ ui − ⟨ ̄ ui⟩ is the spatial variation of  ̄ ui
+&gt; p. 60
+&gt;
+&gt; Figure 3.3:
+&gt; p. 64
+&gt;
+&gt; However it should also be noticed that, in the RSL, smaller and weaker structures (of size of the order of h) co-exist and are superimposed onto larger scale structures (of size of the order of δ)
+&gt; Note: How do we observe that?
+&gt; By finding the intense negative shear stress.
+&gt; p. 64
+&gt;
+&gt; sweeping and ejecting motions highlighted by negative fluctuations of wall-normal shear stress u′w′
+&gt; p. 64
+&gt;
+&gt; are mostly generated by LSMs
+&gt; p. 64
+&gt;
+&gt; As expected, the contribution of Q1 and Q3 events to the Reynolds stress is small compared to the more significant contribution of Q2 and Q4 events.
+&gt; p. 65
+&gt;
+&gt; downward events with positive u′ fluctuations
+&gt; Note: Q4
+&gt; p. 65
+&gt;
+&gt; upward events with negative u′ fluctuations
+&gt; Note: Q2
+&gt; p. 65
+&gt;
+&gt; they conclude that streaks breaking down is not a result of physical obstruction of cubes, but of drag alone.
+&gt; p. 67
+&gt;
+&gt; streamwise and spanwise wavelength λx and λy,
+&gt; p. 67
+&gt;
+&gt; For the spanwise direction, only the self-similar tendency is retaine
+&gt; p. 68
+&gt;
+&gt; Townsend hypothesis of self-similar structures
+&gt; p. 68
+&gt;
+&gt; self-similar eddies scale with wall-normal distance, and that a linear evolution of peak energy production with z/δ should be observed, and with Perret and Patton (2021) above vegetation canopies, where the λ ∝ z2 is observed.
+&gt; p. 68
+&gt;
+&gt; The influence of the choice of domain dimensions too small for the computation of the largest eddies is seen here.
+&gt; p. 68
+&gt;
+&gt; outer peaks are capped at λx/δ = 2.8
+&gt; p. 69
+&gt;
+&gt; The capacity to reproduce coherent turbulent structures observed in the literature with the spectral content
+&gt; p. 69
+&gt;
+&gt; the independence with regards to the packing density.
+&gt; p. 69
+&gt;
+&gt; The result of this trend is an increasing elongation of low- and high-momentum regions as they get wider.
+&gt; p. 69
+&gt;
+&gt; Figures 3.8 (a, c, e) of the pre-multiplied auto-spectra of u within the RSL (z/h = 1.45), show some important differences with characteristics of LSMs developing in the log-layer.
+&gt; p. 71
+&gt;
+&gt; a shift in spectral content
+&gt; p. 71
+&gt;
+&gt; both non self-similar and self-similar eddies
+&gt; Note: ?
+&gt; p. 71
+&gt;
+&gt; decrease of maximum energy peak with packing density
+&gt; p. 71
+&gt;
+&gt; an isolated regime would allow strong penetration of LSMs inside the canopy
+&gt; Note: (a)
+&gt; p. 71
+&gt;
+&gt; This observation is consistent with the “twoscale” behavior brought forward by Reynolds and Castro (2008)
+&gt; p. 73
+&gt;
+&gt; It is observed here that canopy packing density has very small impact on energetic wavelengths of w, contrary to the slight decreasing tendency found in Basley et al. (2019).
+&gt; p. 73
+&gt;
+&gt; dx
+&gt; p. 75
+&gt;
+&gt; as an indication of the presence of very long streamwise-elongated structures
+&gt; Note: This two-point correlation is the indication of the self-similarity of the streamwise component. If the correlation is larger at the same dx, then it means more self-similar at this height.
+&gt; p. 75
+&gt;
+&gt; The correlation reaches the zero level at dx/δ = 1.2 for all heights within the canopy and the RSL for the sparsest canopy
+&gt; p. 75
+&gt;
+&gt; In the spanwise direction, the correlations show an alternating positive-negative trend which is a sign of alternating low- and high- momentum regions
+&gt; p. 76
+&gt;
+&gt; This downwind tilt is estimated using the Ruu(dx, z, zref ) = 0.4 iso-contour (highlighted with white iso-contours in Fig. 3.11),
+&gt; p. 76
+&gt;
+&gt; gives clue about the characteristic length scales of coherent eddies
+&gt; p. 77
+&gt;
+&gt; showing the wall-normal evolution of the integral length scale
+&gt; p. 77
+&gt;
+&gt; integral length scale of the streamwise velocity component are presented in the streamwise (Λux), the spanwise (Λuy ), vertical positive (Λuz+) and vertical negative (Λuz−) directions.
+&gt; p. 77
+&gt;
+&gt; using a drag-porosity approach and a drag coefficient varying with height
+&gt; p. 81
+&gt;
+&gt; Hence, the developed approach could be an essential asset to properly characterize the turbulent flow for wind loading studies on high-rise building in the urban environment, wich remains a challenge despite research efforts on the inflow generation methods for large eddy simulation
+&gt; p. 83
+&gt;
+&gt; However, this approach has proven to be a powerful tool which, when coupled with more detailed neighbourhood scale simulations, should provide access to the multi-scale interactions between the urban boundary layer flow and the flow within the canopy.
+&gt; p. 83
+&gt;
+&gt; methods of synthetic turbulence generation, methods using precursor calculations, and methods using unsteady experimental data
+&gt; p. 128
+&gt;
+&gt; Ideally, a perfect synthetic turbulence inflow should provide a velocity profile, turbulence statistics, energy spectrum, phase information, and spatio-temporal coherence that accurately match the main simulation.
+&gt; p. 129
+&gt;
+&gt; However, it is in practice impossible to generate a turbulence field that fulfills all these properties, resulting in an undesired adaptation zone at the inlet
+&gt; p. 129
+&gt;
+&gt; Therefore, generating accurate synthetic inlet conditions comes down to reducing this adaptation zone as much as possible.
+&gt; p. 129
+&gt;
+&gt; particularly spatial or temporal coherence
+&gt; p. 129
+&gt;
+&gt; More sophisticated synthetic approaches are based on Fourier transforms
+&gt; p. 129
+&gt;
+&gt; in such cases, urban elements must be positioned at a sufficient distance from the recycled plane to avoid the effects of the incoming turbulence.
+&gt; p. 131
+&gt;
+&gt; using precursor simulations
+&gt; p. 131
+&gt;
+&gt; but they are intentionally altered beforehand to mimic synthetic turbulence generation
+&gt; Note: hmmmmmm
+&gt; p. 132
+&gt;
+&gt; demonstrate the feasibility of a hybrid DP/IBM simulation
+&gt; p. 132
+&gt;
+&gt; (Lx, Ly, Lz) = (60h, 14h, 14h)
+&gt; p. 133
+&gt;
+&gt; 300 × 70 × 56
+&gt; p. 133
+&gt;
+&gt; 1200 × 280 × 100
+&gt; p. 133
+&gt;
+&gt; h = 10 m
+&gt; p. 133
+&gt;
+&gt; packing density λp = 25%
+&gt; p. 134
+&gt;
+&gt; ∆x = h/20
+&gt; p. 134
+&gt;
+&gt; ∆x = h/5
+&gt; p. 134
+&gt;
+&gt; z0/h d/h
+&gt; p. 135
+&gt;
+&gt; the PIV measurements of Blackman et al. (2017)
+&gt; Note: Exactly the same results for the P1 P2 P3 locations!
+&gt; p. 136
+&gt;
+&gt; The friction velocity is computed using the constant shear stress region above the canopy in this study
+&gt; p. 137
+&gt;
+&gt; by computing their friction velocities using the total drag
+&gt; p. 137
+&gt;
+&gt; This correction coefficient is computed from the vertical profiles of the Reynolds shear stress averaged over P1, P2 and P3
+&gt; Note: Very interesting!!!
+&gt; p. 137
+&gt;
+&gt; which imposes −u′w′ = 1 in the constant shear region, for all studies.
+&gt; Note: the correction coefficient
+&gt; p. 139
+&gt;
+&gt; Several hypotheses are proposed to explain the presence of this negative Reynolds shear stress peak in our simulations.
+&gt; p. 139
+&gt;
+&gt; turbulent stress tensor
+&gt; p. 142
+&gt;
+&gt; the sum
+&gt; p. 142
+&gt;
+&gt; spatially averaged Reynolds stress ⟨u′iu′j⟩
+&gt; p. 142
+&gt;
+&gt; dispersive stress ⟨u′′ i u′′ j ⟩ = ⟨(ui − ⟨ui⟩) (uj − ⟨uj⟩)⟩
+&gt; p. 142
+&gt;
+&gt; Using the drag-porosity approach to model the urban canopy removes spatial heterogeneities in horizontal directions.
+&gt; p. 142
+&gt;
+&gt; z/h = 0.7
+&gt; p. 142
+&gt;
+&gt; case shows a ratio between 0.1 − 0.2
+&gt; p. 143
+&gt;
+&gt; Therefore, these two other studies confirm that the contribution of the dispersive stress to the total stress is underestimated in IBM_PREC
+&gt; p. 144
+&gt;
+&gt; the dispersive stress cannot be disregarded when aiming to achieve a fine representation of flow within the urban canopy
+&gt; p. 144
+&gt;
+&gt; intrinsic averaging computes values consistently higher than those computed by the superficial averaging
+&gt; p. 144
+&gt;
+&gt; IBM_PREC adequately reproduces the mean vertical profiles at points P1, P2, P3, and P4
+&gt; p. 150
+&gt;
+&gt; in the vertical profiles, as well as in the spectral content
+&gt; p. 150
+&gt;
+&gt; within the canopy
+&gt; p. 150
+&gt;
+&gt; turbulence generation method presented here is designed to preserve first and second-order moments (variances and covariances), spectra, cospectra, and temporal correlations.
+&gt; p. 151
+&gt;
+&gt; Reynolds stress tensor matrix T is calculated and then diagonalized into D, such that
+&gt; Note: Seems like it is SVD
+&gt; p. 151
+&gt;
+&gt; α′
+&gt; p. 152
+&gt;
+&gt; (5.3)
+&gt; Note: I am confused with this equation
+&gt; p. 152
+&gt;
+&gt; The spectral phases φ are then randomly shuffled
+&gt; p. 152
+&gt;
+&gt; At each height, a different random shuffling is applied.
+&gt; p. 152
+&gt;
+&gt; However, spectral phases do play a role in the calculation of cospectra and covariances: naively shuffling these phases would force the covariances towards a statistical zero value (or worse, if the same phases are imposed for all variables).
+&gt; p. 152
+&gt;
+&gt; the auto-correlation coefficient for DP inflow tends to show an alternating positive-negative trend that is more pronounced than for the other inflows.
+&gt; Note: Is it possible that the more pronounced trend is because of a coarse mesh?
+&gt; p. 156
+&gt;
+&gt; The DP inflow shows the existence of coherent turbulent structures similar to
+&gt; p. 157
+&gt;
+&gt; those of the REF inflow
+&gt; p. 158
+&gt;
+&gt; the underestimation of the mean streamwise velocity of DP_TARGET above the canopy
+&gt; p. 162
+&gt;
+&gt; A small reajustment region is observed in the two cases, but the streamwise evolution of the mean flow becomes negligible after the first row of cubes.
+&gt; p. 166
+&gt;
+&gt; streamwise evolution of the mean flow becomes negligible after the first row of cubes.
+&gt; p. 166
+&gt;
+&gt; At first, the target simulations included three additional rows of cubes, with the last row of cubes immediately adjacent to the outlet section.
+&gt; p. 181
+&gt;
+&gt; which eventually propagated upstream, forcing all the target simulations to stop
+&gt; p. 181
+&gt;
+&gt; it was estimated that a length of at least 5h was required to
+&gt; p. 181
+&gt;
+&gt; Additionally, in order to allow for more homogeneous mixing and reduce the wake of these cubes, a porous patch, modeled using the drag porosity approach, is applied over the last 6h in the downstream region of the target simulations
+&gt; p. 182</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-40853c86426039e8.html">Representing surface roughness in eddy resolving simulation</a></li><li><a href="note-ccca83c8448979e3.html">Analysis of the unsteady boundary-layer flow over urban-like canopy using large eddy simulation</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-40853c86426039e8.html">Representing surface roughness in eddy resolving simulation</a></li><li><a href="note-ccca83c8448979e3.html">Analysis of the unsteady boundary-layer flow over urban-like canopy using large eddy simulation</a></li><li><a href="note-f382028481320177.html">LES and Roughness Modelling</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto-encoder-assisted analysis of amplitude and wavelength modulation of near-wall turbulence by outer large-scale structures in channel flow at friction Reynolds number of 5200 | Haoran Du</title>
+  <meta name="description" content="How do outer large-scale motions alter near-wall turbulence? The authors use an autoencoder to separate scales in high-Reynolds-number channel-flow DNS, then analyze modulation of stress amplitude and length scales with conditional statistics.">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/note-56e60b7c11855727.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Auto-encoder-assisted analysis of amplitude and wavelength modulation of near-wall turbulence by outer large-scale structures in channel flow at friction Reynolds number of 5200 | Haoran Du">
+  <meta property="og:description" content="How do outer large-scale motions alter near-wall turbulence? The authors use an autoencoder to separate scales in high-Reynolds-number channel-flow DNS, then analyze modulation of stress amplitude and length scales with conditional statistics.">
+  <meta property="og:url" content="https://haoran-du.github.io/note-56e60b7c11855727.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <script src="scripts.js?v=a03e4b2b72f0" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span>Turbulence, Sensing &amp; Prediction</span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>Auto-encoder-assisted analysis of amplitude and wavelength modulation of near-wall turbulence by outer large-scale structures in channel flow at friction Reynolds number of 5200</h1>
+    <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
+    <p>Authors: L. Agostini, M. Leschziner
+DOI: <a href="https://doi.org/10.1063/5.0123119">10.1063/5.0123119</a> 
+Publication: Physics of Fluids
+Date: 2022-11-01</p>
+<h2>English</h2>
+<h3>Reader’s guide</h3>
+<p>How do outer large-scale motions alter near-wall turbulence? The authors use an autoencoder to separate scales in high-Reynolds-number channel-flow DNS, then analyze modulation of stress amplitude and length scales with conditional statistics. Here machine learning serves as a diagnostic tool, not merely a predictor.</p>
+<h3>Research notes</h3>
+<h4>Research Objective</h4>
+<p>How do outer large-scale motions alter near-wall turbulence?</p>
+<h4>Problem Statement</h4>
+<p>The central difficulty is separating a useful low-dimensional prediction or reconstruction from a physically meaningful one.</p>
+<h4>Methods</h4>
+<p>An autoencoder separates large and small scales in full-volume channel-flow DNS at friction Reynolds number 5200; conditional statistics quantify modulation.</p>
+<h4>Evaluation</h4>
+<p>Scale-separated DNS fields support conditional stress and wavelength-modulation statistics and a test of the quasi-steady hypothesis.</p>
+<h4>Conclusion</h4>
+<p>The paper uses an autoencoder to separate large and small scales in high-Reynolds-number channel-flow DNS, enabling conditional analysis of amplitude and wavelength modulation near the wall.</p>
+<h4>Additional Notes</h4>
+<p>A good reconstruction score does not by itself establish physical interpretability or transfer to unseen flow conditions.</p>
+<h3>Related Notes</h3>
+<ul>
+<li><a href="note-058eb152c89d3a45.html">Agostini 2020</a> — <strong>One tool used for different physical tasks:</strong> The 2020 paper uses an autoencoder representation with other models for low-dimensional prediction and sparse reconstruction. The 2022 paper uses an autoencoder to separate large and small scales in full DNS fields before conditional analysis of near-wall modulation. Compare state compression with physical scale diagnosis; a low-dimensional code is not automatically an interpretable scale separation.</li>
+<li><a href="note-b8b91cc1555ce463.html">Mathis 2009</a> — <strong>Different diagnostics of the same mechanism:</strong> Mathis uses envelope correlations to identify amplitude modulation of near-wall small scales by outer motions. Agostini uses three-dimensional scale separation, conditional joint PDFs, and structure functions to analyze stress and length-scale modulation and test quasi-steady scaling. The diagnostic quantities are related but should not be treated as interchangeable.</li>
+</ul>
+<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>
+<h3>读者导读</h3>
+<p>外层大尺度运动会怎样改变近壁小尺度湍流？论文用自编码器分离高雷诺数槽道流 DNS 中的尺度，再用条件统计分析应力幅值和长度尺度的调制。它的重点是把机器学习当作物理诊断工具，而不只是预测器。</p>
+<h3>研究笔记</h3>
+<h4>研究目标</h4>
+<p>外层大尺度运动会怎样改变近壁小尺度湍流？</p>
+<h4>问题陈述</h4>
+<p>关键难点是区分低维预测或重建的效果与其物理意义。</p>
+<h4>方法</h4>
+<p>用自编码器分离摩擦雷诺数 5200 的全体积槽道流 DNS 大、小尺度，并以条件统计量量化调制。</p>
+<h4>评估</h4>
+<p>尺度分离后的 DNS 场用于计算条件应力和波长调制统计量，并检验准稳态假设。</p>
+<h4>结论</h4>
+<p>论文用自编码器分离高雷诺数槽道流 DNS 的大、小尺度，从而对近壁振幅和波长调制开展条件分析。</p>
+<h4>补充笔记</h4>
+<p>重建误差小并不自动说明模型具有物理可解释性，或能迁移到未见过的流动条件。</p>
+<h3>相关文献</h3>
+<ul>
+<li><a href="note-058eb152c89d3a45.html">Agostini 2020</a> — <strong>共同工具的不同物理用途：</strong>2020 年用 autoencoder 的低维表示配合预测或稀疏重建；2022 年用 autoencoder 分离完整 DNS 场中的大小尺度，再做条件统计以分析近壁调制。两篇可对照网络输出如何从“紧凑状态表示”转为“物理尺度诊断”，不能把低维编码自动等同于可解释的尺度分离。（依据 / Evidence：Agostini 2020 §VIII（PDF 第20页）；Agostini 2022 §VII（PDF 第17页）。）</li>
+<li><a href="note-b8b91cc1555ce463.html">Mathis 2009</a> — <strong>同一机制的不同诊断：</strong>Mathis 用包络相关识别外层大尺度对近壁小尺度的幅值调制；Agostini 用三维尺度分离、条件联合 PDF 和结构函数分析应力及长度尺度调制，并检验准定常缩放。适合对照 AM 指标与条件应力／尺度变化的联系，避免把不同诊断量直接互换。（依据 / Evidence：Mathis §9（PDF 第24–25页）；Agostini §VII（PDF 第17页）。）</li>
+</ul>
+<hr />
+<h2>Original research notes</h2>
+<h3>Notes</h3>
+<h6>Research Objective</h6>
+<p>Use machine learning for scale separation in boundary layer.  </p>
+<h6>Problem Statement</h6>
+<p>how to use Auto-encoder to separate the scales?
+Show scale modulation using the statistics after separation using auto-encoder. (I skipped the part of scale interaction and scale modulation in this paper...this paper did some analysis that I have never done before, so I will come back to this second part later).</p>
+<h6>Methods</h6>
+<p>Auto-encoder as a filter. 0.05% of the original information is available to the decoder for constructing a reduced-order version of the original input  </p>
+<h6>Evaluation</h6>
+<p>comparison between original and large-scales. Pre-multiplied contours are shown to show the separation of the scales. Also the number of filter in AE bottleneck is discussed.  </p>
+<h6>Conclusion</h6>
+<p>Pasted image 20240702153704.png</p>
+<h6>Notes</h6>
+<p>Pasted image 20240702152303.png
+Both encoder and decoder have six convolution layers. Each layer contains two activation maps, andeachisfollowedbyadown-samplinglayerfortheencoderoris preceded by an up-sampling layer for the decoder; the function “exponential linear unit” (elu)42 is used as the activation function. To avoid over-fitting, a Gaussian-noise layer and batch-normalisation layers are added to the AE’s architecture during the training.</p>
+<p>https://github.com/LionelAgo/Vortex_AE/blob/master/Vortex_AutoEncoder.ipynb</p>
+<hr />
+<p>&gt;  Annotations
+&gt; Depending on how its architecture is defined, an AE can serve different purposes, functioning as a denoisor,37 an anomaly detector,38 and estimators,39
+&gt; p. 5
+&gt;
+&gt; The information between the input and the bottleneck is progressively reduced by using several convolutional layers, helping the AE to gradually define which features are the most important by minimizing the absolute value of the reconstruction error
+&gt; p. 5
+&gt;
+&gt; the function “exponential linear unit” (elu)
+&gt; p. 5
+&gt;
+&gt; the encoder has six convolutional layers with two filters, each followed by a subsampling layer
+&gt; p. 5
+&gt;
+&gt; only 0:05% of the original information is available to the decoder for constructing a reduced-order version of the original input that preserves the energetic LS structures present in the original.
+&gt; p. 5
+&gt;
+&gt; The plots convey a well-defined scale separation, with the large scales confined to wavelength values kþ z &gt; 800, which compares to kþ z   100 at which the streamwise energy density peaks at yþ   13.
+&gt; p. 5
+&gt;
+&gt; The scale separation process—specifically, the wavelength separating the small scales from the large scales—is influenced by the AE architecture
+&gt; p. 6
+&gt;
+&gt; in particular, the number of convolutional
+&gt; p. 6
+&gt;
+&gt; layers, the number of down-sampling layers, and the number of filters used for each convolutional layer.
+&gt; p. 7
+&gt;
+&gt; For the statistical analysis to follow, the choice has been made to use two filters (N ¼ 2), separating the large from the small scales at kþ z   700
+&gt; p. 7</p></details>
+    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3><ul><li><a href="note-058eb152c89d3a45.html">Exploration and prediction of fluid dynamical systems using auto-encoder technology</a></li><li><a href="note-b8b91cc1555ce463.html">Large-scale amplitude modulation of the small-scale structures in turbulent boundary layers</a></li></ul><h3>Backlinks</h3><ul><li><a href="note-058eb152c89d3a45.html">Exploration and prediction of fluid dynamical systems using auto-encoder technology</a></li><li><a href="note-1210b0975d0c6aa4.html">Machine Learning and Flow Reconstruction</a></li><li><a href="note-b8b91cc1555ce463.html">Large-scale amplitude modulation of the small-scale structures in turbulent boundary layers</a></li></ul></section></article></main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://haoran-du.github.io/blog.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=259ad0314c14">
+  <link rel="stylesheet" href="style.css?v=b5c22cfde4bb">
   <script src="scripts.js?v=a03e4b2b72f0" defer></script>
 </head>
 <body data-page="blog">
@@ -63,9 +63,10 @@
  <details class="knowledge graph-explorer" id="graph-explorer" open>
   <summary><span>Explore research notes</span><span class="muted">Graph view</span></summary>
   <div class="graph-controls"><p id="graph-status" role="status">Loading graph…</p><button id="graph-reset" type="button">Reset view</button><button id="graph-pause" type="button" aria-pressed="false">Pause layout</button></div>
+  <p class="graph-legend"><span class="hierarchy-key">Topic branches</span><span class="related-key">Related papers</span><span>Knowledge Planet · Research areas · Topics · Papers</span></p>
   <div class="graph-workspace">
    <div class="graph-stage">
-    <svg id="knowledge-graph" viewBox="0 0 1000 680" role="img" aria-label="Interactive research graph. All reading notes are also linked in the post list below."></svg>
+    <svg id="knowledge-graph" viewBox="0 0 1000 680" role="group" tabindex="0" aria-label="Interactive research graph. Use plus and minus to zoom, arrow keys to pan, and R to fit the view. Read notes in the list below."></svg>
     <div class="graph-zoom"><button type="button" id="graph-zoom-in" aria-label="Zoom in">+</button><button type="button" id="graph-zoom-out" aria-label="Zoom out">−</button></div>
     <p class="graph-hint">Drag nodes · Scroll to zoom · Drag background to pan · Click to read</p>
    </div>
@@ -453,7 +454,7 @@
  <p class="blog-empty" id="blog-filter-empty" hidden>No matching posts. Try another category, topic, or search.</p>
  <button id="blog-more" type="button" hidden>Show more</button>
 </section>
-<script src="knowledge.js?v=5ba418a3cfb6" defer></script>
+<script src="knowledge.js?v=6ce154fd75c0" defer></script>
 </main>
   <footer class="site-footer">
     <div class="container footer-bottom">

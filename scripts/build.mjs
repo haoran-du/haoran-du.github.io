@@ -127,8 +127,13 @@ for (const note of knowledge.nodes) {
   const incoming = knowledge.links.filter(l => l.target === note.id).map(l => knowledge.nodes.find(n => n.id === l.source));
   const outgoing = knowledge.links.filter(l => l.source === note.id).map(l => knowledge.nodes.find(n => n.id === l.target));
   const list = notes => notes.length ? `<ul>${notes.map(n => `<li><a href="${n.url}">${escape(n.title)}</a></li>`).join('')}</ul>` : '<p>None yet.</p>';
+  const metadata = Object.entries(note.metadata || {}).map(([key, value]) => {
+    const label = key === 'Date' ? 'Publication date' : key;
+    const content = key === 'DOI' && /^10\.\d{4,9}\//.test(value) ? `<a href="https://doi.org/${escape(value)}">${escape(value)}</a>` : escape(value);
+    return `<div><dt>${escape(label)}</dt><dd>${content}</dd></div>`;
+  }).join('');
   await buildPage({ id: 'blog', file: note.url, title: `${note.title} | ${config.name}`, description: note.summary_en || note.summary || note.title },
-    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>
+    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>${metadata ? `<dl class="note-metadata" aria-label="Paper details">${metadata}</dl>` : ''}
     <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
     ${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}
     <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3>${list(outgoing)}<h3>Backlinks</h3>${list(incoming)}</section></article>`);

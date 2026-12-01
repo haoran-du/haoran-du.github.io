@@ -152,3 +152,11 @@ The public interface, topic titles, graph summaries, and default reading content
 use English. Original Chinese paper notes and annotations remain in a collapsed
 section on each bilingual reading page. Topic translations live in
 `scripts/topic-labels.json`; adding a new topic requires an English label there.
+
+The graph lays out the source hierarchy as Knowledge Planet → research area →
+topic → paper cluster. Hierarchy edges hold the branches together; related-paper
+edges remain visible as faint dashed connections and highlight on selection.
+Search retains ancestor nodes to keep the topic context visible. Reset view
+restores node positions and fits the graph; dragged nodes stay pinned until reset.
+Paper metadata is exported as structured fields and rendered as a definition list,
+with separate author, DOI, publication, and publication-date rows.

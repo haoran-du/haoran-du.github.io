@@ -31,6 +31,15 @@ def export(vault):
             record['label'] = record['title']
         authors = re.search(r'^Authors:\s*(.+)$', body, re.M)
         record['authors'] = authors[1] if authors else ''
+        record['metadata'] = {}
+        if kind == 'paper':
+            for field in ['Authors', 'DOI', 'Publication', 'Date']:
+                match = re.search(r'^' + field + r':[^\S\n]*(.*)$', body, re.M)
+                if match:
+                    value = WIKI.sub(lambda m: m[1].split('|')[-1].split('/')[-1], match[1]).strip()
+                    if value:
+                        record['metadata'][field] = value
+            record['body'] = re.sub(r'^(?:Authors|DOI|Publication|Date):[^\n]*\n?', '', body, flags=re.M)
         records.append(record)
         lookup[key] = lookup[path.stem] = record
     edges = set()

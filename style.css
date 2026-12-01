@@ -1435,3 +1435,25 @@ main {
 
 .original-note { margin:2rem 0; padding:1rem; border:1px solid var(--line); border-radius:6px; }
 .original-note > summary { cursor:pointer; color:var(--accent); }
+
+/* Topic branches stay together; related-paper edges are secondary. */
+.graph-edge.hierarchy { stroke:var(--muted); stroke-opacity:.4; stroke-width:1.2; }
+.graph-edge.related { stroke:var(--muted); stroke-opacity:.12; stroke-width:.8; stroke-dasharray:3 4; }
+.graph-edge.active { stroke:var(--accent); stroke-opacity:.95; stroke-width:1.8; }
+.graph-node .graph-hit { fill:transparent; stroke:none; pointer-events:all; }
+.graph-node .graph-dot { stroke:var(--paper); stroke-width:1; }
+.graph-node text,.graph-node.paper text { opacity:1; stroke-width:3px; vector-effect:non-scaling-stroke; }
+.graph-node.active .graph-hit,.graph-node.neighbor .graph-hit { fill:transparent; stroke:none; }
+.graph-legend { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; color:var(--muted); font-size:.875rem; margin:.5rem 0 1rem; }
+.graph-legend .hierarchy-key::before,.graph-legend .related-key::before { content:''; display:inline-block; width:24px; vertical-align:middle; border-top:2px solid var(--muted); margin-right:.5rem; }
+.graph-legend .related-key::before { border-top-style:dashed; opacity:.6; }
+.graph-hint { background:var(--paper); margin-bottom:.5rem; padding:.25rem; }
+.note-metadata { margin:1.75rem 0; padding:1rem 1.25rem; background:var(--white); border:1px solid var(--line); border-radius:8px; }
+.note-metadata > div { display:grid; grid-template-columns:145px minmax(0,1fr); gap:1rem; padding:.55rem 0; }
+.note-metadata > div + div { border-top:1px solid var(--line); }
+.note-metadata dt { color:var(--muted); font-weight:500; }
+.note-metadata dd { margin:0; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+ .note-metadata > div { grid-template-columns:1fr; gap:.2rem; }
+ .note-metadata dt { font-size:.875rem; }
+}

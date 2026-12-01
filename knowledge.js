@@ -1,4 +1,4 @@
-/* Dependency-free SVG graph. Static reading pages remain available without JS. */
+/* Hierarchical, force-directed reading graph; all edges come from the vault. */
 (async () => {
  const $ = id => document.getElementById(id);
  const svg = $('knowledge-graph');
@@ -10,119 +10,206 @@
   const byId = new Map(nodes.map(n => [n.id,n]));
   const root = nodes.find(n => n.kind === 'root');
   const hubs = nodes.filter(n => n.kind === 'hub');
+  const topics = nodes.filter(n => n.kind === 'topic');
+  const children = new Map(nodes.map(n => [n.id,[]]));
+  const parent = new Map();
   const adjacent = new Map(nodes.map(n => [n.id,new Set()]));
-  links.forEach(l => { adjacent.get(l.source).add(l.target); adjacent.get(l.target).add(l.source); });
-  function descendants(id, visited = new Set()) {
-   if (visited.has(id)) return visited;
-   visited.add(id);
-   if (byId.get(id).kind !== 'paper') links.filter(l => l.source === id).forEach(l => descendants(l.target,visited));
-   return visited;
+  const levels = {root:0,hub:1,topic:2,paper:3};
+  for (const l of links) {
+   adjacent.get(l.source).add(l.target); adjacent.get(l.target).add(l.source);
+   if (levels[byId.get(l.target).kind] === levels[byId.get(l.source).kind]+1) {
+    children.get(l.source).push(byId.get(l.target)); parent.set(l.target,byId.get(l.source));
+   }
   }
-  hubs.forEach((hub,i) => {
-   descendants(hub.id).forEach(id => {byId.get(id).group=i;});
+  function descendants(id, result=new Set()) {
+   if(result.has(id))return result;
+   result.add(id); children.get(id).forEach(n=>descendants(n.id,result));return result;
+  }
+  // Give each topic its own branch and paper cluster; large hubs get wider sectors.
+  let angle=-Math.PI/2;
+  const gap=.22, slot=(Math.PI*2-gap*hubs.length)/topics.length;
+  root.ax=root.ay=0;
+  hubs.forEach((hub,group)=>{
+   const branch=children.get(hub.id);
+   const mid=angle+slot*branch.length/2;
+   hub.ax=Math.cos(mid)*175;hub.ay=Math.sin(mid)*175;
+   descendants(hub.id).forEach(id=>{byId.get(id).group=group;});
+   branch.forEach((topic,i)=>{
+    const theta=angle+slot*(i+.5);
+    topic.ax=Math.cos(theta)*425;topic.ay=Math.sin(theta)*425;
+    children.get(topic.id).forEach((paper,j)=>{
+     const a=j*2.399963+theta, r=46+13*Math.sqrt(j);
+     paper.ax=topic.ax+Math.cos(a)*r;paper.ay=topic.ay+Math.sin(a)*r;
+    });
+   });
+   angle+=slot*branch.length+gap;
   });
   const NS='http://www.w3.org/2000/svg';
-  function element(name, attributes, parent=svg) {
+  function element(name,attributes,parentNode=svg) {
    const el=document.createElementNS(NS,name);
-   for (const [key,value] of Object.entries(attributes)) el.setAttribute(key,value);
-   parent.append(el); return el;
+   for(const [key,value] of Object.entries(attributes))el.setAttribute(key,value);
+   parentNode.append(el);return el;
   }
   const scene=element('g',{}), edgeLayer=element('g',{},scene), nodeLayer=element('g',{},scene);
-  const edgePairs=new Set();
-  const edges=links.filter(l => {const k=[l.source,l.target].sort().join(':');if(edgePairs.has(k))return false;edgePairs.add(k);return true;});
-  edges.forEach(l => {l.a=byId.get(l.source);l.b=byId.get(l.target);l.el=element('line',{'class':'graph-edge'},edgeLayer);});
-  let selected=null, visible=new Set(nodes.map(n=>n.id)), energy=1, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let zoom=1, pan={x:0,y:0}, drag=null, frame;
-  const reduced=paused;
-  const radius=n=>({root:15,hub:12,topic:8,paper:4.5}[n.kind]);
-  nodes.forEach((n,i) => {
-   const angle=(n.group??0)*Math.PI*2/3-Math.PI/2;
-   const jitter=(i*2.399963);
-   const distance=n.kind==='hub'?160:n.kind==='topic'?230:310;
-   n.x=n===root?500:500+Math.cos(angle)*distance+Math.cos(jitter)*85;
-   n.y=n===root?340:340+Math.sin(angle)*distance*.7+Math.sin(jitter)*70;
-   n.vx=n.vy=0;
-   n.el=element('g',{'class':`graph-node ${n.kind}`, 'data-group':n.group??'root'},nodeLayer);
-   const title=element('title',{},n.el);title.textContent=n.title;
-   element('circle',{r:radius(n)},n.el);
-   n.text=element('text',{x:radius(n)+6,y:4},n.el);n.text.textContent=n.label.length>28?n.label.slice(0,27)+'…':n.label;
-   n.el.addEventListener('pointerdown',event=>{event.stopPropagation();svg.setPointerCapture(event.pointerId);drag={node:n,startX:event.clientX,startY:event.clientY,moved:false};});
+  const pairs=new Set();
+  const edges=links.filter(l=>{const key=[l.source,l.target].sort().join(':');if(pairs.has(key))return false;pairs.add(key);return true;});
+  edges.forEach(l=>{
+   l.a=byId.get(l.source);l.b=byId.get(l.target);
+   l.structural=parent.get(l.target)===l.a||parent.get(l.source)===l.b;
+   l.length=Math.hypot(l.a.ax-l.b.ax,l.a.ay-l.b.ay);
+   l.el=element('line',{'class':`graph-edge ${l.structural?'hierarchy':'related'}`,'vector-effect':'non-scaling-stroke'},edgeLayer);
   });
-  function linkTo(n) {const a=document.createElement('a');a.href=n.url;a.textContent=n.title;return a;}
-  function select(n) {
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let selected=null,hovered=null,visible=new Set(nodes.map(n=>n.id)),matches=new Set(visible);
+  let paused=reduced,energy=1,frame=null,zoom=1,pan={x:0,y:0},drag=null,width=800,height=580,filterKey='';
+  const radius=n=>({root:12,hub:9,topic:6,paper:3.5}[n.kind]);
+  nodes.forEach(n=>{
+   n.x=n.ax;n.y=n.ay;n.vx=n.vy=0;
+   n.el=element('g',{'class':`graph-node ${n.kind}`,'data-node':n.id,'data-parent':parent.get(n.id)?.id||'','data-group':n.group??'root'},nodeLayer);
+   element('title',{},n.el).textContent=n.title;
+   n.hit=element('circle',{'class':'graph-hit'},n.el);
+   n.circle=element('circle',{'class':'graph-dot','vector-effect':'non-scaling-stroke'},n.el);
+   n.text=element('text',{},n.el);
+   n.text.textContent=n.kind==='paper'?n.label:n.title;
+   n.el.addEventListener('pointerenter',()=>{hovered=n;render();});
+   n.el.addEventListener('pointerleave',()=>{hovered=null;render();});
+   n.el.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    event.stopPropagation();svg.setPointerCapture(event.pointerId);
+    drag={node:n,startX:event.clientX,startY:event.clientY,moved:false};
+   });
+  });
+  function linkTo(n){const a=document.createElement('a');a.href=n.url;a.textContent=n.title;return a;}
+  function select(n){
    selected=n;const panel=$('graph-detail');panel.replaceChildren();
    const label=document.createElement('p');label.className='eyebrow';label.textContent={root:'KNOWLEDGE PLANET',hub:'RESEARCH AREA',topic:'TOPIC',paper:'READING NOTE'}[n.kind];
    const title=document.createElement('h2');title.textContent=n.title;
    const summary=document.createElement('p');summary.textContent=n.summary_en||'Follow the links to explore related topics and papers.';
    const open=linkTo(n);open.className='note-open';open.textContent='Read note';
    const heading=document.createElement('h3');heading.textContent=`Connections (${adjacent.get(n.id).size})`;
-   const ul=document.createElement('ul');
-   adjacent.get(n.id).forEach(id=>{const li=document.createElement('li');li.append(linkTo(byId.get(id)));ul.append(li);});
-   panel.append(label,title,summary,open,heading,ul);render();
+   const list=document.createElement('ul');
+   adjacent.get(n.id).forEach(id=>{const li=document.createElement('li');li.append(linkTo(byId.get(id)));list.append(li);});
+   panel.append(label,title,summary,open,heading,list);render();
   }
-  function render() {
-   scene.setAttribute('transform',`translate(${pan.x} ${pan.y}) translate(500 340) scale(${zoom}) translate(-500 -340)`);
+  function fit(){
+   const shown=nodes.filter(n=>visible.has(n.id));if(!shown.length)return;
+   const minX=Math.min(...shown.map(n=>n.x)),maxX=Math.max(...shown.map(n=>n.x));
+   const minY=Math.min(...shown.map(n=>n.y)),maxY=Math.max(...shown.map(n=>n.y));
+   zoom=Math.max(.15,Math.min(1.8,(width-110)/Math.max(220,maxX-minX),(height-120)/Math.max(220,maxY-minY)));
+   pan={x:-(minX+maxX)/2*zoom,y:-(minY+maxY)/2*zoom};render();
+  }
+  function render(){
+   scene.setAttribute('transform',`translate(${pan.x} ${pan.y}) scale(${zoom})`);
+   const focus=hovered||selected;
    nodes.forEach(n=>{
     n.el.setAttribute('transform',`translate(${n.x} ${n.y})`);
     n.el.style.display=visible.has(n.id)?'':'none';
-    n.el.classList.toggle('active',selected===n);
-    n.el.classList.toggle('neighbor',Boolean(selected&&adjacent.get(selected.id).has(n.id)));
+    n.el.classList.toggle('active',n===focus);
+    n.el.classList.toggle('neighbor',Boolean(focus&&adjacent.get(focus.id).has(n.id)));
+    n.circle.setAttribute('r',radius(n)/zoom);n.hit.setAttribute('r',Math.max(8,radius(n)+3)/zoom);
    });
    edges.forEach(l=>{
-    for(const [key,value] of Object.entries({x1:l.a.x,y1:l.a.y,x2:l.b.x,y2:l.b.y})) l.el.setAttribute(key,value);
+    for(const [key,value] of Object.entries({x1:l.a.x,y1:l.a.y,x2:l.b.x,y2:l.b.y}))l.el.setAttribute(key,value);
     l.el.style.display=visible.has(l.source)&&visible.has(l.target)?'':'none';
-    l.el.classList.toggle('active',Boolean(selected&&(l.source===selected.id||l.target===selected.id)));
+    l.el.classList.toggle('active',Boolean(focus&&(l.source===focus.id||l.target===focus.id)));
+   });
+   // Keep labels readable in screen pixels; suppress collisions rather than clipping names.
+   const boxes=[];
+   const priority=n=>(n===focus?-2:n===selected?-1:levels[n.kind]);
+   const ordered=[...nodes].sort((a,b)=>priority(a)-priority(b));
+   ordered.forEach(n=>{
+    n.text.style.display='none';
+    if(!visible.has(n.id))return;
+    const show=n.kind!=='paper'||n===focus||n===selected||(filterKey.split('|')[0]&&matches.has(n.id));
+    if(!show)return;
+    const label=n.text.textContent;
+    const font= n.kind==='root'?15:14;
+    n.text.style.fontSize=`${font/zoom}px`;
+    const w=Math.min(width-28,label.length*font*.53),h=font+5;
+    const x=n.x*zoom+pan.x,y=n.y*zoom+pan.y,r=radius(n)+6;
+    const candidates=[{x:x+r,y:y-h/2,anchor:'start',dx:r,dy:font*.35},
+     {x:x-r-w,y:y-h/2,anchor:'end',dx:-r,dy:font*.35},
+     {x:x-w/2,y:y+r,anchor:'middle',dx:0,dy:r+font},
+     {x:x-w/2,y:y-r-h,anchor:'middle',dx:0,dy:-r-4}];
+    const box=candidates.find(b=>b.x>=-width/2+8&&b.x+w<=width/2-8&&b.y>=-height/2+8&&b.y+h<=height/2-8&&!boxes.some(o=>b.x<o.x+o.w+5&&b.x+w+5>o.x&&b.y<o.y+o.h+5&&b.y+h+5>o.y));
+    if(!box)return;
+    boxes.push({...box,w,h});n.text.style.display='';
+    n.text.setAttribute('text-anchor',box.anchor);n.text.setAttribute('x',box.dx/zoom);n.text.setAttribute('y',box.dy/zoom);
    });
   }
-  function tick() {
-   frame=null;
-   if(!paused&&energy>.006) {
-    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++) {
-     const a=nodes[i],b=nodes[j];const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+50;
-     const f=190*energy/d2;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;
-    }
-    edges.forEach(l=>{const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.hypot(dx,dy)||1;const f=(d-(l.a.kind==='paper'&&l.b.kind==='paper'?85:90))*.006*energy; l.a.vx+=dx/d*f;l.a.vy+=dy/d*f;l.b.vx-=dx/d*f;l.b.vy-=dy/d*f;});
-    nodes.forEach(n=>{
-     if(n===root){n.x=500;n.y=340;return;}
-     if(drag?.node===n)return;
-     n.vx=(n.vx+(500-n.x)*.0006*energy)*.82;n.vy=(n.vy+(340-n.y)*.0006*energy)*.82;
-     n.x=Math.max(25,Math.min(975,n.x+n.vx));n.y=Math.max(25,Math.min(645,n.y+n.vy));
-    });
-    energy*=.987;render();frame=requestAnimationFrame(tick);
+  function simulate(){
+   for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+30;
+    const force=26*energy/d2;a.vx+=dx*force;a.vy+=dy*force;b.vx-=dx*force;b.vy-=dy*force;
    }
+   edges.forEach(l=>{
+    const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.hypot(dx,dy)||1;
+    // Hierarchy holds each branch together; related papers exert only a light pull.
+    const force=(d-l.length)*(l.structural?.009:.00015)*energy;
+    l.a.vx+=dx/d*force;l.a.vy+=dy/d*force;l.b.vx-=dx/d*force;l.b.vy-=dy/d*force;
+   });
+   nodes.forEach(n=>{
+    if(n.pinned||drag?.node===n){n.vx=n.vy=0;return;}
+    const anchor=n.kind==='paper'?.035:.09;
+    n.vx=(n.vx+(n.ax-n.x)*anchor*energy)*.7;n.vy=(n.vy+(n.ay-n.y)*anchor*energy)*.7;
+    n.x+=n.vx;n.y+=n.vy;
+   });energy*=.975;
   }
+  function tick(){frame=null;if(paused||energy<.008)return;simulate();render();frame=requestAnimationFrame(tick);}
   function run(){if(!frame&&!paused)frame=requestAnimationFrame(tick);}
-  function point(event) {const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
-  svg.addEventListener('pointerdown',event=>{svg.setPointerCapture(event.pointerId);drag={start:point(event),pan:{...pan},startX:event.clientX,startY:event.clientY};});
+  function point(event){const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+  svg.addEventListener('pointerdown',event=>{
+   if(event.button!==0)return;
+   svg.setPointerCapture(event.pointerId);drag={start:point(event),pan:{...pan},startX:event.clientX,startY:event.clientY};
+  });
   svg.addEventListener('pointermove',event=>{
    if(!drag)return;
    if(Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)>4)drag.moved=true;
+   if(!drag.moved)return;
    const p=point(event);
-   if(drag.node){drag.node.x=(p.x-pan.x-500)/zoom+500;drag.node.y=(p.y-pan.y-340)/zoom+340;energy=.3;run();}
-   else {pan.x=drag.pan.x+p.x-drag.start.x;pan.y=drag.pan.y+p.y-drag.start.y;}
+   if(drag.node){drag.node.x=(p.x-pan.x)/zoom;drag.node.y=(p.y-pan.y)/zoom;drag.node.pinned=true;energy=.25;run();}
+   else{pan.x=drag.pan.x+p.x-drag.start.x;pan.y=drag.pan.y+p.y-drag.start.y;}
    render();
   });
   svg.addEventListener('pointerup',()=>{if(drag?.node&&!drag.moved)select(drag.node);drag=null;});
   svg.addEventListener('pointercancel',()=>{drag=null;});
-  function scale(f){zoom=Math.max(.35,Math.min(4,zoom*f));render();}
-  svg.addEventListener('wheel',event=>{event.preventDefault();scale(event.deltaY<0?1.1:1/1.1);},{passive:false});
+  function scale(f,at={x:0,y:0}){
+   const next=Math.max(.15,Math.min(4,zoom*f)),ratio=next/zoom;
+   pan={x:at.x-(at.x-pan.x)*ratio,y:at.y-(at.y-pan.y)*ratio};zoom=next;render();
+  }
+  svg.addEventListener('wheel',event=>{event.preventDefault();scale(event.deltaY<0?1.12:1/1.12,point(event));},{passive:false});
   $('graph-zoom-in').onclick=()=>scale(1.25);$('graph-zoom-out').onclick=()=>scale(.8);
+  svg.addEventListener('keydown',event=>{
+   if(event.key==='+'||event.key==='=')scale(1.25);
+   else if(event.key==='-')scale(.8);
+   else if(event.key.toLowerCase()==='r')fit();
+   else if(event.key.startsWith('Arrow')){pan.x+=event.key==='ArrowLeft'?35:event.key==='ArrowRight'?-35:0;pan.y+=event.key==='ArrowUp'?35:event.key==='ArrowDown'?-35:0;render();}
+   else return;event.preventDefault();
+  });
   function filter(){
-   const query=$('graph-search').value.trim().toLowerCase();
-   const group=$('graph-group').value;
+   const query=$('graph-search').value.trim().toLowerCase(),group=$('graph-group').value;
    const allowed=group?descendants(group):new Set(nodes.map(n=>n.id));
-   visible=new Set(nodes.filter(n=>allowed.has(n.id)&&[n.title,n.label,n.authors,n.summary,n.summary_en,...n.tags].join(' ').toLowerCase().includes(query)).map(n=>n.id));
+   matches=new Set(nodes.filter(n=>allowed.has(n.id)&&[n.title,n.label,n.authors,n.summary,n.summary_en,...n.tags].join(' ').toLowerCase().includes(query)).map(n=>n.id));
+   visible=new Set(matches);
+   // Retain ancestors so search results still have a visible branch to their topic.
+   for(const id of matches){let n=parent.get(id);while(n){visible.add(n.id);n=parent.get(n.id);}}
    document.querySelectorAll('#knowledge-list li').forEach(li=>{li.hidden=!visible.has(li.dataset.node);});
-   $('graph-status').textContent=`${visible.size} / ${nodes.length} nodes · ${nodes.filter(n=>n.kind==='paper').length} papers · ${links.length} directed links`;
-   render();
+   const paperCount=nodes.filter(n=>n.kind==='paper'&&matches.has(n.id)).length;
+   $('graph-status').textContent=`${paperCount} papers · ${visible.size} nodes · ${topics.length} topic clusters`;
+   const next=query+'|'+group;
+   if(next!==filterKey){filterKey=next;fit();}else render();
   }
   document.addEventListener('journal:filter',filter);
-  $('graph-reset').onclick=()=>{zoom=1;pan={x:0,y:0};select(root);render();};
+  $('graph-reset').onclick=()=>{
+   nodes.forEach(n=>{n.x=n.ax;n.y=n.ay;n.vx=n.vy=0;n.pinned=false;});
+   energy=1;for(let i=0;i<60;i++)simulate();selected=null;hovered=null;fit();run();
+  };
   function pauseLabel(){$('graph-pause').textContent=paused?'Resume layout':'Pause layout';$('graph-pause').setAttribute('aria-pressed',String(paused));}
-  $('graph-pause').onclick=()=>{paused=!paused;if(!paused){energy=.5;run();}pauseLabel();};
-  // Reduced-motion visitors get the deterministic initial arrangement.
-  if(reduced)paused=true;
-  pauseLabel();filter();run();
+  $('graph-pause').onclick=()=>{paused=!paused;if(!paused){energy=.4;run();}pauseLabel();};
+  const resize=()=>{const rect=svg.getBoundingClientRect();if(rect.width<1||rect.height<1)return;width=rect.width;height=rect.height;svg.setAttribute('viewBox',`${-width/2} ${-height/2} ${width} ${height}`);fit();};
+  for(let i=0;i<60;i++)simulate();
+  new ResizeObserver(resize).observe(svg);
+  pauseLabel();filter();resize();run();
  } catch(error) {
   $('graph-status').textContent='The graph could not be loaded. Browse research notes in the post list below.';
   console.error(error);

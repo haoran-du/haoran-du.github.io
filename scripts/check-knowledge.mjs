@@ -21,3 +21,15 @@ for(const n of data.nodes){
  for(const l of data.links.filter(l=>l.target===n.id))assert(page.includes(`href="${nodes.get(l.source).url}"`),'Backlink missing');
 }
 console.log(`Verified ${nodes.size} reachable nodes, ${edges.size} directed links and all backlinks.`);
+
+for (const note of data.nodes.filter(n => n.kind === 'paper')) {
+  const page = await readFile(new URL(`../${note.url}`, import.meta.url), 'utf8');
+  assert(page.includes('class="note-metadata"'), `Missing metadata block: ${note.id}`);
+  for (const [field, value] of Object.entries(note.metadata)) {
+    assert(page.includes(`<dt>${field === 'Date' ? 'Publication date' : field}</dt>`), `Missing metadata row: ${note.id}/${field}`);
+    if (field === 'DOI') assert(page.includes(`href="https://doi.org/${value}"`), `DOI must stay clickable: ${note.id}`);
+  }
+  const topicParents = data.links.filter(l => l.target === note.id && nodes.get(l.source).kind === 'topic');
+  assert.equal(topicParents.length, 1, `Paper must belong to one primary topic cluster: ${note.id}`);
+}
+console.log('Verified separate metadata fields and primary-topic membership for every paper.');

@@ -170,3 +170,9 @@ retains its normal scale. Note pages omit the generated Linked notes footer;
 source-note references and graph connections remain intact.
 
 All news is a primary navigation tab; Home continues to show only the latest five entries.
+
+Home contains the introduction and five latest news cards. Earlier research,
+co-op, and education milestones live in All news. News dates accept `YYYY-MM`
+when only a month is documented and `YYYY-MM-DD` when a day is known; month-only
+records are displayed without an invented day. Old About and Background links
+redirect to the news archive.

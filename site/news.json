@@ -17,6 +17,12 @@
     "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
+    "date": "2026-06",
+    "text": "Returned to École Centrale de Nantes for wind-tunnel experiments on street-canyon flows.",
+    "source": "CV, page 1: visiting research June–August 2026",
+    "periodEnd": "2026-08"
+  },
+  {
     "date": "2026-05-05",
     "text": "Presented our flow-reconstruction research at Western’s Graduate Student Symposium.",
     "source": "CV, page 3: 2026 Annual Graduate Student Symposium, Mechanical and Materials Engineering",
@@ -96,6 +102,12 @@
     "source": "Publisher PDF, page 1: Available online 1 June 2023"
   },
   {
+    "date": "2023-06",
+    "text": "Returned to École Centrale de Nantes to study boundary-layer and street-canyon scale interactions.",
+    "source": "CV, page 1: visiting research June–August 2023",
+    "periodEnd": "2023-08"
+  },
+  {
     "date": "2022-08-30",
     "text": "Presented our street-canyon flow research at PHYSMOD 2022 in Prague.",
     "url": "blog-physmod-2022.html",
@@ -107,12 +119,61 @@
   },
   {
     "date": "2022-04-26",
-    "text": "Started a research visit at École Centrale de Nantes.",
+    "text": "Started a street-canyon flow research visit with Dr. Laurent Perret at École Centrale de Nantes.",
     "source": "User-provided date"
   },
   {
     "date": "2022-01-05",
     "text": "Passed my MESc candidacy exam at Western University.",
     "source": "User-provided date"
+  },
+  {
+    "date": "2021-09",
+    "text": "Started my MESc and graduate research at Western University with Dr. Eric Savory.",
+    "source": "Former Home Background; CV, page 1: MESc and graduate research began September 2021"
+  },
+  {
+    "date": "2020-06",
+    "text": "Graduated with a BEng in Mechanical Engineering from Chongqing University.",
+    "source": "CV, page 1: BEng completed June 2020"
+  },
+  {
+    "date": "2020-05",
+    "text": "Graduated summa cum laude with a BS in Mechanical Engineering from the University of Cincinnati.",
+    "source": "CV, page 1: BS completed May 2020; page 3: summa cum laude, 2020"
+  },
+  {
+    "date": "2019-09",
+    "text": "Started capstone research on small vertical-axis wind turbines with Dr. Ronald Huston at the University of Cincinnati.",
+    "source": "Former Home Background; CV, page 2: undergraduate research September 2019–April 2020",
+    "periodEnd": "2020-04"
+  },
+  {
+    "date": "2019-05",
+    "text": "Started a research co-op at Université Laval’s REGAL centre, studying aluminium–timber connections.",
+    "source": "CV, page 2: Undergraduate Research Assistant (co-op), May–August 2019",
+    "periodEnd": "2019-08"
+  },
+  {
+    "date": "2018-01",
+    "text": "Started research and teaching co-ops at Chongqing University, studying gear systems and supporting engineering courses.",
+    "source": "CV, page 2: research co-op January 2018–April 2019; teaching co-op January–April 2018"
+  },
+  {
+    "date": "2017-05",
+    "text": "Started an application engineering co-op at Eccalc, developing online sheet-metal calculation tools.",
+    "source": "CV, page 2: Application Engineer Assistant (co-op), May–August 2017",
+    "periodEnd": "2017-08"
+  },
+  {
+    "date": "2016-09",
+    "text": "Started a mechanical engineering co-op at TCL Rechi, working on compressor design and testing.",
+    "source": "CV, page 2: Mechanical Engineer Assistant (co-op), September–December 2016",
+    "periodEnd": "2016-12"
+  },
+  {
+    "date": "2015-09",
+    "text": "Started undergraduate studies in mechanical engineering at Chongqing University and the University of Cincinnati.",
+    "source": "CV, page 1: both undergraduate programmes began September 2015"
   }
 ]

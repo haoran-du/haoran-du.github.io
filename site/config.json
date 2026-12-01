@@ -59,7 +59,7 @@
   "redirects": [
     {
       "file": "about.html",
-      "target": "index.html#background",
+      "target": "news.html",
       "label": "Academic background"
     },
     {

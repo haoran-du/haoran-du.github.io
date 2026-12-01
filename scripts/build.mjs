@@ -68,10 +68,11 @@ const postList = entries.map(entry => `<article class="blog-entry" data-category
   <div class="post-meta"><span>${escape(postCategories.get(entry.category) || entry.category)}</span>${entry.date ? `<time datetime="${escape(entry.date)}">${dateLabel(entry.date)}</time>` : '<span>Working note</span>'}</div>
   <div><h3><a href="${entry.url}">${escape(entry.title)}</a></h3><p>${escape(entry.summary)}</p></div>
 </article>`).join('\n');
-const newsDate = date => new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`));
+const newsDate = date => new Intl.DateTimeFormat('en-US', {month:'short', ...(date.length === 10 ? {day:'numeric'} : {}), year:'numeric', timeZone:'UTC'}).format(new Date(`${date.length === 7 ? date + '-01' : date}T00:00:00Z`));
 for (const item of news) {
   for (const date of [item.date, ...(item.endDate ? [item.endDate] : [])]) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(`${date}T00:00:00Z`).toISOString().slice(0,10) !== date) throw new Error(`Invalid news date: ${date}`);
+    const fullDate = date.length === 7 ? date + '-01' : date;
+    if (!/^\d{4}-\d{2}(?:-\d{2})?$/.test(date) || new Date(`${fullDate}T00:00:00Z`).toISOString().slice(0,date.length) !== date) throw new Error(`Invalid news date: ${date}`);
   }
   if (!item.text?.trim() || (item.endDate && item.endDate < item.date)) throw new Error('Invalid news entry');
 }

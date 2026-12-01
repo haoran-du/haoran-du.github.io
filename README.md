@@ -179,3 +179,9 @@ in the source JSON. Old About and Background links
 redirect to the news archive.
 
 News copy uses short, conversational first-person updates, with the underlying events and publication links preserved.
+
+On touch devices, swiping over the graph scrolls the page by default, regardless
+of whether the force layout is paused. A short tap still selects a note. The
+Interact with graph control explicitly enables node dragging and panning; Done
+interacting restores normal scrolling. Touch movement does not trigger hover
+labels or capture a node while the page is in scrolling mode.

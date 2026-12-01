@@ -61,6 +61,24 @@
   });
   let selected=null,hovered=null,visible=new Set(nodes.map(n=>n.id)),matches=new Set(visible);
   let paused=true,energy=1,frame=null,zoom=1,pan={x:0,y:0},drag=null,width=800,height=580,filterKey='';
+  let touchInteraction=false,touchTap=null;
+  const touchControl=$('graph-interact');
+  const touchDevice=navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches;
+  const scrollTouch=event=>event.pointerType==='touch'&&!touchInteraction;
+  function updateTouchMode(){
+   svg.classList.toggle('touch-interactive',touchInteraction);
+   touchControl.setAttribute('aria-pressed',String(touchInteraction));
+   touchControl.textContent=touchInteraction?'Done interacting':'Interact with graph';
+   if(touchDevice) $('graph-hint').textContent=touchInteraction
+    ? 'Drag nodes or background · Use + / − to zoom · Tap Done to scroll'
+    : 'Swipe to scroll · Tap a node to read';
+  }
+  touchControl.hidden=!touchDevice;
+  touchControl.addEventListener('click',()=>{
+   if(drag&&svg.hasPointerCapture(drag.pointerId))svg.releasePointerCapture(drag.pointerId);
+   drag=null;touchTap=null;hovered=null;touchInteraction=!touchInteraction;updateTouchMode();render();
+  });
+  updateTouchMode();
   const radius=n=>({root:12,hub:9,topic:6,paper:3.5}[n.kind]);
   nodes.forEach(n=>{
    n.x=n.ax;n.y=n.ay;n.vx=n.vy=0;
@@ -70,12 +88,18 @@
    n.circle=element('circle',{'class':'graph-dot','vector-effect':'non-scaling-stroke'},n.el);
    n.text=element('text',{},n.el);
    n.text.textContent=n.kind==='paper'?n.label:n.title;
-   n.el.addEventListener('pointerenter',()=>{hovered=n;render();});
-   n.el.addEventListener('pointerleave',()=>{hovered=null;render();});
+   n.el.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=n;render();});
+   n.el.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;hovered=null;render();});
    n.el.addEventListener('pointerdown',event=>{
-    if(event.button!==0)return;
+    if(event.button!==0||event.isPrimary===false)return;
+    if(scrollTouch(event)){
+     // No capture or cancellation: the browser owns scrolling and pinch zoom.
+     touchTap={node:n,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false};
+     return;
+    }
+    if(drag)return;
     event.stopPropagation();svg.setPointerCapture(event.pointerId);
-    drag={node:n,startX:event.clientX,startY:event.clientY,moved:false};
+    drag={node:n,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false};
    });
   });
   function linkTo(n){const a=document.createElement('a');a.href=n.url;a.textContent=n.title;return a;}
@@ -158,11 +182,15 @@
   function run(){if(!frame&&!paused)frame=requestAnimationFrame(tick);}
   function point(event){const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
   svg.addEventListener('pointerdown',event=>{
-   if(event.button!==0)return;
-   svg.setPointerCapture(event.pointerId);drag={start:point(event),pan:{...pan},startX:event.clientX,startY:event.clientY};
+   if(event.button!==0||event.isPrimary===false||scrollTouch(event)||drag)return;
+   svg.setPointerCapture(event.pointerId);drag={pointerId:event.pointerId,start:point(event),pan:{...pan},startX:event.clientX,startY:event.clientY};
   });
   svg.addEventListener('pointermove',event=>{
-   if(!drag)return;
+   if(scrollTouch(event)){
+    if(touchTap?.pointerId===event.pointerId&&Math.hypot(event.clientX-touchTap.startX,event.clientY-touchTap.startY)>10)touchTap.moved=true;
+    return;
+   }
+   if(!drag||drag.pointerId!==event.pointerId)return;
    if(Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)>4)drag.moved=true;
    if(!drag.moved)return;
    const p=point(event);
@@ -170,13 +198,24 @@
    else{pan.x=drag.pan.x+p.x-drag.start.x;pan.y=drag.pan.y+p.y-drag.start.y;}
    render();
   });
-  svg.addEventListener('pointerup',()=>{if(drag?.node&&!drag.moved)select(drag.node);drag=null;});
-  svg.addEventListener('pointercancel',()=>{drag=null;});
+  svg.addEventListener('pointerup',event=>{
+   if(scrollTouch(event)){
+    if(touchTap?.pointerId===event.pointerId&&!touchTap.moved&&Math.hypot(event.clientX-touchTap.startX,event.clientY-touchTap.startY)<=10)select(touchTap.node);
+    touchTap=null;return;
+   }
+   if(drag?.pointerId!==event.pointerId)return;
+   if(drag.node&&!drag.moved)select(drag.node);
+   drag=null;
+  });
+  svg.addEventListener('pointercancel',event=>{
+   if(drag?.pointerId===event.pointerId)drag=null;
+   if(touchTap?.pointerId===event.pointerId)touchTap=null;
+  });
   function scale(f,at={x:0,y:0}){
    const next=Math.max(.15,Math.min(4,zoom*f)),ratio=next/zoom;
    pan={x:at.x-(at.x-pan.x)*ratio,y:at.y-(at.y-pan.y)*ratio};zoom=next;render();
   }
-  svg.addEventListener('wheel',event=>{event.preventDefault();scale(event.deltaY<0?1.12:1/1.12,point(event));},{passive:false});
+  svg.addEventListener('wheel',event=>{if(touchDevice&&!touchInteraction)return;event.preventDefault();scale(event.deltaY<0?1.12:1/1.12,point(event));},{passive:false});
   $('graph-zoom-in').onclick=()=>scale(1.25);$('graph-zoom-out').onclick=()=>scale(.8);
   svg.addEventListener('keydown',event=>{
    if(event.key==='+'||event.key==='=')scale(1.25);

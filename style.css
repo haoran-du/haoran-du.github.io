@@ -1405,7 +1405,6 @@ main {
 .reading-note blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:.5rem 1.2rem; background:var(--white); }
 .reading-note table { display:block; max-width:100%; overflow:auto; }
 .note-notice { padding:1rem; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--muted); font-size:.875rem; }
-.note-backlinks { border-top:1px solid var(--line); margin-top:3rem; }
 @media(max-width:800px) {
  .graph-workspace { grid-template-columns:1fr; }
  #knowledge-graph { height:460px; }
@@ -1456,4 +1455,23 @@ main {
 @media(max-width:600px) {
  .note-metadata > div { grid-template-columns:1fr; gap:.2rem; }
  .note-metadata dt { font-size:.875rem; }
+}
+
+/* Compact desktop presentation; mobile keeps its normal readable scale. */
+@media screen and (min-width:1100px) {
+ body { zoom:.8; }
+}
+.home-news { margin:2.5rem auto 3.5rem; }
+.news-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:.5rem; }
+.news-heading h2 { margin-bottom:.75rem; }
+.news-heading > a { font-size:.875rem; }
+.news-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--line); }
+.news-item { display:grid; grid-template-columns:190px minmax(0,1fr); gap:1.5rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+.news-date { color:var(--muted); font-size:.875rem; font-variant-numeric:tabular-nums; }
+.news-item p { margin:0; line-height:1.6; }
+.news-item p a { white-space:nowrap; margin-left:.35rem; }
+.news-archive { margin-bottom:4rem; }
+@media(max-width:600px) {
+ .news-item { grid-template-columns:1fr; gap:.3rem; }
+ .home-news { margin-block:2rem; }
 }

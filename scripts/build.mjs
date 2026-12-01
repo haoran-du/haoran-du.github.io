@@ -8,7 +8,8 @@ const read = (file) => readFile(path.join(root, file), 'utf8');
 const config = JSON.parse(await read('site/config.json'));
 const publications = JSON.parse(await read('publications.json')).sort((a, b) => b.year - a.year);
 const posts = JSON.parse(await read('site/posts.json'));
-const knowledge = JSON.parse(await read('assets/knowledge.json')); 
+const knowledge = JSON.parse(await read('assets/knowledge.json'));
+const news = JSON.parse(await read('site/news.json')).sort((a,b) => b.date.localeCompare(a.date)); 
 if (!Array.isArray(posts)) throw new Error('site/posts.json must contain an array');
 const slugs = new Set();
 for (const post of posts) {
@@ -67,6 +68,14 @@ const postList = entries.map(entry => `<article class="blog-entry" data-category
   <div class="post-meta"><span>${escape(postCategories.get(entry.category) || entry.category)}</span>${entry.date ? `<time datetime="${escape(entry.date)}">${dateLabel(entry.date)}</time>` : '<span>Working note</span>'}</div>
   <div><h3><a href="${entry.url}">${escape(entry.title)}</a></h3><p>${escape(entry.summary)}</p></div>
 </article>`).join('\n');
+const newsDate = date => new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`));
+for (const item of news) {
+  for (const date of [item.date, ...(item.endDate ? [item.endDate] : [])]) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(`${date}T00:00:00Z`).toISOString().slice(0,10) !== date) throw new Error(`Invalid news date: ${date}`);
+  }
+  if (!item.text?.trim() || (item.endDate && item.endDate < item.date)) throw new Error('Invalid news entry');
+}
+const renderNews = items => `<ol class="news-list">${items.map(item => `<li class="news-item"><div class="news-date"><time datetime="${item.date}">${newsDate(item.date)}</time>${item.endDate ? ` <span>–</span> <time datetime="${item.endDate}">${newsDate(item.endDate)}</time>` : ''}</div><p>${escape(item.text)}${item.url ? ` <a href="${escape(item.url)}">${escape(item.linkLabel || 'Read more')}</a>` : ''}</p></li>`).join('')}</ol>`;
 let stale = false;
 const files = new Set();
 const ids = new Set();
@@ -95,6 +104,8 @@ async function buildPage(page, content, extra = {}) {
     publications: papers,
     posts: postList,
     postFilters,
+    'news.latest': renderNews(news.slice(0,5)),
+    'news.all': renderNews(news),
     'knowledge.count': knowledge.nodes.filter(n => n.kind !== 'paper').length,
     'knowledge.groups': hubs.map(n => `<option value="${n.id}">${escape(n.title)}</option>`).join(''),
     'knowledge.list': knowledge.nodes.filter(n => n.kind !== 'paper').map(n => `<li data-node="${n.id}"><a href="${n.url}">${escape(n.title)}</a></li>`).join('\n'),
@@ -123,10 +134,8 @@ for (const post of posts) {
     'post.content': await read(`site/posts/${post.slug}.html`)
   });
 }
+await buildPage({ id:'home', file:'news.html', title:`News | ${config.name}`, description:'Research updates, publications, presentations, and academic milestones.' }, await read('site/pages/news.html'));
 for (const note of knowledge.nodes) {
-  const incoming = knowledge.links.filter(l => l.target === note.id).map(l => knowledge.nodes.find(n => n.id === l.source));
-  const outgoing = knowledge.links.filter(l => l.source === note.id).map(l => knowledge.nodes.find(n => n.id === l.target));
-  const list = notes => notes.length ? `<ul>${notes.map(n => `<li><a href="${n.url}">${escape(n.title)}</a></li>`).join('')}</ul>` : '<p>None yet.</p>';
   const metadata = Object.entries(note.metadata || {}).map(([key, value]) => {
     const label = key === 'Date' ? 'Publication date' : key;
     const content = key === 'DOI' && /^10\.\d{4,9}\//.test(value) ? `<a href="https://doi.org/${escape(value)}">${escape(value)}</a>` : escape(value);
@@ -136,7 +145,7 @@ for (const note of knowledge.nodes) {
     `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>${metadata ? `<dl class="note-metadata" aria-label="Paper details">${metadata}</dl>` : ''}
     <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
     ${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}
-    <section class="note-backlinks"><h2>Linked notes</h2><h3>Links to</h3>${list(outgoing)}<h3>Backlinks</h3>${list(incoming)}</section></article>`);
+    </article>`);
 }
 // Keep existing bookmarks useful after a page is consolidated.
 for (const redirect of config.redirects ?? []) {

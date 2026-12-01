@@ -110,8 +110,7 @@ slides share one journal listing, category filter, search, and card style. Topic
 filtering applies to research notes and updates both the graph and listing.
 Selecting another category hides the research graph; readers can also collapse it.
 JavaScript initially shows 12 results with a Show more button; without JavaScript
-all entries remain visible. Each node has a static `note-<stable-id>.html` reading page with outgoing
-links and backlinks. Search, topic filtering, dragging, zooming and panning are
+all entries remain visible. Each node has a static `note-<stable-id>.html` reading page with structured paper metadata. Search, topic filtering, dragging, zooming and panning are
 available in the graph; the complete static post list also works without JavaScript.
 Light and dark themes use Obsidian's default neutral surfaces and violet accent.
 The existing Auto mode continues to use local time (07:00–19:00 light).
@@ -145,7 +144,7 @@ KaTeX 0.16.22 is bundled locally for mathematical notation; its MIT license is i
 `assets/vendor/katex/LICENSE`. The graph itself has no external runtime dependency.
 
 Checks cover all static pages/assets, unique/reachable graph nodes, resolved edges,
-backlinks, and persistent day/night switching. The exporter preserves original
+the absence of the Linked notes footer, and persistent day/night switching. The exporter preserves original
 vault files unchanged.
 
 The public interface, topic titles, graph summaries, and default reading content
@@ -160,3 +159,11 @@ Search retains ancestor nodes to keep the topic context visible. Reset view
 restores node positions and fits the graph; dragged nodes stay pinned until reset.
 Paper metadata is exported as structured fields and rendered as a definition list,
 with separate author, DOI, publication, and publication-date rows.
+
+Home shows the latest five records from `site/news.json`; `news.html` contains the
+complete archive. Dates are first-online publication dates for journal papers and
+conference ranges where only event dates are documented. Each news record keeps
+its date source in the source JSON. Personal milestones use the owner’s latest
+provided dates. Desktop screens at least 1100px wide use 80% page scaling; mobile
+retains its normal scale. Note pages omit the generated Linked notes footer;
+source-note references and graph connections remain intact.

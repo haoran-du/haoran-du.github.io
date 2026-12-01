@@ -18,9 +18,9 @@ assert.equal(reached.size,nodes.size,'Every note must be reachable from Knowledg
 for(const n of data.nodes){
  const page=await readFile(new URL(`../${n.url}`,import.meta.url),'utf8');
  assert(!/zotero:\/\/|file:\/\/|\/home\/|<script[^>]*>[^<]+/i.test(n.html),'No local-only links or executable inline markup');
- for(const l of data.links.filter(l=>l.target===n.id))assert(page.includes(`href="${nodes.get(l.source).url}"`),'Backlink missing');
+ assert(!page.includes('class="note-backlinks"') && !page.includes('<h2>Linked notes</h2>'), 'Linked notes footer must not be rendered');
 }
-console.log(`Verified ${nodes.size} reachable nodes, ${edges.size} directed links and all backlinks.`);
+console.log(`Verified ${nodes.size} reachable nodes, ${edges.size} directed links; note footers omitted.`);
 
 for (const note of data.nodes.filter(n => n.kind === 'paper')) {
   const page = await readFile(new URL(`../${note.url}`, import.meta.url), 'utf8');

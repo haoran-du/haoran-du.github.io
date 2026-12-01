@@ -7,7 +7,7 @@ const config = JSON.parse(await readFile(path.join(root, 'site/config.json'), 'u
 const publications = JSON.parse(await readFile(path.join(root, 'publications.json'), 'utf8'));
 const posts = JSON.parse(await readFile(path.join(root, 'site/posts.json'), 'utf8'));
 const knowledge = JSON.parse(await readFile(path.join(root, 'assets/knowledge.json'), 'utf8'));
-const pageRecords = [...config.pages, ...knowledge.nodes.map(n => ({ id: 'blog', file: n.url })), ...posts.map((post) => ({ id: 'blog', file: `blog-${post.slug}.html` }))];
+const pageRecords = [...config.pages, {id:'home',file:'news.html'}, ...knowledge.nodes.map(n => ({ id: 'blog', file: n.url })), ...posts.map((post) => ({ id: 'blog', file: `blog-${post.slug}.html` }))];
 const pages = new Map(await Promise.all(pageRecords.map(async (page) => [page.file, await readFile(path.join(root, page.file), 'utf8')])));
 let links = 0;
 for (const [file, html] of pages) {
@@ -48,3 +48,9 @@ for (const redirect of config.redirects ?? []) {
 console.log(`Verified ${pages.size} pages, ${links} local links/assets, ${publications.length} publications, ${posts.length} blog posts, and ${(config.redirects ?? []).length} redirects.`);
 
 for (const note of knowledge.nodes.filter(n => n.kind === 'paper')) assert(blogPage.includes(`data-node="${note.id}"`) && blogPage.includes(`href="${note.url}"`), `Research note missing from journal: ${note.id}`);
+
+const news = JSON.parse(await readFile(path.join(root,'site/news.json'),'utf8')).sort((a,b)=>b.date.localeCompare(a.date));
+assert.equal((pages.get('index.html').match(/class="news-item"/g)||[]).length, Math.min(5,news.length), 'Home shows only five latest news items');
+assert.equal((pages.get('news.html').match(/class="news-item"/g)||[]).length, news.length, 'Archive includes every news item');
+for(const item of news.slice(0,5)) assert(pages.get('index.html').includes(`datetime="${item.date}"`), 'Latest news date missing from Home');
+console.log(`Verified five Home news items and ${news.length} archived milestones.`);

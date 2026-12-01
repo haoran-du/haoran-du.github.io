@@ -1,0 +1,108 @@
+[
+  {
+    "date": "2026-10-13",
+    "text": "Published our study of flow reconstruction from sparse measurements in Experiments in Fluids.",
+    "url": "https://doi.org/10.1007/s00348-026-04330-y",
+    "linkLabel": "Paper",
+    "source": "https://link.springer.com/article/10.1007/s00348-026-04330-y"
+  },
+  {
+    "date": "2026-08-25",
+    "text": "Presented our sparse-measurement flow reconstruction at PHYSMOD 2026 in Potsdam.",
+    "endDate": "2026-08-28",
+    "url": "blog-physmod-2026.html",
+    "linkLabel": "Slides",
+    "source": "CV, page 3; existing conference post"
+  },
+  {
+    "date": "2026-05-04",
+    "text": "Presented our flow-reconstruction research at Western’s Graduate Student Symposium.",
+    "endDate": "2026-05-05",
+    "source": "CV, page 3: 2026 Annual Graduate Student Symposium, Mechanical and Materials Engineering"
+  },
+  {
+    "date": "2026-02-20",
+    "text": "Passed my PhD candidacy exam at Western University.",
+    "source": "User-provided date"
+  },
+  {
+    "date": "2025-07-09",
+    "text": "Published our SPOD study of boundary-layer scale interactions in Boundary-Layer Meteorology.",
+    "url": "https://doi.org/10.1007/s10546-025-00922-z",
+    "linkLabel": "Paper",
+    "source": "https://link.springer.com/article/10.1007/s10546-025-00922-z"
+  },
+  {
+    "date": "2025-05-25",
+    "text": "Presented our street-canyon LES study at CFDSC / CSME 2025 in Montréal.",
+    "endDate": "2025-05-28",
+    "url": "blog-cfdsc-csme-2025.html",
+    "linkLabel": "Slides",
+    "source": "CV, page 3; existing conference post"
+  },
+  {
+    "date": "2025-05-01",
+    "text": "Started my PhD in Mechanical Engineering at Western University.",
+    "source": "User-provided date; CV, page 1"
+  },
+  {
+    "date": "2024-08-28",
+    "text": "Presented our boundary-layer and street-canyon research at PHYSMOD 2024 in Lyon.",
+    "endDate": "2024-08-30",
+    "url": "blog-physmod-2024.html",
+    "linkLabel": "Slides",
+    "source": "CV, page 3; existing conference post"
+  },
+  {
+    "date": "2024-05-01",
+    "text": "Started as a research assistant at Western University.",
+    "source": "User-provided date, superseding the older CV date"
+  },
+  {
+    "date": "2024-01-19",
+    "text": "Published our study of urban boundary-layer and street-canyon scale interactions in Boundary-Layer Meteorology.",
+    "url": "https://doi.org/10.1007/s10546-023-00844-8",
+    "linkLabel": "Paper",
+    "source": "https://link.springer.com/article/10.1007/s10546-023-00844-8"
+  },
+  {
+    "date": "2024-01-01",
+    "text": "Started the online Master of Data Science at the University of Pittsburgh.",
+    "source": "User-provided date, superseding the older CV date"
+  },
+  {
+    "date": "2023-10-20",
+    "text": "Attended my MESc graduation ceremony at Western University.",
+    "source": "User-provided date"
+  },
+  {
+    "date": "2023-08-10",
+    "text": "Passed my MESc examination at Western University.",
+    "source": "User-provided date"
+  },
+  {
+    "date": "2023-06-01",
+    "text": "Published our study of urban morphology and street-canyon turbulence in Building and Environment.",
+    "url": "https://doi.org/10.1016/j.buildenv.2023.110428",
+    "linkLabel": "Paper",
+    "source": "Publisher PDF, page 1: Available online 1 June 2023"
+  },
+  {
+    "date": "2022-08-29",
+    "text": "Presented our street-canyon flow research at PHYSMOD 2022 in Prague.",
+    "endDate": "2022-08-31",
+    "url": "blog-physmod-2022.html",
+    "linkLabel": "Slides",
+    "source": "CV, page 3; conference date range confirmed by user"
+  },
+  {
+    "date": "2022-04-26",
+    "text": "Started a research visit at École Centrale de Nantes.",
+    "source": "User-provided date"
+  },
+  {
+    "date": "2022-01-05",
+    "text": "Passed my MESc candidacy exam at Western University.",
+    "source": "User-provided date"
+  }
+]

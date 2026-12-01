@@ -60,7 +60,7 @@
    l.el=element('line',{'class':`graph-edge ${l.structural?'hierarchy':'related'}`,'vector-effect':'non-scaling-stroke'},edgeLayer);
   });
   let selected=null,hovered=null,visible=new Set(nodes.map(n=>n.id)),matches=new Set(visible);
-  let paused=true,energy=1,frame=null,zoom=1,pan={x:0,y:0},drag=null,width=800,height=580,filterKey='';
+  let energy=1,zoom=1,pan={x:0,y:0},drag=null,width=800,height=580,filterKey='';
   let touchInteraction=false,touchTap=null;
   const touchControl=$('graph-interact');
   const touchDevice=navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches;
@@ -178,8 +178,6 @@
     n.x+=n.vx;n.y+=n.vy;
    });energy*=.975;
   }
-  function tick(){frame=null;if(paused||energy<.008)return;simulate();render();frame=requestAnimationFrame(tick);}
-  function run(){if(!frame&&!paused)frame=requestAnimationFrame(tick);}
   function point(event){const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
   svg.addEventListener('pointerdown',event=>{
    if(event.button!==0||event.isPrimary===false||scrollTouch(event)||drag)return;
@@ -194,7 +192,7 @@
    if(Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)>4)drag.moved=true;
    if(!drag.moved)return;
    const p=point(event);
-   if(drag.node){drag.node.x=(p.x-pan.x)/zoom;drag.node.y=(p.y-pan.y)/zoom;drag.node.pinned=true;energy=.25;run();}
+   if(drag.node){drag.node.x=(p.x-pan.x)/zoom;drag.node.y=(p.y-pan.y)/zoom;drag.node.pinned=true;}
    else{pan.x=drag.pan.x+p.x-drag.start.x;pan.y=drag.pan.y+p.y-drag.start.y;}
    render();
   });
@@ -240,14 +238,12 @@
   document.addEventListener('journal:filter',filter);
   $('graph-reset').onclick=()=>{
    nodes.forEach(n=>{n.x=n.ax;n.y=n.ay;n.vx=n.vy=0;n.pinned=false;});
-   energy=1;for(let i=0;i<60;i++)simulate();selected=null;hovered=null;fit();run();
+   energy=1;for(let i=0;i<60;i++)simulate();selected=null;hovered=null;fit();
   };
-  function pauseLabel(){$('graph-pause').textContent=paused?'Resume layout':'Pause layout';$('graph-pause').setAttribute('aria-pressed',String(paused));}
-  $('graph-pause').onclick=()=>{paused=!paused;if(!paused){energy=.4;run();}pauseLabel();};
   const resize=()=>{const rect=svg.getBoundingClientRect();if(rect.width<1||rect.height<1)return;width=rect.width;height=rect.height;svg.setAttribute('viewBox',`${-width/2} ${-height/2} ${width} ${height}`);fit();};
   for(let i=0;i<60;i++)simulate();
   new ResizeObserver(resize).observe(svg);
-  pauseLabel();filter();resize();run();
+  filter();resize();
  } catch(error) {
   $('graph-status').textContent='The graph could not be loaded. Browse research notes in the post list below.';
   console.error(error);

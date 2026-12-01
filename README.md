@@ -152,7 +152,8 @@ use English. Original Chinese paper notes and annotations remain in a collapsed
 section on each bilingual reading page. Topic translations live in
 `scripts/topic-labels.json`; adding a new topic requires an English label there.
 
-The graph starts with its layout paused; visitors can explicitly resume it.
+The graph settles before its first render, then stays still. Reset view restores
+that initial layout; there is no automatic animation or Resume/Pause control.
 The graph lays out the source hierarchy as Knowledge Planet → research area →
 topic → paper cluster. Hierarchy edges hold the branches together; related-paper
 edges remain visible as faint dashed connections and highlight on selection.
@@ -180,8 +181,7 @@ redirect to the news archive.
 
 News copy uses short, conversational first-person updates, with the underlying events and publication links preserved.
 
-On touch devices, swiping over the graph scrolls the page by default, regardless
-of whether the force layout is paused. A short tap still selects a note. The
+On touch devices, swiping over the graph scrolls the page by default. A short tap still selects a note. The
 Interact with graph control explicitly enables node dragging and panning; Done
 interacting restores normal scrolling. Touch movement does not trigger hover
 labels or capture a node while the page is in scrolling mode.

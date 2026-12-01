@@ -141,9 +141,9 @@ for (const note of knowledge.nodes) {
     return `<div><dt>${escape(label)}</dt><dd>${content}</dd></div>`;
   }).join('');
   await buildPage({ id: 'blog', file: note.url, title: `${note.title} | ${config.name}`, description: note.summary_en || note.summary || note.title },
-    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>${metadata ? `<dl class="note-metadata" aria-label="Paper details">${metadata}</dl>` : ''}
+    `<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js" defer></script><script src="assets/vendor/katex/contrib/auto-render.min.js" defer></script><script src="note-math.js" defer></script><article class="container reading-note"><p><a href="blog.html">Knowledge graph</a></p><h1>${escape(note.title)}</h1>${metadata ? `<dl class="note-metadata" aria-label="Paper details">${metadata}</dl>` : ''}
     <p class="note-notice">Working research notes. Summaries and interpretations are editorial drafts; consult the original papers for verification.</p>
-    ${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}
+    <div class="note-body">${note.html.replace(/^<h2>.*?<\/h2>\s*/, '')}</div>
     </article>`);
 }
 // Keep existing bookmarks useful after a page is consolidated.

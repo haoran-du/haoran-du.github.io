@@ -789,6 +789,29 @@ h3 {
   padding-bottom:70px
 }
 
+/* Shared article proportions for conference posts and research notes. */
+.blog-post .page-heading {
+  padding-bottom:16px
+}
+
+.blog-post .page-heading h1 {
+  font-size:clamp(1.65rem,2.5vw,2.2rem);
+  line-height:1.25;
+  margin-bottom:16px
+}
+
+.blog-post .page-heading > :last-child {
+  margin-bottom:0
+}
+
+.blog-post .page-lead {
+  max-width:none
+}
+
+.reading-note .note-metadata {
+  margin-top:0
+}
+
 .post-back {
   display:inline-block;
   margin-bottom:28px;
@@ -1398,7 +1421,6 @@ main {
 .knowledge-directory summary { cursor:pointer; color:var(--accent); }
 #knowledge-list { columns:2; padding-left:1.25rem; }
 #knowledge-list li { break-inside:avoid; margin:.65rem 0; }
-.post-body > p,.post-body > ul,.post-body > ol { max-width:80ch; }
 .post-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:.5rem 1.2rem; background:var(--white); }
 .post-body table { display:block; max-width:100%; overflow:auto; }
 @media(max-width:800px) {

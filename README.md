@@ -172,7 +172,9 @@ source-note references and graph connections remain intact.
 All news is a primary navigation tab; Home continues to show only the latest five entries.
 
 Home contains the introduction and five latest news cards. Earlier research,
-co-op, and education milestones live in All news. News dates accept `YYYY-MM`
-when only a month is documented and `YYYY-MM-DD` when a day is known; month-only
-records are displayed without an invented day. Old About and Background links
+co-op, and education milestones live in All news. News dates use `YYYY-MM-DD`. When a source records only a month, the owner
+has requested day `01`; `sourceMonth` and `datePolicy` retain that distinction
+in the source JSON. Old About and Background links
 redirect to the news archive.
+
+News copy uses short, conversational first-person updates, with the underlying events and publication links preserved.

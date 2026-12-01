@@ -1,14 +1,14 @@
 [
   {
     "date": "2026-10-13",
-    "text": "Published our study of flow reconstruction from sparse measurements in Experiments in Fluids.",
+    "text": "Our latest paper is out in Experiments in Fluids! Can a few measurements recover large-scale turbulent flow? We put that question to the test.",
     "url": "https://doi.org/10.1007/s00348-026-04330-y",
     "linkLabel": "Paper",
     "source": "https://link.springer.com/article/10.1007/s00348-026-04330-y"
   },
   {
     "date": "2026-08-26",
-    "text": "Presented our sparse-measurement flow reconstruction at PHYSMOD 2026 in Potsdam.",
+    "text": "Hello from PHYSMOD 2026 in Potsdam! I’m presenting our work on reconstructing large-scale flow from sparse measurements. Slides below.",
     "url": "blog-physmod-2026.html",
     "linkLabel": "Slides",
     "source": "CV, page 3; existing conference post",
@@ -17,14 +17,16 @@
     "datePolicy": "Second day of the conference or symposium, as requested by the site owner."
   },
   {
-    "date": "2026-06",
-    "text": "Returned to École Centrale de Nantes for wind-tunnel experiments on street-canyon flows.",
+    "date": "2026-06-01",
+    "text": "Back in Nantes! I’m spending the summer at École Centrale de Nantes, running wind-tunnel experiments on street-canyon flows.",
     "source": "CV, page 1: visiting research June–August 2026",
-    "periodEnd": "2026-08"
+    "periodEnd": "2026-08",
+    "sourceMonth": "2026-06",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
     "date": "2026-05-05",
-    "text": "Presented our flow-reconstruction research at Western’s Graduate Student Symposium.",
+    "text": "Sharing our flow-reconstruction work at Western’s Graduate Student Symposium. How much of a turbulent flow can we recover from just a few measurements?",
     "source": "CV, page 3: 2026 Annual Graduate Student Symposium, Mechanical and Materials Engineering",
     "eventStartDate": "2026-05-04",
     "eventEndDate": "2026-05-05",
@@ -32,19 +34,19 @@
   },
   {
     "date": "2026-02-20",
-    "text": "Passed my PhD candidacy exam at Western University.",
+    "text": "PhD candidacy exam passed! A big milestone in my journey at Western.",
     "source": "User-provided date"
   },
   {
     "date": "2025-07-09",
-    "text": "Published our SPOD study of boundary-layer scale interactions in Boundary-Layer Meteorology.",
+    "text": "New paper in Boundary-Layer Meteorology! We used SPOD to explore how an upstream tall building changes scale interactions in the boundary layer.",
     "url": "https://doi.org/10.1007/s10546-025-00922-z",
     "linkLabel": "Paper",
     "source": "https://link.springer.com/article/10.1007/s10546-025-00922-z"
   },
   {
     "date": "2025-05-26",
-    "text": "Presented our street-canyon LES study at CFDSC / CSME 2025 in Montréal.",
+    "text": "In Montréal for CFDSC / CSME 2025! I’m presenting our street-canyon LES work, with a drag-porosity model for the incoming atmospheric boundary layer.",
     "url": "blog-cfdsc-csme-2025.html",
     "linkLabel": "Slides",
     "source": "CV, page 3; existing conference post",
@@ -54,12 +56,12 @@
   },
   {
     "date": "2025-05-01",
-    "text": "Started my PhD in Mechanical Engineering at Western University.",
+    "text": "A new chapter: I’m starting my PhD in Mechanical Engineering at Western! More turbulence, simulations, and flow reconstruction ahead.",
     "source": "User-provided date; CV, page 1"
   },
   {
     "date": "2024-08-29",
-    "text": "Presented our boundary-layer and street-canyon research at PHYSMOD 2024 in Lyon.",
+    "text": "At PHYSMOD 2024 in Lyon, sharing our work on the connection between large-scale boundary-layer motions and street-canyon flow. Slides are here.",
     "url": "blog-physmod-2024.html",
     "linkLabel": "Slides",
     "source": "CV, page 3; existing conference post",
@@ -69,47 +71,49 @@
   },
   {
     "date": "2024-05-01",
-    "text": "Started as a research assistant at Western University.",
+    "text": "Back at Western as a research assistant! Continuing my work on atmospheric boundary layers and urban flows.",
     "source": "User-provided date, superseding the older CV date"
   },
   {
     "date": "2024-01-19",
-    "text": "Published our study of urban boundary-layer and street-canyon scale interactions in Boundary-Layer Meteorology.",
+    "text": "Our paper is out in Boundary-Layer Meteorology! We looked at how urban geometry and a tall upstream building affect the scales of motion above and inside a street canyon.",
     "url": "https://doi.org/10.1007/s10546-023-00844-8",
     "linkLabel": "Paper",
     "source": "https://link.springer.com/article/10.1007/s10546-023-00844-8"
   },
   {
     "date": "2024-01-01",
-    "text": "Started the online Master of Data Science at the University of Pittsburgh.",
+    "text": "Starting the year with something new: the online Master of Data Science at the University of Pittsburgh. Adding more data science to my engineering toolkit!",
     "source": "User-provided date, superseding the older CV date"
   },
   {
     "date": "2023-10-20",
-    "text": "Attended my MESc graduation ceremony at Western University.",
+    "text": "Graduation day at Western! Back for the ceremony to celebrate my MESc.",
     "source": "User-provided date"
   },
   {
     "date": "2023-08-10",
-    "text": "Passed my MESc examination at Western University.",
+    "text": "Passed my MESc examination at Western! One more step towards wrapping up my master’s.",
     "source": "User-provided date"
   },
   {
     "date": "2023-06-01",
-    "text": "Published our study of urban morphology and street-canyon turbulence in Building and Environment.",
+    "text": "New paper out in Building and Environment! We explored how a neighbourhood’s layout and an upstream tall building shape street-canyon turbulence.",
     "url": "https://doi.org/10.1016/j.buildenv.2023.110428",
     "linkLabel": "Paper",
     "source": "Publisher PDF, page 1: Available online 1 June 2023"
   },
   {
-    "date": "2023-06",
-    "text": "Returned to École Centrale de Nantes to study boundary-layer and street-canyon scale interactions.",
+    "date": "2023-06-01",
+    "text": "Back at École Centrale de Nantes for another research visit! This time, I’m looking at scale interactions between the boundary layer and street-canyon flow.",
     "source": "CV, page 1: visiting research June–August 2023",
-    "periodEnd": "2023-08"
+    "periodEnd": "2023-08",
+    "sourceMonth": "2023-06",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
     "date": "2022-08-30",
-    "text": "Presented our street-canyon flow research at PHYSMOD 2022 in Prague.",
+    "text": "Hello from Prague! I’m at PHYSMOD 2022 to present our work on how an upstream tall building affects street-canyon flow.",
     "url": "blog-physmod-2022.html",
     "linkLabel": "Slides",
     "source": "CV, page 3; conference date range confirmed by user",
@@ -119,67 +123,87 @@
   },
   {
     "date": "2022-04-26",
-    "text": "Started a street-canyon flow research visit with Dr. Laurent Perret at École Centrale de Nantes.",
+    "text": "Off to Nantes for a research visit with Dr. Laurent Perret at École Centrale de Nantes. Street-canyon flows and wind-tunnel experiments are on the agenda!",
     "source": "User-provided date"
   },
   {
     "date": "2022-01-05",
-    "text": "Passed my MESc candidacy exam at Western University.",
+    "text": "MESc candidacy exam passed! Starting the year with a milestone at Western.",
     "source": "User-provided date"
   },
   {
-    "date": "2021-09",
-    "text": "Started my MESc and graduate research at Western University with Dr. Eric Savory.",
-    "source": "Former Home Background; CV, page 1: MESc and graduate research began September 2021"
+    "date": "2021-09-01",
+    "text": "Hello, Western! I’m starting my MESc and joining Dr. Eric Savory’s group to study turbulent flows.",
+    "source": "Former Home Background; CV, page 1: MESc and graduate research began September 2021",
+    "sourceMonth": "2021-09",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2020-12",
-    "text": "Started an application engineering internship at Stäubli in Hangzhou, working on mechanical design and testing.",
+    "date": "2020-12-01",
+    "text": "Starting an application engineering internship at Stäubli in Hangzhou! I’ll be working on mechanical design and testing.",
     "periodEnd": "2021-06",
-    "source": "CV, page 2: Application Engineer Assistant, December 2020–June 2021; owner identifies this role as an internship"
+    "source": "CV, page 2: Application Engineer Assistant, December 2020–June 2021; owner identifies this role as an internship",
+    "sourceMonth": "2020-12",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2020-06",
-    "text": "Graduated with a BEng in Mechanical Engineering from Chongqing University.",
-    "source": "CV, page 1: BEng completed June 2020"
+    "date": "2020-06-01",
+    "text": "BEng in Mechanical Engineering from Chongqing University: complete! Closing out this chapter of my undergraduate journey.",
+    "source": "CV, page 1: BEng completed June 2020",
+    "sourceMonth": "2020-06",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2020-05",
-    "text": "Graduated summa cum laude with a BS in Mechanical Engineering from the University of Cincinnati.",
-    "source": "CV, page 1: BS completed May 2020; page 3: summa cum laude, 2020"
+    "date": "2020-05-01",
+    "text": "Graduated from the University of Cincinnati with a BS in Mechanical Engineering, summa cum laude! Proud to reach this milestone.",
+    "source": "CV, page 1: BS completed May 2020; page 3: summa cum laude, 2020",
+    "sourceMonth": "2020-05",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2019-09",
-    "text": "Started capstone research on small vertical-axis wind turbines with Dr. Ronald Huston at the University of Cincinnati.",
+    "date": "2019-09-01",
+    "text": "New capstone project at Cincinnati with Dr. Ronald Huston: small vertical-axis wind turbines. Time to bring design and flow simulation together.",
     "source": "Former Home Background; CV, page 2: undergraduate research September 2019–April 2020",
-    "periodEnd": "2020-04"
+    "periodEnd": "2020-04",
+    "sourceMonth": "2019-09",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2019-05",
-    "text": "Started a research co-op at Université Laval’s REGAL centre, studying aluminium–timber connections.",
+    "date": "2019-05-01",
+    "text": "Hello, Québec! I’m joining Université Laval’s REGAL centre for a research co-op, working on aluminium–timber connections and structural simulations.",
     "source": "CV, page 2: Undergraduate Research Assistant (co-op), May–August 2019",
-    "periodEnd": "2019-08"
+    "periodEnd": "2019-08",
+    "sourceMonth": "2019-05",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2018-01",
-    "text": "Started research and teaching co-ops at Chongqing University, studying gear systems and supporting engineering courses.",
-    "source": "CV, page 2: research co-op January 2018–April 2019; teaching co-op January–April 2018"
+    "date": "2018-01-01",
+    "text": "Starting research and teaching co-ops at Chongqing University. Gear systems on the research side, and engineering courses on the teaching side!",
+    "source": "CV, page 2: research co-op January 2018–April 2019; teaching co-op January–April 2018",
+    "sourceMonth": "2018-01",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2017-05",
-    "text": "Started an application engineering co-op at Eccalc, developing online sheet-metal calculation tools.",
+    "date": "2017-05-01",
+    "text": "Joining Eccalc for an application engineering co-op! I’ll be working on bringing sheet-metal calculation tools online.",
     "source": "CV, page 2: Application Engineer Assistant (co-op), May–August 2017",
-    "periodEnd": "2017-08"
+    "periodEnd": "2017-08",
+    "sourceMonth": "2017-05",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2016-09",
-    "text": "Started a mechanical engineering co-op at TCL Rechi, working on compressor design and testing.",
+    "date": "2016-09-01",
+    "text": "Starting a mechanical engineering co-op at TCL Rechi! Getting hands-on with compressor design and testing.",
     "source": "CV, page 2: Mechanical Engineer Assistant (co-op), September–December 2016",
-    "periodEnd": "2016-12"
+    "periodEnd": "2016-12",
+    "sourceMonth": "2016-09",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   },
   {
-    "date": "2015-09",
-    "text": "Started undergraduate studies in mechanical engineering at Chongqing University and the University of Cincinnati.",
-    "source": "CV, page 1: both undergraduate programmes began September 2015"
+    "date": "2015-09-01",
+    "text": "Starting university! Beginning my mechanical engineering studies with Chongqing University and the University of Cincinnati. A new chapter begins.",
+    "source": "CV, page 1: both undergraduate programmes began September 2015",
+    "sourceMonth": "2015-09",
+    "datePolicy": "The source records only the month; day 01 is used for display at the owner’s request."
   }
 ]

@@ -108,6 +108,7 @@ def export(vault, initial_date=None):
         for i, fragment in enumerate(math_fragments):
             node['html'] = node['html'].replace(f'MATHFRAGMENTTOKEN{i}END', html.escape(fragment, quote=False))
         node['html'] = re.sub(r'<h1>(.*?)</h1>', r'<h2>\1</h2>', node['html'], flags=re.S)
+        node['html'] = re.sub(r'<h([1-6])>English</h\1>\s*', '', node['html'])
         if node['kind'] == 'paper' and '<h2>中文</h2>' in node['html']:
             english, original = node['html'].split('<h2>中文</h2>', 1)
             node['html'] = english + '<details class="original-note" lang="zh"><summary lang="en">Original Chinese notes and annotations</summary>' + original + '</details>'

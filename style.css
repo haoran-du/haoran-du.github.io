@@ -1498,3 +1498,9 @@ main {
 #knowledge-graph.touch-interactive { touch-action:none; }
 #graph-interact[aria-pressed="true"] { border-color:var(--accent); background:var(--selected); }
 @media(pointer:coarse) { #knowledge-graph:not(.touch-interactive) { cursor:auto; } }
+
+/* Research themes reuse the existing project cards and methodology grid. */
+.research-overview { margin-bottom:32px; }
+.research-overview p,.research-theme-body p { line-height:1.85; }
+.research-project .project-heading { margin-bottom:24px; }
+.research-theme-body h3 { margin-top:1.5rem; }

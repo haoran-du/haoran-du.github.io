@@ -1,6 +1,6 @@
 {
   "name": "Haoran Du",
-  "tagline": "Turbulence, Sensing & Prediction",
+  "tagline": "Applied Fluid Mechanics | Environmental Turbulence | Flow Prediction",
   "role": "PhD candidate at Western University",
   "affiliation": "Department of Mechanical and Materials Engineering",
   "institution": "Western University",
@@ -17,8 +17,8 @@
       "id": "home",
       "label": "Home",
       "file": "index.html",
-      "title": "Haoran Du | Turbulence, Sensing & Prediction",
-      "description": "Haoran Du combines experiments, simulations, and data-driven modelling to understand turbulent flows and investigate inference and prediction from sparse measurements."
+      "title": "Haoran Du | Applied Fluid Mechanics & Environmental Turbulence",
+      "description": "Haoran Du is a PhD researcher at Western University studying applied fluid mechanics, environmental turbulence and flow prediction through experiments, CFD and reduced-order modelling."
     },
     {
       "id": "news",
@@ -32,7 +32,7 @@
       "label": "Research",
       "file": "research.html",
       "title": "Research | Haoran Du",
-      "description": "Turbulence physics and sparse sensing through experiments, simulations, and reduced-order modelling, with developing directions in observability and predictability."
+      "description": "Established research in atmospheric and urban turbulence and flow reconstruction, with emerging interests in wave and marine turbulence and rotor–turbulence interactions."
     },
     {
       "id": "publications",

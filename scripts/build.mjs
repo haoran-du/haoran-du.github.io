@@ -116,6 +116,11 @@ async function buildPage(page, content, extra = {}) {
     if (!(key in tokens)) throw new Error(`Unknown template value: ${key}`);
     return tokens[key];
   });
+  if (page.file === 'blog.html') {
+    tokens['knowledge.panel'] = knowledge.nodes.length
+      ? render(await read('site/graph.html'))
+      : '<p class="muted" role="status">No research notes are currently available.</p>';
+  }
   tokens.content = render(content);
   await output(page.file, `${render(layout).trim()}\n`);
 }

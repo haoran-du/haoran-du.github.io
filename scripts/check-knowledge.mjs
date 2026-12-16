@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 const data=JSON.parse(await readFile(new URL('../assets/knowledge.json',import.meta.url),'utf8'));
+if (!data.nodes.length) {
+  assert.deepEqual(data.links, []);
+  const files = await readdir(new URL('../', import.meta.url));
+  assert(!files.some(name => /^note-[a-f0-9]{16}\.html$/.test(name)), 'Unpublished note pages must be removed');
+  const blog = await readFile(new URL('../blog.html', import.meta.url),'utf8');
+  assert(!blog.includes('href="note-') && blog.includes('No research notes are currently available.'));
+  console.log('Verified empty graph and no public note pages.');
+  process.exit(0);
+}
 const nodes=new Map(data.nodes.map(n=>[n.id,n]));
 assert.equal(nodes.size,data.nodes.length,'Node IDs must be unique');
 assert.equal(data.nodes.filter(n=>n.kind==='root').length,1);

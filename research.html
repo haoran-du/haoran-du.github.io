@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://haoran-du.github.io/research.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8568c5ece9ec">
-  <script src="scripts.js?v=249138b86cff" defer></script>
+  <link rel="stylesheet" href="style.css?v=671144b652a3">
+  <script src="scripts.js?v=34dfe7e8d4ba" defer></script>
 </head>
 <body data-page="research">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container masthead">
-      <a class="brand" href="index.html">Haoran Du<span>Applied Fluid Mechanics | Environmental Turbulence | Flow Prediction</span></a>
+      <a class="brand" href="index.html">Haoran Du<span class="tagline"><span>Applied Fluid Mechanics</span><span>Environmental Turbulence</span><span>Flow Prediction</span></span></a>
       <div class="theme-switch" hidden>
         <label for="theme-mode">Theme</label>
         <select id="theme-mode" aria-describedby="theme-help">
@@ -45,87 +45,66 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><header class="container page-heading">
+  <main id="main" tabindex="-1"><header class="container page-heading research-title">
   <h1>Research</h1>
-  <p class="page-lead">Physics, Transport and Predictability of Complex Turbulent Flows</p>
-  <nav class="page-index" aria-label="On this page">
-    <a href="#urban-flows">Atmospheric and urban turbulence</a>
-    <a href="#flow-reconstruction">Flow reconstruction</a>
-    <a href="#marine-turbulence">Wave and marine turbulence</a>
-    <a href="#rotor-turbulence">Rotor–turbulence interactions</a>
-    <a href="#methods">Methods</a>
-  </nav>
+  <p id="methods">Wind tunnel experiments, large-eddy simulations and reduced-order modelling.</p>
 </header>
-<div class="container">
-  <section class="research-overview" aria-labelledby="overview-heading">
-    <h2 id="overview-heading">Research overview</h2>
-<p>My research investigates the dynamics, transport and predictability of turbulent flows interacting with complex boundaries and external forcing. I am particularly interested in how turbulence is generated, organised and modified by heterogeneous surfaces, moving fluid interfaces and local exchanges of momentum and energy.</p>
-<p>My research combines experimental observations, high-fidelity computational simulations and reduced-order modelling to connect physical understanding with flow estimation and prediction. These approaches are applied to atmospheric and urban environments, with emerging research interests in marine fluid mechanics and rotor–turbulence interactions.</p>
-<p>Rather than focusing on the development of individual computational or data-driven methods in isolation, my research is driven by physical questions and their relevance to environmental and engineering systems.</p>
+<div class="container studies">
+  <section class="study-group" aria-labelledby="established">
+    <h2 class="eyebrow" id="established">Established research</h2>
+    <article class="study" id="urban-flows">
+      <div class="study-copy">
+        <h3>Urban turbulence</h3>
+        <p>I study how the height of an upwind building affects ventilation and pollutant transport in a street canyon.</p>
+      </div>
+      <figure class="field-pair">
+        <div class="field-switch" role="group" aria-label="Upstream building height" hidden>
+          <button type="button" aria-pressed="false">1× roof height</button>
+          <button type="button" aria-pressed="true">6× roof height</button>
+        </div>
+        <a class="field-view" href="assets/images/low-rise.webp"><img src="assets/images/low-rise.webp" width="3200" height="1600" alt="Wind passes over three buildings of equal height."><span class="field-key urban"><span>Streamwise velocity (m/s)</span><span class="field-scale"><span>−2</span><span>0</span><span>2</span><span>4</span><span>6</span></span></span></a>
+        <a class="field-view" href="assets/images/high-rise.webp"><img src="assets/images/high-rise.webp" width="3200" height="1600" alt="The blue wake behind the tall building extends over the two lower rooftops."><span class="field-key urban"><span>Streamwise velocity (m/s)</span><span class="field-scale"><span>−2</span><span>0</span><span>2</span><span>4</span><span>6</span></span></span></a>
+        <figcaption>Two building heights, one velocity scale.</figcaption>
+      </figure>
+    </article>
+    <article class="study" id="flow-reconstruction">
+      <div class="study-copy">
+        <h3>Flow reconstruction</h3>
+        <p>I use a few wind sensors to reconstruct and track large turbulent structures in the atmospheric boundary layer.</p>
+        <a href="https://doi.org/10.1007/s00348-026-04330-y">Journal article</a>
+        <a href="blog-physmod-2026.html">Conference slides</a>
+      </div>
+    </article>
   </section>
-  <section class="research-project" id="urban-flows" aria-labelledby="urban-heading">
-    <div class="project-heading"><p class="eyebrow">Established research</p><h2 id="urban-heading">Atmospheric and Urban Turbulence</h2></div>
-    <div class="project-detail"><figure class="research-figure"><img src="assets/images/LESmodel.png" width="1330" height="903" alt="Large-eddy simulation domain showing a street canyon, an upstream tall building, and drag-porosity zones" loading="lazy"><figcaption>Computational domain for the idealised urban canopy and upstream tall building.</figcaption></figure><div><p>Atmospheric flows over heterogeneous surfaces exhibit complex interactions between surface morphology, boundary layer turbulence and local transport processes. My research investigates how urban geometry, surface roughness and upstream disturbances influence the organisation of turbulent structures and their interactions across spatial and temporal scales.</p>
-<p>Through wind tunnel experiments and large-eddy simulations (LES), I investigate urban canopy flows, roughness sublayer dynamics, coherent structures, turbulence scale interactions and momentum exchange. These studies contribute to understanding ventilation, pollutant dispersion and other environmental transport processes in complex urban environments.</p>
-<h3>Research topics</h3>
-<ul class="detail-list">
-<li>Atmospheric boundary layers and rough-wall turbulence</li>
-<li>Urban canopy and street canyon flows</li>
-<li>Large-scale turbulent motions and scale interactions</li>
-<li>Non-equilibrium boundary layers and wakes</li>
-<li>Momentum, heat and scalar transport</li>
-</ul></div></div>
+  <section class="study-group" aria-labelledby="emerging">
+    <h2 class="eyebrow" id="emerging">Emerging interests</h2>
+    <article class="study" id="rotor-turbulence">
+      <div class="study-copy">
+        <h3>Tidal turbine wakes</h3>
+        <p>I’m exploring how a tidal turbine’s rotor and support column shape its wake and how quickly the current recovers.</p>
+      </div>
+      <figure class="field-pair">
+        <div class="field-switch" role="group" aria-label="Turbine flow field" hidden>
+          <button type="button" aria-pressed="false">Velocity</button>
+          <button type="button" aria-pressed="true">Vorticity</button>
+        </div>
+        <a class="field-view" href="assets/images/ac1-wake.webp"><img src="assets/images/ac1-wake.webp" width="3008" height="1692" alt="A blue region of slower water extends downstream of the rotor and support column."><span class="field-key ac1-wake"><span>Streamwise velocity (m/s)</span><span class="field-scale"><span>−0.2</span><span>0.4</span><span>1</span></span></span></a>
+        <a class="field-view" href="assets/images/ac1-vorticity.webp"><img src="assets/images/ac1-vorticity.webp" width="3008" height="1692" alt="Cyan and amber mark opposite signs of vorticity around the tidal turbine and in its wake."><span class="field-key ac1-vorticity"><span>Spanwise vorticity (s⁻¹)</span><span class="field-scale"><span>−10</span><span>0</span><span>10</span></span></span></a>
+        <figcaption>Same instant in a current without waves.</figcaption>
+      </figure>
+    </article>
+    <article class="study" id="marine-turbulence">
+      <div class="study-copy">
+        <h3>Marine turbulence</h3>
+        <p>I’m interested in how seabed roughness and surface waves affect mixing in coastal waters.</p>
+      </div>
+    </article>
   </section>
-  <section class="research-project" id="flow-reconstruction" aria-labelledby="reconstruction-heading">
-    <div class="project-heading"><p class="eyebrow">Established research</p><h2 id="reconstruction-heading">Flow Reconstruction and Reduced-order Prediction</h2></div>
-    <div class="research-theme-body"><p>High-dimensional turbulent flows are difficult to observe comprehensively because experimental and field measurements are often spatially sparse, temporally limited or acquired at different sampling rates.</p>
-<p>My research investigates the extent to which turbulent flow states can be recovered and predicted from incomplete observations. By combining physical understanding, modal decomposition, statistical estimation and machine learning, I aim to identify the flow structures and dynamical information that can be reliably inferred from limited measurements.</p>
-<p>A particular emphasis is placed on understanding the physical mechanisms underlying flow recoverability and prediction, rather than evaluating reconstruction methods solely through numerical accuracy.</p>
-<h3>Research topics</h3>
-<ul class="detail-list">
-<li>Sparse and multirate flow reconstruction</li>
-<li>Reduced-order modelling of turbulent flows</li>
-<li>Modal decomposition and coherent structures</li>
-<li>Flow recoverability and sensor placement</li>
-<li>Physics-informed flow estimation</li>
-<li>Data-driven prediction of environmental flows</li>
-</ul></div>
-  </section>
-  <section class="research-project" id="marine-turbulence" aria-labelledby="marine-heading">
-    <div class="project-heading"><p class="eyebrow">Emerging research interests</p><h2 id="marine-heading">Wave and Marine Turbulence</h2></div>
-    <div class="research-theme-body"><p>My emerging research interests extend to the interactions between surface waves, currents and turbulence in marine environments. These flows introduce additional physical mechanisms beyond conventional shear-driven turbulence, including wave-induced forcing, Stokes drift, dynamic interfaces and oscillatory boundary layers.</p>
-<p>I am particularly interested in understanding how wave-driven processes modify turbulent structures, momentum transport and mixing within ocean surface and bottom boundary layers. This research direction provides a physical connection between atmospheric and marine fluid mechanics.</p>
-<h3>Research topics</h3>
-<ul class="detail-list">
-<li>Wave–current–turbulence interactions</li>
-<li>Langmuir circulation and turbulence</li>
-<li>Ocean surface boundary layers</li>
-<li>Oscillatory and rough-wall bottom boundary layers</li>
-<li>Air–sea momentum exchange</li>
-<li>Wave-driven turbulent mixing and transport</li>
-</ul></div>
-  </section>
-  <section class="research-project" id="rotor-turbulence" aria-labelledby="rotor-heading">
-    <div class="project-heading"><p class="eyebrow">Emerging research interests</p><h2 id="rotor-heading">Rotor–Turbulence Interactions</h2></div>
-    <div class="research-theme-body"><p>Rotating devices operating in complex environments interact dynamically with the surrounding turbulence through exchanges of momentum and energy. These interactions can modify both rotor performance and the organisation of the surrounding flow.</p>
-<p>I am interested in how tidal stream turbines extract energy from marine currents and how waves and seabed turbulence affect rotor loading, wake dynamics and momentum transport.</p>
-<h3>Tidal Stream Turbines</h3>
-<ul class="detail-list">
-<li>Wave-induced unsteady rotor loading</li>
-<li>Seabed-generated turbulence and rotor interactions</li>
-<li>Wave–current–turbine coupling</li>
-<li>Turbulent wake dynamics and momentum transport</li>
-<li>Reduced-order prediction of marine rotor flows</li>
-</ul></div>
-  </section>
-  <section class="section methods-section" id="methods" aria-labelledby="methods-heading">
-    <div class="section-heading"><div><h2 id="methods-heading">Integrated Research Methodology</h2><p>My research combines three complementary approaches to investigate complex turbulent flows.</p></div></div>
-    <div class="methods-grid">
-<article><span class="item-index">Measure</span><h3>Experimental Fluid Mechanics</h3><p>Experimental measurements provide direct evidence of turbulent flow structures, transport mechanisms and interactions between flows and complex boundaries. My experience includes atmospheric boundary layer wind tunnel experiments, stereoscopic particle image velocimetry (SPIV) and hot-wire anemometry.</p></article>
-<article><span class="item-index">Simulate</span><h3>Computational Fluid Dynamics</h3><p>High-fidelity simulations, particularly large-eddy simulations, provide access to spatially and temporally resolved flow information that is difficult to obtain experimentally. Computational modelling supports the investigation of physical mechanisms, controlled numerical experiments and the interpretation of experimental observations.</p></article>
-<article><span class="item-index">Reconstruct</span><h3>Reduced-order Modelling and Flow Estimation</h3><p>Reduced-order and data-driven approaches provide efficient representations of complex turbulent dynamics. My research uses modal decomposition, statistical estimation and machine learning to investigate flow recoverability, reconstruct unobserved flow states and develop physically informed predictive models.</p></article>
-    </div>
-  </section>
+  <figure class="bed-section">
+    <a class="field-view" href="assets/images/f0-bed.webp"><img src="assets/images/f0-bed.webp" width="3200" height="1080" alt="A band of slower blue water follows the seabed, with faster orange water above." loading="lazy"><span class="field-key f0-bed"><span>Streamwise velocity (m/s)</span><span class="field-scale"><span>0</span><span>0.5</span><span>1</span></span></span></a>
+    <figcaption>Flow over a rough seabed in a separate rigid-lid simulation.</figcaption>
+  </figure>
+  <p class="field-credit">Simulation snapshots filtered for display.</p>
 </div>
 </main>
   <footer class="site-footer">

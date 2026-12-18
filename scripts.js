@@ -75,3 +75,19 @@ if (menu && nav) {
   });
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
 }
+
+// Keep both figures accessible as ordinary links when scripting is unavailable.
+for (const pair of document.querySelectorAll('.field-pair')) {
+  const controls = pair.querySelector('.field-switch');
+  const buttons = [...controls.querySelectorAll('button')];
+  const fields = pair.querySelectorAll('.field-view');
+  function showField(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(index === i));
+      fields[i].hidden = index !== i;
+    });
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => showField(i)));
+  showField(buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true'));
+  controls.hidden = false;
+}

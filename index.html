@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://haoran-du.github.io/">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8568c5ece9ec">
-  <script src="scripts.js?v=249138b86cff" defer></script>
+  <link rel="stylesheet" href="style.css?v=671144b652a3">
+  <script src="scripts.js?v=34dfe7e8d4ba" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container masthead">
-      <a class="brand" href="index.html">Haoran Du<span>Applied Fluid Mechanics | Environmental Turbulence | Flow Prediction</span></a>
+      <a class="brand" href="index.html">Haoran Du<span class="tagline"><span>Applied Fluid Mechanics</span><span>Environmental Turbulence</span><span>Flow Prediction</span></span></a>
       <div class="theme-switch" hidden>
         <label for="theme-mode">Theme</label>
         <select id="theme-mode" aria-describedby="theme-help">
@@ -45,21 +45,25 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><section class="container home-hero">
+  <main id="main" tabindex="-1"><section class="container home-hero" aria-labelledby="intro-title">
   <div class="hero-copy">
-    <h1>Understanding<br>turbulent flows.</h1>
-<p class="hero-description">I am a PhD candidate at Western University with interests in applied fluid mechanics, environmental turbulence and flow prediction. My research focuses on understanding how complex boundaries and external forcing influence turbulent flow dynamics, momentum exchange and transport processes.</p>
-    <p class="hero-description">I integrate experimental fluid mechanics, computational fluid dynamics (CFD) and reduced-order modelling (ROM) to investigate complex flows and develop physically informed approaches for flow reconstruction and prediction from incomplete observations.</p>
-    <p class="hero-description">My current research centres on urban and atmospheric boundary layer flows, with particular emphasis on urban morphology, turbulent structures and flow estimation. I am also expanding my research towards marine fluid mechanics, including wave-driven turbulence, marine renewable energy and the interactions between rotor-induced flows and complex environments.</p>
+    <div class="researcher">
+      <img src="assets/images/profile-placeholder.jpg" width="1024" height="1024" alt="Haoran Du">
+      <p><strong>PhD candidate</strong><br>Western University</p>
+    </div>
+    <h1 id="intro-title">Understanding<br>turbulent flows.</h1>
+    <p class="hero-description">I study how buildings shape urban winds and how to reconstruct the flow from a few measurements. I’m also exploring turbulence in tidal currents.</p>
   </div>
-  <figure class="portrait">
-    <img src="assets/images/profile-placeholder.jpg" width="1024" height="1024" alt="Portrait of Haoran Du" fetchpriority="high">
-    <figcaption>London, Ontario · October 2025</figcaption>
+  <figure class="hero-field">
+    <a href="research.html#urban-flows">
+      <img src="assets/images/tower-wake.webp" width="3200" height="1600" alt="Cyan and amber swirls show opposite directions of rotation behind a tall building upwind of a street canyon." fetchpriority="high">
+    </a>
+    <figcaption>Tower wake · Vorticity <a href="research.html">Explore research</a></figcaption>
   </figure>
 </section>
 <section class="container home-news" id="news" aria-labelledby="news-heading">
   <div class="news-heading"><h2 id="news-heading">News</h2><a href="news.html">All news</a></div>
-  <ol class="news-list"><li class="news-item"><div class="news-date"><time datetime="2026-10-13">Oct 13, 2026</time></div><p>Our latest paper is out in Experiments in Fluids! Can a few measurements recover large-scale turbulent flow? We put that question to the test. <a href="https://doi.org/10.1007/s00348-026-04330-y">Paper</a></p></li><li class="news-item"><div class="news-date"><time datetime="2026-08-26">Aug 26, 2026</time></div><p>Hello from PHYSMOD 2026 in Potsdam! I’m presenting our work on reconstructing large-scale flow from sparse measurements. Slides below. <a href="blog-physmod-2026.html">Slides</a></p></li><li class="news-item"><div class="news-date"><time datetime="2026-06-01">Jun 1, 2026</time></div><p>Back in Nantes! I’m spending the summer at École Centrale de Nantes, running wind-tunnel experiments on street-canyon flows.</p></li><li class="news-item"><div class="news-date"><time datetime="2026-05-05">May 5, 2026</time></div><p>Sharing our flow-reconstruction work at Western’s Graduate Student Symposium. How much of a turbulent flow can we recover from just a few measurements?</p></li><li class="news-item"><div class="news-date"><time datetime="2026-02-20">Feb 20, 2026</time></div><p>PhD candidacy exam passed! A big milestone in my journey at Western.</p></li></ol>
+  <ol class="news-list"><li class="news-item"><div class="news-date"><time datetime="2026-10-13">Oct 13, 2026</time></div><p>Our paper on reconstructing turbulence from sparse measurements is out in Experiments in Fluids! <a href="https://doi.org/10.1007/s00348-026-04330-y">Paper</a></p></li><li class="news-item"><div class="news-date"><time datetime="2026-08-26">Aug 26, 2026</time></div><p>I presented our flow reconstruction work at PHYSMOD in Potsdam. <a href="blog-physmod-2026.html">Slides</a></p></li><li class="news-item"><div class="news-date"><time datetime="2026-06-01">Jun 1, 2026</time></div><p>Back in Nantes for a summer of street canyon wind tunnel tests!</p></li><li class="news-item"><div class="news-date"><time datetime="2026-05-05">May 5, 2026</time></div><p>I spoke about sparse sensing at Western’s Graduate Student Symposium.</p></li><li class="news-item"><div class="news-date"><time datetime="2026-02-20">Feb 20, 2026</time></div><p>I passed my PhD candidacy exam at Western!</p></li></ol>
 </section>
 </main>
   <footer class="site-footer">

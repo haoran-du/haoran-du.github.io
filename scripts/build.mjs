@@ -32,7 +32,7 @@ const doi = (value = '') => {
 const papers = publications.map((pub) => `<article class="publication" data-year="${escape(pub.year)}">
   <div class="record-date">${escape(pub.year)}${pub.status && pub.status.toLowerCase() !== 'published' ? `<span class="publication-status">${escape(pub.status)}</span>` : ''}</div>
   ${pub.image ? `<img class="publication-image" src="${escape(pub.image)}" alt="Figure accompanying ${escape(pub.title)}" loading="lazy" width="300" height="225">` : '<div aria-hidden="true"></div>'}
-  <div><h3>${escape(pub.title)}</h3><p>${escape(pub.authors)}</p><p class="venue">${escape(pub.venue)}</p>${pub.summary ? `<p class="publication-summary">${escape(pub.summary)}</p>` : ''}<div class="publication-links">${pub.doi ? `<a class="doi" href="${escape(doi(pub.doi))}">DOI: ${escape(pub.doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:\s*/i, ''))} <span aria-hidden="true">↗</span></a>` : ''}${pub.github ? `<span class="repository-link"><a class="code-link" href="${escape(pub.github)}">GitHub: ${escape(new URL(pub.github).pathname.split('/').filter(Boolean).pop())}</a></span>` : ''}</div>${pub.note ? `<p>${escape(pub.note)}</p>` : ''}</div>
+  <div><h3>${escape(pub.title)}</h3><p>${escape(pub.authors)}</p><p class="venue">${escape(pub.venue)}</p>${pub.summary ? `<details class="paper-summary"><summary>Summary</summary><p class="publication-summary">${escape(pub.summary)}</p></details>` : ''}<div class="publication-links">${pub.doi ? `<a class="doi" href="${escape(doi(pub.doi))}">DOI: ${escape(pub.doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:\s*/i, ''))} <span aria-hidden="true">↗</span></a>` : ''}${pub.github ? `<span class="repository-link"><a class="code-link" href="${escape(pub.github)}">GitHub: ${escape(new URL(pub.github).pathname.split('/').filter(Boolean).pop())}</a></span>` : ''}</div>${pub.note ? `<p>${escape(pub.note)}</p>` : ''}</div>
 </article>`).join('\n');
 const postCategories = new Map([
   ['Conference presentation', 'Conference slides'],
@@ -66,7 +66,7 @@ const categoryCounts = new Map([...postCategories].map(([key]) => [key, entries.
 const postFilters = [...postCategories].map(([value, label]) => `<option value="${escape(value)}">${escape(label)} (${categoryCounts.get(value)})</option>`).join('\n');
 const postList = entries.map(entry => `<article class="blog-entry" data-category="${escape(entry.category)}" data-search="${escape(entry.search)}" data-groups="${entry.groups || ''}"${entry.node ? ` data-node="${entry.node}"` : ''}>
   <div class="post-meta"><span>${escape(postCategories.get(entry.category) || entry.category)}</span>${entry.date ? `<time datetime="${escape(entry.date)}">${entry.updated ? 'Updated ' : ''}${dateLabel(entry.date)}</time>` : '<span>Working note</span>'}</div>
-  <div><h3><a href="${entry.url}">${escape(entry.title)}</a></h3><p>${escape(entry.summary)}</p></div>
+  <div><h3><a href="${entry.url}">${escape(entry.title)}</a></h3>${entry.category === 'Conference presentation' ? '' : `<p>${escape(entry.summary)}</p>`}</div>
 </article>`).join('\n');
 const newsDate = date => new Intl.DateTimeFormat('en-US', {month:'short', ...(date.length === 10 ? {day:'numeric'} : {}), year:'numeric', timeZone:'UTC'}).format(new Date(`${date.length === 7 ? date + '-01' : date}T00:00:00Z`));
 for (const item of news) {
@@ -105,8 +105,10 @@ async function buildPage(page, content, extra = {}) {
     publications: papers,
     posts: postList,
     postFilters,
-    'news.latest': renderNews(news.slice(0,5)),
+    'news.latest': renderNews(news.slice(0,5).map(item => ({...item, text: item.brief || item.text}))),
     'news.all': renderNews(news),
+    'site.taglineParts': config.tagline.split(' | ').map(part => `<span>${escape(part)}</span>`).join(''),
+    'knowledge.open': knowledge.nodes.length ? ' open' : '',
     'knowledge.count': knowledge.nodes.filter(n => n.kind !== 'paper').length,
     'knowledge.groups': hubs.map(n => `<option value="${n.id}">${escape(n.title)}</option>`).join(''),
     'knowledge.list': knowledge.nodes.filter(n => n.kind !== 'paper').map(n => `<li data-node="${n.id}"><a href="${n.url}">${escape(n.title)}</a></li>`).join('\n'),

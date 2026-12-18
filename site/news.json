@@ -1,7 +1,6 @@
 [
   {
     "date": "2026-10-13",
-    "brief": "Our paper on reconstructing turbulence from sparse measurements is out in Experiments in Fluids!",
     "text": "Our latest paper is out in Experiments in Fluids! Can a few measurements recover large-scale turbulent flow? We put that question to the test.",
     "url": "https://doi.org/10.1007/s00348-026-04330-y",
     "linkLabel": "Paper",
@@ -9,7 +8,6 @@
   },
   {
     "date": "2026-08-26",
-    "brief": "I presented our flow reconstruction work at PHYSMOD in Potsdam.",
     "text": "Hello from PHYSMOD 2026 in Potsdam! I’m presenting our work on reconstructing large-scale flow from sparse measurements. Slides below.",
     "url": "blog-physmod-2026.html",
     "linkLabel": "Slides",
@@ -20,7 +18,6 @@
   },
   {
     "date": "2026-06-01",
-    "brief": "Back in Nantes for a summer of street canyon wind tunnel tests!",
     "text": "Back in Nantes! I’m spending the summer at École Centrale de Nantes, running wind-tunnel experiments on street-canyon flows.",
     "source": "CV, page 1: visiting research June–August 2026",
     "periodEnd": "2026-08",
@@ -29,7 +26,6 @@
   },
   {
     "date": "2026-05-05",
-    "brief": "I spoke about sparse sensing at Western’s Graduate Student Symposium.",
     "text": "Sharing our flow-reconstruction work at Western’s Graduate Student Symposium. How much of a turbulent flow can we recover from just a few measurements?",
     "source": "CV, page 3: 2026 Annual Graduate Student Symposium, Mechanical and Materials Engineering",
     "eventStartDate": "2026-05-04",
@@ -38,7 +34,6 @@
   },
   {
     "date": "2026-02-20",
-    "brief": "I passed my PhD candidacy exam at Western!",
     "text": "PhD candidacy exam passed! A big milestone in my journey at Western.",
     "source": "User-provided date"
   },

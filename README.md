@@ -6,7 +6,7 @@ A responsive, multi-page academic website for GitHub Pages. Each tab has its own
 
 | Page | Content |
 | --- | --- |
-| `index.html` | Brief introduction, research interests, and research background |
+| `index.html` | Profile, research introduction, and links |
 | `research.html` | Research projects, figures, and methods |
 | `publications.html` | Chronological journal articles and conference presentations |
 | `blog.html` | Conference slides, research notes, tutorials, and teaching materials |
@@ -162,8 +162,7 @@ restores node positions and fits the graph; dragged nodes stay pinned until rese
 Paper metadata is exported as structured fields and rendered as a definition list,
 with separate author, DOI, publication, and publication-date rows.
 
-Home shows the latest five records from `site/news.json`; `news.html` contains the
-complete archive. Dates are first-online publication dates for journal papers and
+The News tab displays all records from `site/news.json`. Former Home links to `#news` lead there. Dates are first-online publication dates for journal papers and
 the second conference or symposium day for event news, as requested by the owner.
 The original event ranges remain in the source JSON. Each news record keeps
 its date source in the source JSON. Personal milestones use the owner’s latest
@@ -171,10 +170,7 @@ provided dates. Desktop screens at least 1100px wide use 80% page scaling; mobil
 retains its normal scale. Note pages omit the generated Linked notes footer;
 source-note references and graph connections remain intact.
 
-All news is a primary navigation tab; Home continues to show only the latest five entries.
-
-Home contains the introduction and five latest news cards. Earlier research,
-co-op, and education milestones live in All news. News dates use `YYYY-MM-DD`. When a source records only a month, the owner
+News dates use `YYYY-MM-DD`. When a source records only a month, the owner
 has requested day `01`; `sourceMonth` and `datePolicy` retain that distinction
 in the source JSON. Old About and Background links
 redirect to the news archive.

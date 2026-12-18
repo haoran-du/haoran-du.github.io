@@ -14,8 +14,8 @@
   <meta property="og:url" content="https://haoran-du.github.io/">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=671144b652a3">
-  <script src="scripts.js?v=34dfe7e8d4ba" defer></script>
+  <link rel="stylesheet" href="style.css?v=fa869bce3b3d">
+  <script src="scripts.js?v=a6893f0179d3" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
       <div class="container navigation-inner">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
         <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a>
-<a href="news.html">All news</a>
+<a href="news.html">News</a>
 <a href="research.html">Research</a>
 <a href="publications.html">Publications</a>
 <a href="blog.html">Blog</a>
@@ -46,24 +46,18 @@
     </div>
   </header>
   <main id="main" tabindex="-1"><section class="container home-hero" aria-labelledby="intro-title">
-  <div class="hero-copy">
-    <div class="researcher">
-      <img src="assets/images/profile-placeholder.jpg" width="1024" height="1024" alt="Haoran Du">
-      <p><strong>PhD candidate</strong><br>Western University</p>
+  <div class="profile-intro">
+    <img class="profile-photo" src="assets/images/profile-placeholder.jpg" width="1024" height="1024" alt="Haoran Du" fetchpriority="high">
+    <div class="hero-copy">
+      <p class="profile-role">PhD candidate at Western University</p>
+      <h1 id="intro-title">Understanding<br>turbulent flows.</h1>
+      <p class="hero-description">I study how buildings shape urban winds and how to reconstruct the flow from a few measurements. I’m also exploring turbulence in tidal currents.</p>
+      <div class="profile-links"><a href="research.html">Explore research</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></div>
     </div>
-    <h1 id="intro-title">Understanding<br>turbulent flows.</h1>
-    <p class="hero-description">I study how buildings shape urban winds and how to reconstruct the flow from a few measurements. I’m also exploring turbulence in tidal currents.</p>
   </div>
-  <figure class="hero-field">
-    <a href="research.html#urban-flows">
-      <img src="assets/images/tower-wake.webp" width="3200" height="1600" alt="Cyan and amber swirls show opposite directions of rotation behind a tall building upwind of a street canyon." fetchpriority="high">
-    </a>
-    <figcaption>Tower wake · Vorticity <a href="research.html">Explore research</a></figcaption>
-  </figure>
-</section>
-<section class="container home-news" id="news" aria-labelledby="news-heading">
-  <div class="news-heading"><h2 id="news-heading">News</h2><a href="news.html">All news</a></div>
-  <ol class="news-list"><li class="news-item"><div class="news-date"><time datetime="2026-10-13">Oct 13, 2026</time></div><p>Our paper on reconstructing turbulence from sparse measurements is out in Experiments in Fluids! <a href="https://doi.org/10.1007/s00348-026-04330-y">Paper</a></p></li><li class="news-item"><div class="news-date"><time datetime="2026-08-26">Aug 26, 2026</time></div><p>I presented our flow reconstruction work at PHYSMOD in Potsdam. <a href="blog-physmod-2026.html">Slides</a></p></li><li class="news-item"><div class="news-date"><time datetime="2026-06-01">Jun 1, 2026</time></div><p>Back in Nantes for a summer of street canyon wind tunnel tests!</p></li><li class="news-item"><div class="news-date"><time datetime="2026-05-05">May 5, 2026</time></div><p>I spoke about sparse sensing at Western’s Graduate Student Symposium.</p></li><li class="news-item"><div class="news-date"><time datetime="2026-02-20">Feb 20, 2026</time></div><p>I passed my PhD candidacy exam at Western!</p></li></ol>
+  <a class="profile-panorama" href="research.html#marine-turbulence">
+    <img src="assets/images/f0-panorama.webp" width="5988" height="540" alt="Marine turbulence — simulated flow over a rough seabed">
+  </a>
 </section>
 </main>
   <footer class="site-footer">

@@ -22,9 +22,9 @@
     },
     {
       "id": "news",
-      "label": "All news",
+      "label": "News",
       "file": "news.html",
-      "title": "All news | Haoran Du",
+      "title": "News | Haoran Du",
       "description": "Research updates, publications, presentations, and academic milestones."
     },
     {

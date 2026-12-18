@@ -105,7 +105,6 @@ async function buildPage(page, content, extra = {}) {
     publications: papers,
     posts: postList,
     postFilters,
-    'news.latest': renderNews(news.slice(0,5).map(item => ({...item, text: item.brief || item.text}))),
     'news.all': renderNews(news),
     'site.taglineParts': config.tagline.split(' | ').map(part => `<span>${escape(part)}</span>`).join(''),
     'knowledge.open': knowledge.nodes.length ? ' open' : '',

@@ -24,9 +24,43 @@
       <div class="study-copy">
         <h3>Flow reconstruction</h3>
         <p>I use a few wind sensors to reconstruct and track large turbulent structures in the atmospheric boundary layer.</p>
-        <a href="https://doi.org/10.1007/s00348-026-04330-y">Journal article</a>
-        <a href="blog-physmod-2026.html">Conference slides</a>
       </div>
+      <figure class="field-pair">
+        <div class="field-switch" role="group" aria-label="Flow reconstruction method" hidden>
+          <button type="button" aria-pressed="false">SPOD–CNN</button>
+          <button type="button" aria-pressed="true">convAE–TCN</button>
+        </div>
+        <!-- PHYSMOD 2026, PDF page 17. Corresponding pairs (b,d) and (e,g) share a colour bar. -->
+        <a class="field-view" href="assets/slides/physmod-2026-haoran-du.pdf#page=17" aria-label="Open the SPOD–CNN comparison in the PHYSMOD 2026 slides">
+          <svg class="snapshot" viewBox="0 0 928 522" role="img" aria-label="Filtered wind tunnel measurements on the left and SPOD–CNN reconstruction of the same vertical velocity fluctuations on the right">
+            <svg x="10" y="27" width="414" height="477" viewBox="0 44 414 477">
+              <image href="assets/images/physmod-filtered-fields.png" width="419" height="1039"/>
+            </svg>
+            <svg x="432" y="27" width="414" height="477" viewBox="419 44 414 477">
+              <image href="assets/images/physmod-reconstructions.png" width="1016" height="1039"/>
+            </svg>
+            <svg x="848" y="31" width="75" height="385" viewBox="836 50 178 895">
+              <image href="assets/images/physmod-reconstructions.png" width="1016" height="1039"/>
+            </svg>
+          </svg>
+          <span class="comparison-labels"><span>Filtered measurement</span><span>Reconstruction</span></span>
+        </a>
+        <a class="field-view" href="assets/slides/physmod-2026-haoran-du.pdf#page=17" aria-label="Open the convAE–TCN comparison in the PHYSMOD 2026 slides">
+          <svg class="snapshot" viewBox="0 0 928 522" role="img" aria-label="Filtered wind tunnel measurements on the left and convAE–TCN reconstruction of the same vertical velocity fluctuations on the right">
+            <svg x="10" y="27" width="414" height="477" viewBox="0 552 414 477">
+              <image href="assets/images/physmod-filtered-fields.png" width="419" height="1039"/>
+            </svg>
+            <svg x="432" y="27" width="414" height="477" viewBox="419 552 414 477">
+              <image href="assets/images/physmod-reconstructions.png" width="1016" height="1039"/>
+            </svg>
+            <svg x="848" y="31" width="75" height="385" viewBox="836 50 178 895">
+              <image href="assets/images/physmod-reconstructions.png" width="1016" height="1039"/>
+            </svg>
+          </svg>
+          <span class="comparison-labels"><span>Filtered measurement</span><span>Reconstruction</span></span>
+        </a>
+        <figcaption><a href="https://doi.org/10.1007/s00348-026-04330-y">Journal article</a> · <a href="blog-physmod-2026.html">PHYSMOD 2026 slides</a></figcaption>
+      </figure>
     </article>
   </section>
   <section class="study-group" aria-labelledby="emerging">
@@ -51,11 +85,16 @@
         <h3>Marine turbulence</h3>
         <p>I’m interested in how seabed roughness and surface waves affect mixing in coastal waters.</p>
       </div>
+      <figure class="field-pair">
+        <div class="field-switch" role="group" aria-label="Velocity component over the seabed" hidden>
+          <button type="button" aria-pressed="true">Streamwise</button>
+          <button type="button" aria-pressed="false">Vertical</button>
+        </div>
+        <a class="field-view" href="assets/images/f0-bed.webp"><img src="assets/images/f0-bed.webp" width="3200" height="1080" alt="A band of slower blue water follows the seabed, with faster orange water above." loading="lazy"><span class="field-key f0-bed"><span>Streamwise velocity (m/s)</span><span class="field-scale"><span>0</span><span>0.5</span><span>1</span></span></span></a>
+        <a class="field-view" href="assets/images/f0-vertical.webp"><img src="assets/images/f0-vertical.webp" width="2880" height="960" alt="Red and blue regions show upward and downward motion near a bed crest." loading="lazy"><span class="field-key f0-vertical"><span>Vertical velocity (m/s)</span><span class="field-scale"><span>−0.16</span><span>0</span><span>0.16</span></span></span></a>
+        <figcaption>Flow over a rough seabed in a rigid-lid simulation.</figcaption>
+      </figure>
     </article>
   </section>
-  <figure class="bed-section">
-    <a class="field-view" href="assets/images/f0-bed.webp"><img src="assets/images/f0-bed.webp" width="3200" height="1080" alt="A band of slower blue water follows the seabed, with faster orange water above." loading="lazy"><span class="field-key f0-bed"><span>Streamwise velocity (m/s)</span><span class="field-scale"><span>0</span><span>0.5</span><span>1</span></span></span></a>
-    <figcaption>Flow over a rough seabed in a separate rigid-lid simulation.</figcaption>
-  </figure>
-  <p class="field-credit">Simulation snapshots filtered for display.</p>
+  <p class="field-credit">Simulation views are filtered for display. Select an image for the full figure.</p>
 </div>

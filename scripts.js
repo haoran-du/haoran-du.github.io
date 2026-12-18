@@ -41,7 +41,7 @@ if (blogFilter && blogCategory && blogEntries.length) {
 
 // Preserve bookmarks to sections on the former single-page website.
 if (document.body.dataset.page === 'home') {
-  const legacy = { '#about': 'news.html', '#background': 'news.html', '#research': 'research.html', '#outputs': 'publications.html', '#contact': 'contact.html' };
+  const legacy = { '#news': 'news.html', '#about': 'news.html', '#background': 'news.html', '#research': 'research.html', '#outputs': 'publications.html', '#contact': 'contact.html' };
   const followLegacyLink = () => {
     const destination = legacy[window.location.hash];
     if (destination) window.location.replace(destination);

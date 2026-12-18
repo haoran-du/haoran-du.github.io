@@ -1,20 +1,14 @@
 <section class="container home-hero" aria-labelledby="intro-title">
-  <div class="hero-copy">
-    <div class="researcher">
-      <img src="assets/images/profile-placeholder.jpg" width="1024" height="1024" alt="Haoran Du">
-      <p><strong>PhD candidate</strong><br>Western University</p>
+  <div class="profile-intro">
+    <img class="profile-photo" src="assets/images/profile-placeholder.jpg" width="1024" height="1024" alt="Haoran Du" fetchpriority="high">
+    <div class="hero-copy">
+      <p class="profile-role">{{site.role}}</p>
+      <h1 id="intro-title">Understanding<br>turbulent flows.</h1>
+      <p class="hero-description">I study how buildings shape urban winds and how to reconstruct the flow from a few measurements. I’m also exploring turbulence in tidal currents.</p>
+      <div class="profile-links"><a href="research.html">Explore research</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></div>
     </div>
-    <h1 id="intro-title">Understanding<br>turbulent flows.</h1>
-    <p class="hero-description">I study how buildings shape urban winds and how to reconstruct the flow from a few measurements. I’m also exploring turbulence in tidal currents.</p>
   </div>
-  <figure class="hero-field">
-    <a href="research.html#urban-flows">
-      <img src="assets/images/tower-wake.webp" width="3200" height="1600" alt="Cyan and amber swirls show opposite directions of rotation behind a tall building upwind of a street canyon." fetchpriority="high">
-    </a>
-    <figcaption>Tower wake · Vorticity <a href="research.html">Explore research</a></figcaption>
-  </figure>
-</section>
-<section class="container home-news" id="news" aria-labelledby="news-heading">
-  <div class="news-heading"><h2 id="news-heading">News</h2><a href="news.html">All news</a></div>
-  {{news.latest}}
+  <a class="profile-panorama" href="research.html#marine-turbulence">
+    <img src="assets/images/f0-panorama.webp" width="5988" height="540" alt="Marine turbulence — simulated flow over a rough seabed">
+  </a>
 </section>

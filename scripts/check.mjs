@@ -27,7 +27,11 @@ for (const [file, html] of pages) {
     const [targetFile, hash] = url.split('#');
     const target = targetFile.split('?')[0] || file;
     assert((await stat(path.join(root, target))).isFile(), `${file}: missing target ${target}`);
-    if (hash) assert(pages.get(target)?.includes(`id="${hash}"`), `${file}: missing anchor ${url}`);
+    if (hash && target.endsWith('.pdf')) {
+      assert(/^page=[1-9]\d*$/.test(hash), `${file}: invalid PDF page link ${url}`);
+    } else if (hash) {
+      assert(pages.get(target)?.includes(`id="${hash}"`), `${file}: missing anchor ${url}`);
+    }
     links++;
   }
 }
@@ -50,7 +54,8 @@ console.log(`Verified ${pages.size} pages, ${links} local links/assets, ${public
 for (const note of knowledge.nodes.filter(n => n.kind === 'paper')) assert(blogPage.includes(`data-node="${note.id}"`) && blogPage.includes(`href="${note.url}"`), `Research note missing from journal: ${note.id}`);
 
 const news = JSON.parse(await readFile(path.join(root,'site/news.json'),'utf8')).sort((a,b)=>b.date.localeCompare(a.date));
-assert.equal((pages.get('index.html').match(/class="news-item"/g)||[]).length, Math.min(5,news.length), 'Home shows only five latest news items');
-assert.equal((pages.get('news.html').match(/class="news-item"/g)||[]).length, news.length, 'Archive includes every news item');
-for(const item of news.slice(0,5)) assert(pages.get('index.html').includes(`datetime="${item.date}"`), 'Latest news date missing from Home');
-console.log(`Verified five Home news items and ${news.length} archived milestones.`);
+assert(!pages.get('index.html').includes('class="news-item"'), 'Home should not list news');
+const archive = pages.get('news.html');
+assert.equal((archive.match(/class="news-item"/g)||[]).length, news.length, 'News includes every item');
+for (const item of news) assert(archive.includes(`datetime="${item.date}"`), 'Missing news date');
+console.log(`Verified ${news.length} milestones on the dedicated News page.`);

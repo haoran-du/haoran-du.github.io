@@ -1,6 +1,7 @@
 /* Obsidian default light/dark surfaces and violet accent. */
 :root {
  color-scheme:light;
+ --card-row-gap:22px;
  --paper:#ffffff; --white:#f6f6f6; --ink:#222222; --muted:#5c5c5c;
  --accent:#705dcf; --masthead:#f6f6f6; --masthead-muted:#5c5c5c;
  --line:#e0e0e0; --wash:#fafafa; --navigation:#ffffff; --selected:#e9e5f8;
@@ -409,12 +410,15 @@ h3 {
   padding-bottom:25px
 }
 
+.publication,.study {
+  padding:28px
+}
+
 .publication {
   display:grid;
   grid-template-columns:65px 300px minmax(0,1fr);
   gap:30px;
-  padding:28px;
-  margin-top:22px;
+  margin-top:var(--card-row-gap);
   align-items:start
 }
 
@@ -429,9 +433,10 @@ h3 {
   border-radius:12px
 }
 
-.publication h3 {
+.publication h3,.study h2 {
   font-size:1.32rem;
   line-height:1.4;
+  letter-spacing:normal;
   margin-bottom:12px
 }
 
@@ -450,6 +455,11 @@ h3 {
   max-width:72ch;
   margin:14px 0 10px;
   color:var(--ink);
+}
+
+.publication .publication-summary,
+.study-copy p:not(.eyebrow),
+.field-pair figcaption {
   font-size:.92rem;
   line-height:1.7;
 }
@@ -853,7 +863,10 @@ address strong {
 
   .publication {
     grid-template-columns:1fr;
-    gap:16px;
+    gap:16px
+  }
+
+  .publication,.study {
     padding:24px
   }
 
@@ -861,7 +874,7 @@ address strong {
     max-width:360px
   }
 
-  .publication h3 {
+  .publication h3,.study h2 {
     font-size:1.2rem
   }
 
@@ -920,7 +933,7 @@ address strong {
     margin-left:12px
   }
 
-  .publication h3 {
+  .publication h3,.study h2 {
     font-size:1.24rem
   }
 
@@ -937,7 +950,7 @@ address strong {
     grid-template-columns:1fr
   }
 
-  .publication,.blog-entry,.blog-empty,.contact-layout>section {
+  .publication,.study,.blog-entry,.blog-empty,.contact-layout>section {
     padding:20px
   }
 }
@@ -1178,20 +1191,17 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
   border-radius:12px;
 }
 .field-view { display:block; border-radius:12px; }
-.field-pair figcaption { color:var(--muted); line-height:1.5; font-size:.9rem; margin-top:14px; }
-.research-title { padding-block:42px 30px; }
-.research-title h1 { margin-bottom:12px; }
+.field-pair figcaption { color:var(--muted); margin-top:14px; }
 .research-title p { margin:0; color:var(--muted); font-size:1.1rem; }
 .studies {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px 24px;
+  gap:var(--card-row-gap) 24px;
   margin-bottom:52px;
 }
-.study { min-width:0; padding:26px; display:grid; grid-template-rows:subgrid; grid-row:span 2; }
+.study { min-width:0; display:grid; grid-template-rows:subgrid; grid-row:span 2; }
 .study-copy .eyebrow { color:var(--accent); font-size:.8rem; letter-spacing:.1em; margin-bottom:9px; }
-.study h2 { font-size:clamp(1.7rem,2.75vw,2.3rem); letter-spacing:-.03em; margin-bottom:12px; }
-.study-copy p { margin:0; color:var(--muted); line-height:1.65; }
+.study-copy p { margin:0; color:var(--muted); }
 .study-text { grid-row:auto; display:block; }
 .study-text p + p { margin-top:12px; }
 
@@ -1203,10 +1213,6 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
 .field-view + .field-view:not([hidden]) { margin-top:10px; }
 .field-view[hidden] + .field-view { margin-top:0; }
 .paper-summary summary { font-size:.9rem; color:var(--accent); cursor:pointer; width:fit-content; }
-@media(max-width:960px) {
-
-  .study { padding:20px; }
-}
 @media(max-width:760px) {
   .studies { grid-template-columns:1fr; }
   .study { grid-template-rows:auto; grid-row:auto; gap:18px; }
@@ -1215,7 +1221,6 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
   .home-hero h1 { font-size:clamp(2rem,9.5vw,3.2rem); margin:18px 0; }
   .hero-description,.profile-role { font-size:1rem; }
   .profile-links { justify-content:center; gap:10px 18px; margin-top:22px; font-size:.925rem; }
-  .research-title { padding-block:28px 22px; }
   .research-title p { font-size:1rem; }
   .field-switch button { min-height:42px; font-size:.875rem; }
   .masthead { gap:14px; padding-block:16px; }
@@ -1231,7 +1236,6 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
 .field-credit { color:var(--muted); font-size:.875rem; grid-column:1 / -1; margin:0; }
 @media(max-width:360px) {
  .theme-switch label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
- .study { padding:16px; }
  .profile-links { gap:8px 12px; font-size:.85rem; }
 }
 /* Colour stops from the simulation exports. */

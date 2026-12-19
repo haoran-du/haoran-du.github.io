@@ -1190,8 +1190,10 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
 }
 .study { min-width:0; padding:26px; display:grid; grid-template-rows:subgrid; grid-row:span 2; }
 .study-copy .eyebrow { color:var(--accent); font-size:.8rem; letter-spacing:.1em; margin-bottom:9px; }
-.study h2,.reconstruction-note h2 { font-size:clamp(1.7rem,2.75vw,2.3rem); letter-spacing:-.03em; margin-bottom:12px; }
+.study h2 { font-size:clamp(1.7rem,2.75vw,2.3rem); letter-spacing:-.03em; margin-bottom:12px; }
 .study-copy p { margin:0; color:var(--muted); line-height:1.65; }
+.study-text { grid-column:1 / -1; grid-row:auto; display:block; }
+.study-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 36px; }
 
 .field-switch { display:flex; gap:4px; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:4px; margin-bottom:12px; }
 .field-switch button { flex:1; color:var(--muted); background:transparent; border:0; border-radius:7px; font-weight:500; font-size:.92rem; padding:7px 2px; }
@@ -1207,6 +1209,7 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
 }
 @media(max-width:760px) {
   .studies { grid-template-columns:1fr; }
+  .study-columns { grid-template-columns:1fr; }
   .study { grid-template-rows:auto; grid-row:auto; gap:18px; }
   .profile-intro { display:flex; flex-direction:column; text-align:center; gap:20px; padding:32px 20px; }
   .profile-photo { width:clamp(128px,34vw,174px); border-width:4px; }
@@ -1226,8 +1229,6 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
 .field-switch button[aria-pressed=true] { font-weight:600; color:var(--ink); }
 .field-key { display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:.875rem; line-height:1.25; margin-top:14px; }
 .field-scale { display:flex; flex:1 1 145px; justify-content:space-between; font-size:.78rem; font-variant-numeric:tabular-nums; padding-top:10px; background:var(--ramp) top / 100% 6px no-repeat; }
-.reconstruction-note { grid-column:1 / -1; border-top:1px solid var(--line); padding-top:24px; }
-.reconstruction-note p { color:var(--muted); margin:0 0 .6rem; }
 .field-credit { color:var(--muted); font-size:.875rem; grid-column:1 / -1; margin:0; }
 @media(max-width:360px) {
  .theme-switch label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }

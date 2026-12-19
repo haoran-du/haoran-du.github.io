@@ -30,9 +30,17 @@ const doi = (value = '') => {
   return clean ? `https://doi.org/${clean}` : '';
 };
 const papers = publications.map((pub) => `<article class="publication" data-year="${escape(pub.year)}">
-  <div class="record-date">${escape(pub.year)}${pub.status && pub.status.toLowerCase() !== 'published' ? `<span class="publication-status">${escape(pub.status)}</span>` : ''}</div>
-  ${pub.image ? `<img class="publication-image" src="${escape(pub.image)}" alt="Figure accompanying ${escape(pub.title)}" loading="lazy" width="300" height="225">` : '<div aria-hidden="true"></div>'}
-  <div><h3>${escape(pub.title)}</h3><p>${escape(pub.authors)}</p><p class="venue">${escape(pub.venue)}</p>${pub.summary ? `<details class="paper-summary"><summary>Summary</summary><p class="publication-summary">${escape(pub.summary)}</p></details>` : ''}<div class="publication-links">${pub.doi ? `<a class="doi" href="${escape(doi(pub.doi))}">DOI: ${escape(pub.doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:\s*/i, ''))} <span aria-hidden="true">↗</span></a>` : ''}${pub.github ? `<span class="repository-link"><a class="code-link" href="${escape(pub.github)}">GitHub: ${escape(new URL(pub.github).pathname.split('/').filter(Boolean).pop())}</a></span>` : ''}</div>${pub.note ? `<p>${escape(pub.note)}</p>` : ''}</div>
+  <div class="study-copy">
+    <div class="record-date eyebrow">${escape(pub.year)}${pub.status && pub.status.toLowerCase() !== 'published' ? `<span class="publication-status">${escape(pub.status)}</span>` : ''}</div>
+    <h3>${escape(pub.title)}</h3>
+    <p>${escape(pub.authors)}</p>
+    <p class="venue">${escape(pub.venue)}</p>
+  </div>
+  <div class="publication-body">
+    ${pub.image ? `<a class="publication-figure" href="${escape(pub.image)}" aria-label="Open full-size figure for ${escape(pub.title)}"><img class="publication-image" src="${escape(pub.image)}" alt="Figure accompanying ${escape(pub.title)}" loading="lazy" width="512" height="288"></a>` : ''}
+    ${pub.summary ? `<details class="paper-summary"><summary>Summary</summary><p class="publication-summary">${escape(pub.summary)}</p></details>` : ''}
+    <div class="publication-links">${pub.doi ? `<a class="doi" href="${escape(doi(pub.doi))}">DOI: ${escape(pub.doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:\s*/i, ''))} <span aria-hidden="true">↗</span></a>` : ''}${pub.github ? `<span class="repository-link"><a class="code-link" href="${escape(pub.github)}">GitHub: ${escape(new URL(pub.github).pathname.split('/').filter(Boolean).pop())}</a></span>` : ''}</div>${pub.note ? `<p>${escape(pub.note)}</p>` : ''}
+  </div>
 </article>`).join('\n');
 const postCategories = new Map([
   ['Conference presentation', 'Conference slides'],

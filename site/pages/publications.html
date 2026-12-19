@@ -1,10 +1,18 @@
-<div class="container page-heading">
+<header class="container page-heading collection-heading">
   <h1>Publications</h1>
-</div>
-<section class="container publication-section" aria-labelledby="papers-heading">
   <h2 id="papers-heading">Journal articles</h2>
+</header>
+<section class="container publication-section" aria-labelledby="papers-heading">
   <div id="publication-list">{{publications}}</div>
 </section>
+<dialog class="figure-dialog" aria-label="Journal article figure">
+  <form method="dialog">
+    <button type="button" class="figure-zoom">Zoom in</button>
+    <a class="figure-original">Original</a>
+    <button autofocus>Close</button>
+  </form>
+  <div class="figure-canvas" tabindex="0"></div>
+</dialog>
 <section class="container section presentations" id="presentations" aria-labelledby="presentations-heading">
   <div class="section-heading"><h2 id="presentations-heading">Conference presentations</h2></div>
   <div class="record-list">

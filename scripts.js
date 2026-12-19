@@ -76,6 +76,36 @@ if (menu && nav) {
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
 }
 
+// Fit the entire journal figure before zooming, even for large, fixed-size SVGs.
+const figureDialog = document.querySelector('.figure-dialog');
+if (figureDialog?.showModal) {
+  const canvas = figureDialog.querySelector('.figure-canvas');
+  const zoom = figureDialog.querySelector('.figure-zoom');
+  const original = figureDialog.querySelector('.figure-original');
+  const setZoom = (enlarged) => {
+    canvas.classList.toggle('enlarged', enlarged);
+    zoom.textContent = enlarged ? 'Fit to screen' : 'Zoom in';
+    canvas.scrollTo(0, 0);
+  };
+  for (const link of document.querySelectorAll('.publication-figure')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      const image = new Image();
+      image.alt = link.querySelector('img').alt;
+      image.src = original.href = link.href;
+      canvas.replaceChildren(image);
+      setZoom(false);
+      figureDialog.showModal();
+    });
+  }
+  zoom.addEventListener('click', () => setZoom(!canvas.classList.contains('enlarged')));
+  figureDialog.addEventListener('click', (event) => {
+    if (event.target === figureDialog) figureDialog.close();
+  });
+}
+
 // Keep both figures accessible as ordinary links when scripting is unavailable.
 for (const pair of document.querySelectorAll('.field-pair')) {
   const controls = pair.querySelector('.field-switch');

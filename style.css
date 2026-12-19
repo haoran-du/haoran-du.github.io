@@ -1238,9 +1238,18 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
   padding:clamp(36px,5vw,76px);
   gap:clamp(36px,5vw,80px);
 }
-.profile-photo {
+.profile-portrait {
   grid-column:2;
   grid-row:1;
+  margin:0;
+  text-align:center;
+}
+.profile-portrait figcaption {
+  margin-top:14px;
+  font:400 1.65rem/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:-.03em;
+}
+.profile-photo {
   width:100%;
   border-radius:50%;
   border:6px solid var(--paper);
@@ -1270,7 +1279,7 @@ body[data-page="home"] main { display:grid; align-items:center; padding:clamp(28
 .field-view[hidden] + .field-view { margin-top:0; }
 .paper-summary summary { font-size:.9rem; color:var(--accent); cursor:pointer; width:fit-content; }
 @media(max-width:760px) {
-  .profile-intro { display:flex; flex-direction:column; text-align:center; gap:20px; padding:32px 20px; }
+  .profile-intro { display:flex; flex-direction:column; text-align:center; gap:6px; padding:32px 20px; }
   .profile-photo { width:clamp(128px,34vw,174px); border-width:4px; }
   .home-hero h1 { font-size:clamp(2rem,9.5vw,3.2rem); margin:18px 0; }
   .hero-description,.profile-role { font-size:1rem; }

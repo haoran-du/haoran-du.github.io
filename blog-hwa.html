@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://haoran-du.github.io/blog-hwa.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=e3baf654f67e">
+  <link rel="stylesheet" href="style.css?v=e3baf654f67e"><link rel="stylesheet" href="measurement.css?v=dfe7e9f3d00c"><script src="measurement.js?v=0d012faa9f10" defer></script>
   <script src="scripts.js?v=98aa4ff9e6a6" defer></script>
 </head>
 <body data-page="blog">
@@ -45,55 +45,78 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><article class="container blog-post">
+  <main id="main" tabindex="-1"><article class="container blog-post measurement">
   <header class="page-heading">
-    <a class="post-back" href="blog.html">← All posts</a>
-    <p class="post-meta">Research note</p>
+    <div class="note-tools">
+      <a href="blog.html">← All posts</a>
+      <details>
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><ol><li><a href="#measuring-the-cooling-of-a-wire">Measuring the cooling of a wire</a></li><li><a href="#single-crossed-and-triple-wires">Single, crossed and triple wires</a></li><li><a href="#how-the-electronics-operate">How the electronics operate</a></li><li><a href="#what-limits-the-smallest-scales">What limits the smallest scales?</a></li><li><a href="#a-near-wall-peak-that-changes-with-the-probe">A near-wall peak that changes with the probe</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+      </details>
+    </div>
+    <p class="eyebrow">Research note · Flow measurement</p>
     <h1>Hot-Wire Anemometry (HWA)</h1>
     <p class="post-meta">By Haoran Du · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
-    <p class="page-lead">Can a longer wire make turbulence look weaker?</p>
   </header>
-  <div class="post-body"><p>Two probes at the same distance from a wall can agree on mean speed and disagree on turbulence intensity. Before adjusting the electronics, check the length of the heated wire.</p>
+  <div class="post-body"><div class="note-opening">
+<div>
+<p class="question">Can a longer wire make turbulence look weaker?</p>
+<p>Two probes at the same distance from a wall can agree on mean speed and disagree on turbulence intensity. Before adjusting the electronics, check the length of the heated wire.</p>
+</div>
+<figure>
+  <a href="assets/images/measurements/hwa1.png" aria-label="Open full-size Figure 1. Original calculation. A curved calibration relates bridge voltage to effective cooling speed."><img src="assets/images/measurements/hwa1.png" alt="Figure 1. Original calculation. A curved calibration relates bridge voltage to effective cooling speed." width="1305" height="580" loading="eager"></a>
+  <figcaption><b>Fig. 1</b> Original calculation. A curved calibration relates bridge voltage to effective cooling speed.</figcaption>
+</figure>
+</div>
 <p>A single hot wire produces one electrical signal. In a flow with a known direction, that signal can give a detailed record of speed. Once the direction varies, a change in cooling can mean that the flow accelerated, turned across the wire, or did both. This ambiguity explains the geometry of many hot-wire probes.</p>
-<h2>Measuring the cooling of a wire</h2>
+<h2 id="measuring-the-cooling-of-a-wire">Measuring the cooling of a wire</h2>
 <p>A fine wire stretches between two prongs. An electric current heats the wire above the air temperature. As air moves past, it carries heat away. In a constant temperature anemometer, a feedback circuit adjusts the electrical power to keep the resistance of the wire nearly constant.</p>
 <p>The faster the air moves across the wire, the more power the circuit generally needs. To turn the bridge voltage into a speed, we expose the probe to a series of known velocities and record its response.</p>
-<figure>
-  <a href="assets/images/measurements/hwa1.png" aria-label="Open full-size Figure 1. Original calculation. A curved calibration relates bridge voltage to effective cooling speed."><img src="assets/images/measurements/hwa1.png" alt="Figure 1. Original calculation. A curved calibration relates bridge voltage to effective cooling speed." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 1. Original calculation. A curved calibration relates bridge voltage to effective cooling speed.</figcaption>
-</figure>
-<p>One common fit is King's law, written as <strong>E² = A + B Uⁿ</strong>. Here E is the bridge voltage and U is the effective cooling speed. The coefficients A, B and n come from calibration. The curve is steepest at low speeds in this example. A given change in voltage therefore corresponds to different changes in speed along the curve.</p>
+<p>One common fit is King's law, written as </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>E</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi><mo>+</mo><mi>B</mi><msup><mi>U</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">E^2 = A + B U^n</annotation></semantics></math></div>
+<p>Here E is the bridge voltage and U is the effective cooling speed. The coefficients A, B and n come from calibration.</p>
+<p>The curve is steepest at low speeds in this example. A given change in voltage therefore corresponds to different changes in speed along the curve.</p>
 <p>Air temperature also affects heat transfer. A useful check after a long experiment is to return to a known speed and compare the voltage with the initial calibration. A difference is a reason to examine temperature records and probe condition before processing the run.</p>
-<h2>Single, crossed and triple wires</h2>
-<p>A wire is generally more sensitive to motion across its axis than along it. An idealised model writes the squared effective cooling speed as <strong>Ueff² = Un² + k² Ut²</strong>, where Un and Ut are the normal and tangential speeds relative to the wire. The coefficient k accounts for sensitivity along the wire. In practice the prongs and probe body also affect the angular response.</p>
+<h2 id="single-crossed-and-triple-wires">Single, crossed and triple wires</h2>
+<p>A wire is generally more sensitive to motion across its axis than along it. An idealised model writes the squared effective cooling speed as </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>U</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>U</mi><mi>n</mi><mn>2</mn></msubsup><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><msubsup><mi>U</mi><mi>t</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">U_{\mathrm{eff}}^2=U_n^2+k^2 U_t^2</annotation></semantics></math></div>
+<p>Here U<sub>n</sub> and U<sub>t</sub> are the normal and tangential speeds relative to the wire. The coefficient k accounts for sensitivity along the wire. In practice the prongs and probe body also affect the angular response.</p>
 <figure>
   <a href="assets/images/measurements/hwa2.png" aria-label="Open full-size Figure 2. Original schematic. Projected wire orientations. The sensors on multiwire probes are physically separated even where the lines appear to cross."><img src="assets/images/measurements/hwa2.png" alt="Figure 2. Original schematic. Projected wire orientations. The sensors on multiwire probes are physically separated even where the lines appear to cross." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 2. Original schematic. Projected wire orientations. The sensors on multiwire probes are physically separated even where the lines appear to cross.</figcaption>
+  <figcaption><b>Fig. 2</b> Original schematic. Projected wire orientations. The sensors on multiwire probes are physically separated even where the lines appear to cross.</figcaption>
 </figure>
-<p><strong>Single wire.</strong> A straight wire mounted normal to the expected flow is often used to estimate the streamwise fluctuation. This approximation works best when the transverse components are small relative to the mean speed. Reversing the velocity leaves the squared terms unchanged, so the signal alone cannot distinguish forward from reverse motion.</p>
-<p><strong>Crossed wires.</strong> An X-wire probe places two wires at different inclinations, often near +45° and −45° to the nominal flow. Turning the flow towards one wire tends to reduce its cooling while increasing cooling on the other. A speed change at fixed direction affects both. A directional calibration maps the two voltages to two velocity components over a limited range of angles.</p>
-<p>For an ideal symmetric pair in one plane, suppose the calibrated normal speeds are q₁ = (u + v)/√2 and q₂ = (u − v)/√2. Adding them isolates u and subtracting them isolates v. This simple inversion assumes that the signs of the projections are known. Once a projection reverses, the same pair of cooling magnitudes can correspond to another velocity vector.</p>
-<p><strong>Triple wires.</strong> Three differently inclined sensors can recover u, v and w within a calibrated range of yaw and pitch. A typical calibration varies speed and both angles. The inversion becomes sensitive to noise where different velocity vectors give almost identical combinations of voltages.</p>
+<h3>Single wire</h3>
+<p>A straight wire mounted normal to the expected flow is often used to estimate the streamwise fluctuation. This approximation works best when the transverse components are small relative to the mean speed. Reversing the velocity leaves the squared terms unchanged, so the signal alone cannot distinguish forward from reverse motion.</p>
+<h3>Crossed wires</h3>
+<p>An X-wire probe places two wires at different inclinations, often near +45° and −45° to the nominal flow. Turning the flow towards one wire tends to reduce its cooling while increasing cooling on the other. A speed change at fixed direction affects both. A directional calibration maps the two voltages to two velocity components over a limited range of angles.</p>
+<p>For an ideal symmetric pair in one plane, suppose the calibrated normal speeds are q₁ = (u + v)/√2 and q₂ = (u − v)/√2. Adding them isolates u and subtracting them isolates v.</p>
+<p>This simple inversion assumes that the signs of the projections are known. Once a projection reverses, the same pair of cooling magnitudes can correspond to another velocity vector.</p>
+<h3>Triple wires</h3>
+<p>Three differently inclined sensors can recover u, v and w within a calibrated range of yaw and pitch. A typical calibration varies speed and both angles. The inversion becomes sensitive to noise where different velocity vectors give almost identical combinations of voltages.</p>
 <p>A pair of parallel wires has a different purpose. With a known separation, two signals can describe spatial correlations. The second wire supplies another sampling location, while an X-wire supplies another directional response.</p>
-<h2>How the electronics operate</h2>
+<h2 id="how-the-electronics-operate">How the electronics operate</h2>
 <p>The constant temperature anemometer (CTA) described above adjusts current to hold the wire resistance near a target. A constant current anemometer (CCA) holds the current fixed and measures voltage as the wire temperature and resistance change. The thermal inertia of the wire then plays a prominent role in the response. Either description concerns the electronics. The number and orientation of sensing elements are separate choices.</p>
-<h2>What limits the smallest scales?</h2>
+<h2 id="what-limits-the-smallest-scales">What limits the smallest scales?</h2>
 <p>A longer wire samples a larger region. With an X-wire or triple wire, the sensors also occupy slightly different positions. Combining their readings into one vector assumes that the flow is sufficiently similar at those positions. The approximation becomes weaker as the length scale of the fluctuation approaches the sensor separation.</p>
 <p>For a reported velocity spectrum, the active wire length, spacing, frequency response and acquisition filter are all useful information. A high digitisation rate alone tells us very little about the smallest scales that survived the measurement.</p>
-<h2>A near-wall peak that changes with the probe</h2>
-<p><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/hotwire-spatial-resolution-issues-in-wallbounded-turbulence/2CC580DB75447C0ADC710596DA2C131D">Hutchins et al. (2009)</a> examined why measurements of the near-wall peak in streamwise turbulence intensity differed across experiments. They found that the effects of Reynolds number and wire length in wall units were intertwined. The relevant length is ℓ⁺ = ℓuτ/ν, where uτ is friction velocity and ν is kinematic viscosity. Keeping the same probe while doubling uτ doubles ℓ⁺ at fixed ν.</p>
+<h2 id="a-near-wall-peak-that-changes-with-the-probe">A near-wall peak that changes with the probe</h2>
+<p><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/hotwire-spatial-resolution-issues-in-wallbounded-turbulence/2CC580DB75447C0ADC710596DA2C131D">Hutchins et al. (2009)</a> examined why measurements of the near-wall peak in streamwise turbulence intensity differed across experiments. They found that the effects of Reynolds number and wire length in wall units were intertwined.</p>
+<p>The relevant length is ℓ⁺ = ℓuτ/ν, where uτ is friction velocity and ν is kinematic viscosity. Keeping the same probe while doubling uτ doubles ℓ⁺ at fixed ν.</p>
+<div class="illustrated">
 <figure>
   <a href="assets/images/measurements/hwa3.png" aria-label="Open full-size Figure 3. Variance retained by an ideal uniform line average of a sinusoidal fluctuation."><img src="assets/images/measurements/hwa3.png" alt="Figure 3. Variance retained by an ideal uniform line average of a sinusoidal fluctuation." width="1305" height="522" loading="lazy"></a>
-  <figcaption>Figure 3. Variance retained by an ideal uniform line average of a sinusoidal fluctuation. <em>Original calculation. The study motivates the example. Study: <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/hotwire-spatial-resolution-issues-in-wallbounded-turbulence/2CC580DB75447C0ADC710596DA2C131D">Hutchins et al. (2009)</a>.</em></figcaption>
+  <figcaption><b>Fig. 3</b> Variance retained by an ideal uniform line average of a sinusoidal fluctuation. <em>Original calculation. The study motivates the example. Study: <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/hotwire-spatial-resolution-issues-in-wallbounded-turbulence/2CC580DB75447C0ADC710596DA2C131D">Hutchins et al. (2009)</a>.</em></figcaption>
 </figure>
 <p>Imagine one full wavelength along the wire. At every instant the positive and negative departures cancel in a uniform average. At half a wavelength, the amplitude ratio is 2/π, so about 41% of the variance survives. This calculation isolates spatial averaging. A real wire has a nonuniform thermal response and samples a range of wavelengths.</p>
-<h2>Further reading</h2>
+</div>
+<h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://www.dantecdynamics.com/solutions/fluid-mechanics/constant-temperature-anemometry-cta/">Dantec Dynamics on constant temperature anemometry</a></li>
 <li><a href="https://www.dantecdynamics.com/components/hot-wire-and-hot-film-probes/dual-sensor-probe/miniature-wire/">X-wire geometry</a> and <a href="https://www.dantecdynamics.com/components/hot-wire-and-hot-film-probes/triple-sensor-probes/">triple sensors</a></li>
 <li><a href="https://www.dantecdynamics.com/solutions/fluid-mechanics/constant-temperature-anemometry-cta/standalone-calibration/">Velocity and angular calibration</a></li>
 </ul>
 </div>
+  <footer><a href="blog.html">← All posts</a><a href="#main">Back to top ↑</a></footer>
 </article>
 </main>
   <footer class="site-footer">

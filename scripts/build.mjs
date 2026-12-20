@@ -110,6 +110,7 @@ async function buildPage(page, content, extra = {}) {
     ...assets,
     ...Object.fromEntries(Object.entries(config).filter(([, value]) => typeof value === 'string').map(([key, value]) => [`site.${key}`, escape(value)])),
     ...Object.fromEntries(Object.entries(page).map(([key, value]) => [`page.${key}`, escape(value)])),
+    'page.assets': '',
     'page.canonical': escape(`${config.url.replace(/\/$/, '')}/${page.file === 'index.html' ? '' : page.file}`),
     navigation: config.pages.map((item) => `<a href="${escape(item.file)}"${item.id === page.id ? ' aria-current="page"' : ''}>${escape(item.label)}</a>`).join('\n'),
     publications: papers,
@@ -143,7 +144,20 @@ for (const page of config.pages) {
   await buildPage(page, await read(`site/pages/${page.id}.html`));
 }
 for (const post of posts) {
-  await buildPage({ id: 'blog', file: `blog-${post.slug}.html`, title: `${post.title} | ${config.name}`, description: post.summary }, await read('site/post.html'), {
+  const measurement = post.layout === 'measurement';
+  let content = await read(`site/posts/${post.slug}.html`);
+  const contents = [];
+  if (measurement) {
+    content = content.replace('{{question}}', escape(post.summary)).replace(/<h2>([^<]+)<\/h2>/g, (_, heading) => {
+      const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+      contents.push(`<li><a href="#${id}">${heading}</a></li>`);
+      return `<h2 id="${id}">${heading}</h2>`;
+    });
+  }
+  await buildPage({ id: 'blog', file: `blog-${post.slug}.html`, title: `${post.title} | ${config.name}`, description: post.summary }, await read(measurement ? 'site/measurement.html' : 'site/post.html'), {
+    'page.assets': measurement ? `<link rel="stylesheet" href="${await assetUrl('measurement.css')}"><script src="${await assetUrl('measurement.js')}" defer></script>` : '',
+    'post.topic': escape(post.topic),
+    'post.contents': contents.join(''),
     'post.title': escape(post.title),
     'post.author': escape(post.author || config.name),
     'post.summary': escape(post.summary),
@@ -151,7 +165,7 @@ for (const post of posts) {
     'post.dateAction': post.category === 'Research note' ? 'Updated' : 'Published',
     'post.date': escape(post.date),
     'post.dateLabel': dateLabel(post.date),
-    'post.content': await read(`site/posts/${post.slug}.html`)
+    'post.content': content
   });
 }
 for (const note of knowledge.nodes) {

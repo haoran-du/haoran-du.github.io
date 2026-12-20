@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://haoran-du.github.io/blog-sonic.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=e3baf654f67e">
+  <link rel="stylesheet" href="style.css?v=e3baf654f67e"><link rel="stylesheet" href="measurement.css?v=dfe7e9f3d00c"><script src="measurement.js?v=0d012faa9f10" defer></script>
   <script src="scripts.js?v=98aa4ff9e6a6" defer></script>
 </head>
 <body data-page="blog">
@@ -45,56 +45,75 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><article class="container blog-post">
+  <main id="main" tabindex="-1"><article class="container blog-post measurement">
   <header class="page-heading">
-    <a class="post-back" href="blog.html">← All posts</a>
-    <p class="post-meta">Research note</p>
+    <div class="note-tools">
+      <a href="blog.html">← All posts</a>
+      <details>
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><ol><li><a href="#timing-a-pulse-in-both-directions">Timing a pulse in both directions</a></li><li><a href="#two-axes-and-three-axes">Two axes and three axes</a></li><li><a href="#orthogonal-and-inclined-paths">Orthogonal and inclined paths</a></li><li><a href="#six-months-of-side-by-side-measurements">Six months of side-by-side measurements</a></li><li><a href="#from-components-to-turbulent-fluxes">From components to turbulent fluxes</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+      </details>
+    </div>
+    <p class="eyebrow">Research note · Flow measurement</p>
     <h1>Ultrasonic Anemometry</h1>
     <p class="post-meta">By Haoran Du · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
-    <p class="page-lead">Can a wind sensor sit in its own wake?</p>
   </header>
-  <div class="post-body"><p>A sonic anemometer has no spinning cups, but its transducers still obstruct the air. Turn the wind towards one transducer and the wake behind it can extend along the very path used to measure velocity.</p>
-<p>An ultrasonic or sonic anemometer measures how long a sound pulse takes to travel between transducers. A single acoustic path provides a velocity component along that path. Combining several paths allows the instrument to estimate a wind vector. The geometry of those paths affects both the coordinate transformation and the turbulence that the instrument can resolve.</p>
-<h2>Timing a pulse in both directions</h2>
-<p>Consider two transducers separated by a distance L. Each can send and receive a short ultrasonic pulse. When the wind blows along the path from A to B, a pulse travelling with the wind arrives sooner than a pulse travelling against it.</p>
+  <div class="post-body"><div class="note-opening">
+<div>
+<p class="question">Can a wind sensor sit in its own wake?</p>
+<p>A sonic anemometer has no spinning cups, but its transducers still obstruct the air. Turn the wind towards one transducer and the wake behind it can extend along the very path used to measure velocity.</p>
+</div>
 <figure>
-  <a href="assets/images/measurements/sonic1.png" aria-label="Open full-size Figure 1. Original schematic. Sound travels in both directions along a path aligned with the wind."><img src="assets/images/measurements/sonic1.png" alt="Figure 1. Original schematic. Sound travels in both directions along a path aligned with the wind." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 1. Original schematic. Sound travels in both directions along a path aligned with the wind.</figcaption>
+  <a href="assets/images/measurements/sonic1.png" aria-label="Open full-size Figure 1. Original schematic. Sound travels in both directions along a path aligned with the wind."><img src="assets/images/measurements/sonic1.png" alt="Figure 1. Original schematic. Sound travels in both directions along a path aligned with the wind." width="1305" height="580" loading="eager"></a>
+  <figcaption><b>Fig. 1</b> Original schematic. Sound travels in both directions along a path aligned with the wind.</figcaption>
 </figure>
+</div>
+<p>An ultrasonic or sonic anemometer measures how long a sound pulse takes to travel between transducers. A single acoustic path provides a velocity component along that path. Combining several paths allows the instrument to estimate a wind vector. The geometry of those paths affects both the coordinate transformation and the turbulence that the instrument can resolve.</p>
+<h2 id="timing-a-pulse-in-both-directions">Timing a pulse in both directions</h2>
+<p>Consider two transducers separated by a distance L. Each can send and receive a short ultrasonic pulse. When the wind blows along the path from A to B, a pulse travelling with the wind arrives sooner than a pulse travelling against it.</p>
 <p>For steady and uniform conditions along the path, the component of velocity from A towards B is</p>
-<p><strong>U = (L / 2) × (1 / tAB − 1 / tBA)</strong></p>
-<p>Here tAB and tBA are the two travel times. Taking the difference of their reciprocals cancels the common speed of sound in this ideal case. Three independent acoustic paths give enough information to recover a wind vector in the instrument's coordinate system.</p>
-<p>There is useful information in the sum as well. Under the same assumptions, the sound speed is <strong>c = (L / 2) × (1 / tAB + 1 / tBA)</strong>. Sonic temperature is inferred from sound speed. Humidity affects the relationship between sound speed and air temperature, which matters when interpreting temperature fluctuations or estimating sensible heat flux.</p>
-<h2>Two axes and three axes</h2>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>t</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>t</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">U=\frac L2\left(\frac{1}{t_{AB}}-\frac{1}{t_{BA}}\right)</annotation></semantics></math></div>
+<p>Here t<sub>AB</sub> and t<sub>BA</sub> are the two travel times. Taking the difference of their reciprocals cancels the common speed of sound in this ideal case. Three independent acoustic paths give enough information to recover a wind vector in the instrument's coordinate system.</p>
+<p>There is useful information in the sum as well. Under the same assumptions, the sound speed is </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>t</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>t</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">c=\frac L2\left(\frac{1}{t_{AB}}+\frac{1}{t_{BA}}\right)</annotation></semantics></math></div>
+<p>Sonic temperature is inferred from sound speed. Humidity affects the relationship between sound speed and air temperature, which matters when interpreting temperature fluctuations or estimating sensible heat flux.</p>
+<h2 id="two-axes-and-three-axes">Two axes and three axes</h2>
 <p>A two-axis sonic usually measures two horizontal components. With orthogonal paths aligned along x and y, the horizontal speed is √(u² + v²). A wind direction requires a stated convention. Meteorological direction gives the direction the wind comes from, whereas a velocity vector points towards the direction of travel.</p>
 <p>A three-axis sonic uses acoustic paths that span three dimensions. It can recover vertical velocity together with the two horizontal components. The three paths need not follow the final coordinate axes.</p>
 <figure>
   <a href="assets/images/measurements/sonic2.png" aria-label="Open full-size Figure 2. Original schematic. Two horizontal paths resolve horizontal motion. An orthogonal triad or three independent inclined paths can recover a three-component vector."><img src="assets/images/measurements/sonic2.png" alt="Figure 2. Original schematic. Two horizontal paths resolve horizontal motion. An orthogonal triad or three independent inclined paths can recover a three-component vector." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 2. Original schematic. Two horizontal paths resolve horizontal motion. An orthogonal triad or three independent inclined paths can recover a three-component vector.</figcaption>
+  <figcaption><b>Fig. 2</b> Original schematic. Two horizontal paths resolve horizontal motion. An orthogonal triad or three independent inclined paths can recover a three-component vector.</figcaption>
 </figure>
-<h2>Orthogonal and inclined paths</h2>
-<p>For a path with unit direction vector n, the measured speed along it is <strong>q = n₁u + n₂v + n₃w</strong>, where the final coefficient denotes the vertical direction cosine. Combining three independent equations gives the wind vector.</p>
-<p>Consider three equally inclined paths pointing upwards, spaced 120° apart in azimuth. Each path makes an angle α above the horizontal. Adding their measured components cancels the horizontal contributions by symmetry. The result is <strong>w = (q₁ + q₂ + q₃)/(3 sin α)</strong>. When α is small, even a modest error in the sum can produce a large error in w.</p>
+<h2 id="orthogonal-and-inclined-paths">Orthogonal and inclined paths</h2>
+<p>For a path with unit direction vector n, the measured speed along it is </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mi>u</mi><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><mi>v</mi><mo>+</mo><msub><mi>n</mi><mn>3</mn></msub><mi>w</mi></mrow><annotation encoding="application/x-tex">q=n_1u+n_2v+n_3w</annotation></semantics></math></div>
+<p>Here the final coefficient denotes the vertical direction cosine. Combining three independent equations gives the wind vector.</p>
+<p>Consider three equally inclined paths pointing upwards, spaced 120° apart in azimuth. Each path makes an angle α above the horizontal. Adding their measured components cancels the horizontal contributions by symmetry. The result is </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo>+</mo><msub><mi>q</mi><mn>3</mn></msub></mrow><mrow><mn>3</mn><mi>sin</mi><mo>⁡</mo><mi>α</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">w=\frac{q_1+q_2+q_3}{3\sin\alpha}</annotation></semantics></math></div>
+<p>When α is small, even a modest error in the sum can produce a large error in w.</p>
 <p>Real instruments have finite paths and transducers. Each measurement averages along a line, and a transducer can disturb the air reaching another part of the probe. This disturbance, often called transducer shadowing, varies with wind direction and sensor geometry.</p>
-<h2>Six months of side-by-side measurements</h2>
+<h2 id="six-months-of-side-by-side-measurements">Six months of side-by-side measurements</h2>
 <p><a href="https://doi.org/10.1007/s10546-015-0010-3">Horst, Semmer and Maclean (2015)</a> compared a non-orthogonal CSAT3 and an orthogonal ATI-K at the NCAR Marshall field site. They combined six months of observations with wind tunnel measurements to investigate how transducer wakes affected the readings.</p>
+<div class="illustrated">
 <figure>
   <a href="assets/images/measurements/sonic3.png" aria-label="Open full-size Figure 3. The orange region represents the wake of the upstream transducer. The green line marks the acoustic path."><img src="assets/images/measurements/sonic3.png" alt="Figure 3. The orange region represents the wake of the upstream transducer. The green line marks the acoustic path." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 3. The orange region represents the wake of the upstream transducer. The green line marks the acoustic path. <em>Original schematic, not to scale. Study: <a href="https://doi.org/10.1007/s10546-015-0010-3">Horst, Semmer and Maclean (2015)</a>.</em></figcaption>
+  <figcaption><b>Fig. 3</b> The orange region represents the wake of the upstream transducer. The green line marks the acoustic path. <em>Original schematic, not to scale. Study: <a href="https://doi.org/10.1007/s10546-015-0010-3">Horst, Semmer and Maclean (2015)</a>.</em></figcaption>
 </figure>
 <p>After correcting both instruments for shadowing, the authors reported agreement within 1% for vertical velocity variance and the vertical flux of sonic temperature. That figure describes agreement between those two corrected instruments in the comparison. It gives no universal accuracy guarantee for a different sensor geometry.</p>
-<h2>From components to turbulent fluxes</h2>
+</div>
+<h2 id="from-components-to-turbulent-fluxes">From components to turbulent fluxes</h2>
 <p>Let u be the velocity along the mean horizontal wind and w the upward velocity. Subtract the average of each component over the chosen period to obtain the fluctuations u′ and w′.</p>
 <p>A gust carrying faster air downwards has positive u′ and negative w′. Their product is negative. Slower air moving upwards also gives a negative product. Both motions contribute to a downward turbulent flux of streamwise momentum.</p>
 <p>The average of all the products gives the covariance. Multiplying by air density gives the vertical turbulent flux of streamwise momentum under the constant density approximation. The Reynolds shear stress is often written with the opposite sign, so it is worth stating the convention when plotting results.</p>
 <p>A small tilt mixes horizontal motion into the measured vertical component. For example, a 1° tilt towards a 5 m/s horizontal flow gives a spurious vertical component of about 0.087 m/s. Documenting the instrument orientation and any subsequent rotation is especially important when the mean vertical motion itself is of interest.</p>
-<h2>Further reading</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://gillinstruments.com/products/wind-sensors/windsonic/">Gill two-axis sonic design</a></li>
 <li><a href="https://s.campbellsci.com/documents/ca/manuals/csat3b_man.pdf">Campbell Scientific three-dimensional sonic manual</a></li>
 <li><a href="https://doi.org/10.1007/s10546-015-0010-3">Transducer shadowing in a non-orthogonal sonic</a></li>
 </ul>
 </div>
+  <footer><a href="blog.html">← All posts</a><a href="#main">Back to top ↑</a></footer>
 </article>
 </main>
   <footer class="site-footer">

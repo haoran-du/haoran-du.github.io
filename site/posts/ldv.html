@@ -1,27 +1,36 @@
+<div class="note-opening">
+<div>
+<p class="question">{{question}}</p>
 <p>When a channel suddenly widens at a step, fluid near the wall can travel upstream while the main flow continues downstream. A speed reading of 0.2 m/s could describe either direction. The sign determines how we draw the recirculation region.</p>
+</div>
+<figure>
+  <a href="assets/images/measurements/ldv1.png" aria-label="Open full-size Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume."><img src="assets/images/measurements/ldv1.png" alt="Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume." width="1305" height="580" loading="eager"></a>
+  <figcaption><b>Fig. 1</b> Original schematic. A particle moves across alternating light and dark fringes in the measurement volume.</figcaption>
+</figure>
+</div>
 <p>Laser Doppler velocimetry (LDV), also known as laser Doppler anemometry (LDA), infers velocity from the frequency of light fluctuations scattered by a moving particle. The optics determine which component is measured. The passage of individual particles determines when measurements are available.</p>
 <h2>A ruler made of light</h2>
-<p>Where two coherent beams intersect, they form a pattern of bright and dark fringes. A tracer particle crossing the bright regions scatters a sequence of light pulses. A receiver collects the scattered light and a processor estimates the frequency within each burst.</p>
-<figure>
-  <a href="assets/images/measurements/ldv1.png" aria-label="Open full-size Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume."><img src="assets/images/measurements/ldv1.png" alt="Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume.</figcaption>
-</figure>
+<p>Here two coherent beams intersect, they form a pattern of bright and dark fringes. A tracer particle crossing the bright regions scatters a sequence of light pulses. A receiver collects the scattered light and a processor estimates the frequency within each burst.</p>
 <p>The fringe spacing depends on the wavelength and the angle between the beams. For stationary fringes, multiplying this spacing by the burst frequency gives the magnitude of the velocity component perpendicular to the fringes.</p>
 <p>For example, a particle crossing fringes spaced 4 micrometres apart at 500,000 fringes per second has a component speed of <strong>2 m/s</strong>. Motion parallel to the fringes contributes nothing to that crossing rate. Another component requires a second measurement direction.</p>
 <h2>Which way did the particle go?</h2>
 <p>A problem remains. Crossing stationary fringes from left to right produces the same frequency as crossing them at the same speed from right to left. Shifting the optical frequency of one beam makes the fringes move at a known speed. A stationary particle now produces a reference frequency. Motion in opposite directions shifts the observed frequency to either side of that reference within the instrument's working range.</p>
 <h2>Mapping the return flow behind a step</h2>
 <p><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/experimental-and-theoretical-investigation-of-backwardfacing-step-flow/6F4D0F1F684A7BAF899EA1CB88B09DEC">Armaly et al. (1983)</a> used laser Doppler measurements to examine velocity profiles and reattachment downstream of a backward-facing step. Across laminar, transitional and turbulent conditions, the separation length varied with Reynolds number. They also identified additional regions of separation.</p>
+<div class="illustrated">
 <figure>
   <a href="assets/images/measurements/ldv3.png" aria-label="Open full-size Figure 2. A simplified mean separation bubble. Orange arrows indicate upstream motion."><img src="assets/images/measurements/ldv3.png" alt="Figure 2. A simplified mean separation bubble. Orange arrows indicate upstream motion." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 2. A simplified mean separation bubble. Orange arrows indicate upstream motion. <em>Original schematic, not to scale. Study: <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/experimental-and-theoretical-investigation-of-backwardfacing-step-flow/6F4D0F1F684A7BAF899EA1CB88B09DEC">Armaly et al. (1983)</a>.</em></figcaption>
+  <figcaption><b>Fig. 2</b> A simplified mean separation bubble. Orange arrows indicate upstream motion. <em>Original schematic, not to scale. Study: <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/experimental-and-theoretical-investigation-of-backwardfacing-step-flow/6F4D0F1F684A7BAF899EA1CB88B09DEC">Armaly et al. (1983)</a>.</em></figcaption>
 </figure>
 <p>To interpret such a traverse, imagine moving the measurement volume downstream at a small fixed distance above the lower wall. A change from negative to positive mean velocity brackets the end of reverse flow at that height. At the wall itself the no-slip condition gives zero velocity everywhere. Locating mean reattachment more precisely requires information about the near-wall gradient or wall shear.</p>
+</div>
 <h2>From one component to three</h2>
-<p>For two beams of wavelength λ in the fluid meeting at a full angle θ, the fringe spacing is <strong>d = λ / [2 sin(θ/2)]</strong>. A larger crossing angle gives finer fringes and a higher Doppler frequency for a given projected velocity. The axis of sensitivity lies along the difference between the two beam wave vectors.</p>
+<p>For two beams of wavelength λ in the fluid meeting at a full angle θ, the fringe spacing is </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mfrac><mi>λ</mi><mrow><mn>2</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>θ</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">d=\frac{\lambda}{2\sin(\theta/2)}</annotation></semantics></math></div>
+<p>A larger crossing angle gives finer fringes and a higher Doppler frequency for a given projected velocity. The axis of sensitivity lies along the difference between the two beam wave vectors.</p>
 <figure>
   <a href="assets/images/measurements/ldv2.png" aria-label="Open full-size Figure 3. Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured."><img src="assets/images/measurements/ldv2.png" alt="Figure 3. Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 3. Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured.</figcaption>
+  <figcaption><b>Fig. 3</b> Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured.</figcaption>
 </figure>
 <div class="table-scroll"><table>
 <thead>

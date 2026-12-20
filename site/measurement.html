@@ -1,0 +1,16 @@
+<article class="container blog-post measurement">
+  <header class="page-heading">
+    <div class="note-tools">
+      <a href="blog.html">← All posts</a>
+      <details>
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><ol>{{post.contents}}</ol></nav>
+      </details>
+    </div>
+    <p class="eyebrow">{{post.category}} · {{post.topic}}</p>
+    <h1>{{post.title}}</h1>
+    <p class="post-meta">By {{post.author}} · Updated <time datetime="{{post.date}}">{{post.dateLabel}}</time></p>
+  </header>
+  <div class="post-body">{{post.content}}</div>
+  <footer><a href="blog.html">← All posts</a><a href="#main">Back to top ↑</a></footer>
+</article>

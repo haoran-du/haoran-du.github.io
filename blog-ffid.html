@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://haoran-du.github.io/blog-ffid.html">
   <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=e3baf654f67e">
+  <link rel="stylesheet" href="style.css?v=e3baf654f67e"><link rel="stylesheet" href="measurement.css?v=dfe7e9f3d00c"><script src="measurement.js?v=0d012faa9f10" defer></script>
   <script src="scripts.js?v=98aa4ff9e6a6" defer></script>
 </head>
 <body data-page="blog">
@@ -45,58 +45,80 @@
       </div>
     </div>
   </header>
-  <main id="main" tabindex="-1"><article class="container blog-post">
+  <main id="main" tabindex="-1"><article class="container blog-post measurement">
   <header class="page-heading">
-    <a class="post-back" href="blog.html">← All posts</a>
-    <p class="post-meta">Research note</p>
+    <div class="note-tools">
+      <a href="blog.html">← All posts</a>
+      <details>
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><ol><li><a href="#how-the-tracer-enters-the-flow">How the tracer enters the flow</a></li><li><a href="#continuous-release-pulse-and-decay">Continuous release, pulse and decay</a></li><li><a href="#how-a-fast-fid-works">How a fast FID works</a></li><li><a href="#following-tracer-through-a-model-street">Following tracer through a model street</a></li><li><a href="#conventional-and-fast-analysers">Conventional and fast analysers</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+      </details>
+    </div>
+    <p class="eyebrow">Research note · Flow measurement</p>
     <h1>Tracer Gas Methods and Fast Flame Ionisation Detection</h1>
     <p class="post-meta">By Haoran Du · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
-    <p class="page-lead">What disappears when we average a concentration record?</p>
   </header>
-  <div class="post-body"><p>A sampler beside a road might encounter one strong puff every few seconds. Another might see a nearly constant background. Both could collect the same amount of tracer over a minute. A fast analyser can tell those histories apart.</p>
+  <div class="post-body"><div class="note-opening">
+<div>
+<p class="question">What disappears when we average a concentration record?</p>
+<p>A sampler beside a road might encounter one strong puff every few seconds. Another might see a nearly constant background. Both could collect the same amount of tracer over a minute. A fast analyser can tell those histories apart.</p>
+</div>
+<figure>
+  <a href="assets/images/measurements/ffid1.png" aria-label="Open full-size Figure 1. Original schematic. A sustained release and a finite pulse have different input histories. In a decay test the source is switched off before fitting the concentration curve."><img src="assets/images/measurements/ffid1.png" alt="Figure 1. Original schematic. A sustained release and a finite pulse have different input histories. In a decay test the source is switched off before fitting the concentration curve." width="1305" height="580" loading="eager"></a>
+  <figcaption><b>Fig. 1</b> Original schematic. A sustained release and a finite pulse have different input histories. In a decay test the source is switched off before fitting the concentration curve.</figcaption>
+</figure>
+</div>
 <p>A tracer experiment involves two independent choices. The release history determines what enters the flow. The analyser determines which features of the resulting concentration signal we can observe. A continuous release can produce an intermittent record, and a short pulse can leave a long tail.</p>
-<h2>How the tracer enters the flow</h2>
+<h2 id="how-the-tracer-enters-the-flow">How the tracer enters the flow</h2>
 <p>Source geometry describes the spatial distribution of the release. A small outlet can approximate a point source at distances large compared with its diameter. A row of outlets can approximate a line source once the individual plumes have merged. A porous surface distributes the release over an area. Close to the source, the size and spacing of individual outlets can remain visible in the concentration field.</p>
 <p>A passive tracer should follow the motion of the fluid without appreciably changing it. Release momentum and density differences can both influence the flow. Matching the total amount of tracer released leaves these two effects unconstrained.</p>
-<figure>
-  <a href="assets/images/measurements/ffid1.png" aria-label="Open full-size Figure 1. Original schematic. A sustained release and a finite pulse have different input histories. In a decay test the source is switched off before fitting the concentration curve."><img src="assets/images/measurements/ffid1.png" alt="Figure 1. Original schematic. A sustained release and a finite pulse have different input histories. In a decay test the source is switched off before fitting the concentration curve." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 1. Original schematic. A sustained release and a finite pulse have different input histories. In a decay test the source is switched off before fitting the concentration curve.</figcaption>
-</figure>
-<h2>Continuous release, pulse and decay</h2>
-<p><strong>Continuous release.</strong> A source emits tracer at a known rate. Once the statistics become stationary, the mean concentration describes average dilution. The variance and the fraction of time above a threshold describe how unevenly the tracer arrives.</p>
-<p><strong>Pulse release.</strong> A known amount is released over a short interval. The arrival time, time of peak concentration and width of the measured pulse describe different aspects of transport. A long release can broaden the measured response even when mixing is weak. Recording the source history helps separate these effects.</p>
-<p><strong>Concentration decay.</strong> In a well mixed volume, a tracer is distributed and the source is switched off. If the background concentration is constant, the ventilation rate is steady and ventilation is the only removal mechanism, the excess concentration follows an exponential decay.</p>
-<p>Let C₀ be the concentration at shutoff and Cb the background. The fraction remaining at time t is <strong>(C(t) − Cb)/(C₀ − Cb) = exp(−Qt/V)</strong>, where Q is the clean air supply rate and V is the volume. If the excess concentration halves in ten minutes, the inferred air change rate is approximately 4.16 per hour. Different decay slopes at several locations would call the well mixed assumption into question.</p>
-<h2>How a fast FID works</h2>
+<h2 id="continuous-release-pulse-and-decay">Continuous release, pulse and decay</h2>
+<h3>Continuous release</h3>
+<p>A source emits tracer at a known rate. Once the statistics become stationary, the mean concentration describes average dilution. The variance and the fraction of time above a threshold describe how unevenly the tracer arrives.</p>
+<h3>Pulse release</h3>
+<p>A known amount is released over a short interval. The arrival time, time of peak concentration and width of the measured pulse describe different aspects of transport. A long release can broaden the measured response even when mixing is weak. Recording the source history helps separate these effects.</p>
+<h3>Concentration decay</h3>
+<p>In a well mixed volume, a tracer is distributed and the source is switched off. If the background concentration is constant, the ventilation rate is steady and ventilation is the only removal mechanism, the excess concentration follows an exponential decay.</p>
+<p>Let C₀ be the concentration at shutoff and C<sub>b</sub> the background. The fraction remaining at time t is </p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>C</mi><mi>b</mi></msub></mrow><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi>b</mi></msub></mrow></mfrac><mo>=</mo><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mi>Q</mi><mi>t</mi></mrow><mi>V</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{C(t)-C_b}{C_0-C_b}=\exp\left(-\frac{Qt}{V}\right)</annotation></semantics></math></div>
+<p>Here Q is the clean air supply rate and V is the volume. If the excess concentration halves in ten minutes, the inferred air change rate is approximately 4.16 per hour. Different decay slopes at several locations would call the well mixed assumption into question.</p>
+<h2 id="how-a-fast-fid-works">How a fast FID works</h2>
 <p>A fast flame ionisation detector (FFID) draws a small sample through a probe. In the detector, a hydrogen flame ionises products formed from suitable carbon compounds in the sample. Electrodes collect the ions. With a hydrocarbon tracer such as ethane, the resulting current can be calibrated against known concentrations.</p>
 <p>The detector responds to other hydrocarbons as well. A background measurement with the source off helps establish the baseline. A span check using a known concentration establishes the response to the chosen tracer.</p>
+<div class="illustrated">
 <figure>
   <a href="assets/images/measurements/ffid2.png" aria-label="Open full-size Figure 2. Original calculation. A continuous signal and an intermittent signal have equal means over one minute."><img src="assets/images/measurements/ffid2.png" alt="Figure 2. Original calculation. A continuous signal and an intermittent signal have equal means over one minute." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 2. Original calculation. A continuous signal and an intermittent signal have equal means over one minute.</figcaption>
+  <figcaption><b>Fig. 2</b> Original calculation. A continuous signal and an intermittent signal have equal means over one minute.</figcaption>
 </figure>
 <p>In this idealised example, one record stays at 2 parts per million. The other reaches 10 parts per million for a total of 12 seconds and stays at zero for the remaining 48 seconds. Both average <strong>2 parts per million</strong>. Only the second record exceeds 5 parts per million, and it does so for 20% of the minute.</p>
-<h2>Following tracer through a model street</h2>
+</div>
+<h2 id="following-tracer-through-a-model-street">Following tracer through a model street</h2>
 <p><a href="https://www.sciencedirect.com/science/article/pii/S0167610597002171">Pearce and Baker (1997)</a> investigated how vehicle motion affected dispersion in a wind tunnel street canyon. A line source near the ground supplied tracer, and fast flame ionisation detectors recorded concentration fluctuations. The authors identified a recirculation time of about half a second at model scale.</p>
+<div class="illustrated">
 <figure>
   <a href="assets/images/measurements/ffid3.png" aria-label="Open full-size Figure 3. Conceptual street cross section. Sampling points are illustrative."><img src="assets/images/measurements/ffid3.png" alt="Figure 3. Conceptual street cross section. Sampling points are illustrative." width="1305" height="580" loading="lazy"></a>
-  <figcaption>Figure 3. Conceptual street cross section. Sampling points are illustrative. <em>Original schematic, not to scale. Study: <a href="https://www.sciencedirect.com/science/article/pii/S0167610597002171">Pearce and Baker (1997)</a>.</em></figcaption>
+  <figcaption><b>Fig. 3</b> Conceptual street cross section. Sampling points are illustrative. <em>Original schematic, not to scale. Study: <a href="https://www.sciencedirect.com/science/article/pii/S0167610597002171">Pearce and Baker (1997)</a>.</em></figcaption>
 </figure>
 <p>A detector reporting one average per second would combine roughly two of those circulation times in each value. Comparing the model time scale with the response of the entire sampling system helps decide whether a recurring puff could be resolved.</p>
-<h2>Conventional and fast analysers</h2>
+</div>
+<h2 id="conventional-and-fast-analysers">Conventional and fast analysers</h2>
 <p>Both use the same ionisation principle. Fast systems reduce the time available for mixing in the sample path, often by placing a small detector head near the inlet. A dual channel system can sample two locations simultaneously. Differences in delay and response between channels matter if the objective is to measure a time lag by cross-correlation.</p>
 <p>A puff takes time to travel from the probe tip to the flame. Mixing inside the sampling line can also broaden the puff and reduce its peak. Shifting the recorded signal in time corrects a constant delay. It cannot restore a peak that the line has smoothed away.</p>
+<div class="illustrated">
 <figure>
   <a href="assets/images/measurements/ffid4.png" aria-label="Open full-size Figure 4. Original calculation. Synthetic pulse delayed by 0.10 s and smoothed with a first-order response time of 0.09 s. These values are illustrative."><img src="assets/images/measurements/ffid4.png" alt="Figure 4. Original calculation. Synthetic pulse delayed by 0.10 s and smoothed with a first-order response time of 0.09 s. These values are illustrative." width="1305" height="507" loading="lazy"></a>
-  <figcaption>Figure 4. Original calculation. Synthetic pulse delayed by 0.10 s and smoothed with a first-order response time of 0.09 s. These values are illustrative.</figcaption>
+  <figcaption><b>Fig. 4</b> Original calculation. Synthetic pulse delayed by 0.10 s and smoothed with a first-order response time of 0.09 s. These values are illustrative.</figcaption>
 </figure>
 <p>For a study of intermittent exposure, I would test the response at the probe inlet with the sampling line installed. I would then report the averaging interval, background correction and threshold alongside any exceedance fraction. These details determine whether two reported peaks can be compared.</p>
-<h2>Further reading</h2>
+</div>
+<h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=932281">NIST on tracer methods for measuring ventilation</a></li>
 <li><a href="https://cambustion.com/resources/knowledgebase/fast-fid-principles">Cambustion on fast FID design</a></li>
 <li><a href="https://doi.org/10.1088/0022-3735/13/8/021">Sampling tube effects on fluctuating concentration measurements</a></li>
 </ul>
 </div>
+  <footer><a href="blog.html">← All posts</a><a href="#main">Back to top ↑</a></footer>
 </article>
 </main>
   <footer class="site-footer">

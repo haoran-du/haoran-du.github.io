@@ -1,0 +1,72 @@
+<p>Turning the upstream rotor away from the wind can steer its wake to one side. A lidar can track the region of slower air. To decide whether steering helped, we also need to know how much of the next rotor remained inside that region.</p>
+<p>A Doppler wind lidar measures the projection of motion along a laser beam. Three design choices shape the resulting data. How does the instrument select a distance? Which directions does the beam visit? How are the radial measurements combined to estimate a wind vector?</p>
+<h2>What the beam measures</h2>
+<p>A pulsed wind lidar sends short pulses of laser light into the atmosphere. Aerosols carried by the wind scatter some light back towards the instrument. The travel time tells us the distance to the scattering region. A frequency shift in the returned light gives the component of particle velocity along the beam.</p>
+<figure>
+  <a href="assets/images/measurements/lidar1.png" aria-label="Open full-size Figure 1. Original schematic. The same horizontal wind projects differently onto three beam directions."><img src="assets/images/measurements/lidar1.png" alt="Figure 1. Original schematic. The same horizontal wind projects differently onto three beam directions." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 1. Original schematic. The same horizontal wind projects differently onto three beam directions.</figcaption>
+</figure>
+<p>Assume the particles follow the air and take motion away from the instrument as positive. For a horizontal wind of 8 m/s and a horizontal beam aligned with it, the radial velocity is 8 m/s. Turn the beam through 60 degrees and the reading falls to 4 m/s. At 90 degrees the radial velocity is zero, even though the wind speed is unchanged.</p>
+<p>For a monostatic system, which transmits and receives at the same location, the magnitude of the Doppler shift is <strong>2 |vᵣ| / λ</strong>. The light travels to the scattering particle and back, giving the factor of two. The sign convention for radial velocity should be checked before combining data from different instruments.</p>
+<h2>Pulsed and continuous-wave systems</h2>
+<p>A pulsed system sorts the return by travel time. A delay t corresponds to the range <strong>r = ct/2</strong>, where c is the speed of light. Processing the return over successive time windows produces a series of range gates along one direction. The pulse shape and processing window spread the contribution of each gate over a finite distance. Adjacent gates may overlap.</p>
+<p>A conventional focused continuous-wave system emits light continuously. Its optical focus gives greater weight to scatterers near the selected distance. Changing the focus moves the sampled region. The effective length of this region generally increases with focus distance for fixed optics. A far measurement can therefore average over a much longer segment of the flow than a near one.</p>
+<h2>Staring, sweeping and profiling</h2>
+<figure>
+  <a href="assets/images/measurements/lidar2.png" aria-label="Open full-size Figure 2. Original schematic. A fixed beam samples one direction. PPI sweeps azimuth at fixed elevation. RHI sweeps elevation at fixed azimuth."><img src="assets/images/measurements/lidar2.png" alt="Figure 2. Original schematic. A fixed beam samples one direction. PPI sweeps azimuth at fixed elevation. RHI sweeps elevation at fixed azimuth." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 2. Original schematic. A fixed beam samples one direction. PPI sweeps azimuth at fixed elevation. RHI sweeps elevation at fixed azimuth.</figcaption>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Mode</th>
+<th scope="col">Beam motion</th>
+<th scope="col">Typical quantity obtained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stare</td>
+<td>Fixed direction</td>
+<td>Radial velocity time series</td>
+</tr>
+<tr>
+<td>PPI</td>
+<td>Azimuth sweep</td>
+<td>Sector map of radial velocity</td>
+</tr>
+<tr>
+<td>RHI</td>
+<td>Elevation sweep</td>
+<td>Vertical section of radial velocity</td>
+</tr>
+<tr>
+<td>DBS</td>
+<td>Selected beam directions</td>
+<td>Wind profile under flow assumptions</td>
+</tr>
+<tr>
+<td>VAD</td>
+<td>Fit to an azimuth scan</td>
+<td>Mean wind vector by height under flow assumptions</td>
+</tr>
+</tbody>
+</table></div>
+<p>A plan position indicator (PPI) scan at positive elevation samples progressively higher air as range increases. A range height indicator (RHI) scan follows a vertical plane. Both take time to complete. Features at opposite ends of a sweep may have evolved between observations.</p>
+<p>Doppler beam swinging (DBS) uses a small set of directions. For two opposite beams inclined at elevation α, subtracting the two radial velocities cancels a common vertical contribution. Dividing the difference by 2 cos α gives the horizontal component along that azimuth, provided the wind is the same at the two sampling locations and times.</p>
+<p>Velocity azimuth display (VAD) analysis fits the variation of radial velocity around a cone. A uniform horizontal wind produces a sinusoidal variation with azimuth. A uniform vertical velocity adds an offset. A full PPI scan can supply the observations for a VAD fit. One term describes the scan and the other describes the analysis.</p>
+<h2>Measuring the benefit of wake steering</h2>
+<p><a href="https://doi.org/10.5194/wes-5-1253-2020">Brugger et al. (2020)</a> used lidar to observe yawed turbine wakes in a wind farm. Wake deflection increased with yaw angle. In some conditions the downstream machine saw no power benefit. The authors linked this outcome to a bias in the perceived inflow direction and the steering strategy.</p>
+<figure>
+  <a href="assets/images/measurements/lidar3.png" aria-label="Open full-size Figure 3. Plan view of an illustrative deflected wake. The dark bars indicate rotor spans."><img src="assets/images/measurements/lidar3.png" alt="Figure 3. Plan view of an illustrative deflected wake. The dark bars indicate rotor spans." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 3. Plan view of an illustrative deflected wake. The dark bars indicate rotor spans. <em>Original schematic, not to scale. Study: <a href="https://doi.org/10.5194/wes-5-1253-2020">Brugger et al. (2020)</a>.</em></figcaption>
+</figure>
+<p>The centreline offset is only one part of the comparison. A broad wake may still overlap much of the downstream rotor after its centre has moved. Checking the wind direction, the measured deficit across the rotor and the power record together makes the steering result easier to interpret.</p>
+<h2>Dual and multiple Doppler lidar</h2>
+<p>Two synchronised instruments can look at the same region from different directions. Two independent projections constrain two components in the plane spanned by their beams. Nearly parallel beams make the inversion sensitive to errors. Three independent directions spanning space are needed for a full local vector without an extra constraint. Matching the sample times and volumes remains important even when the beam axes intersect exactly.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.csl.noaa.gov/groups/csl3/instruments/halo/">NOAA scanning Doppler lidar</a></li>
+<li><a href="https://amt.copernicus.org/articles/12/1871/2019/">Turbulence spectra from VAD scanning</a></li>
+<li><a href="https://amt.copernicus.org/articles/13/1357/2020/">Wind retrieval with multiple Doppler lidars</a></li>
+</ul>

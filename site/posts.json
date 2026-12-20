@@ -1,5 +1,68 @@
 [
   {
+    "slug": "piv",
+    "title": "Note: Particle Image Velocimetry (PIV)",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "How do you measure wind blowing straight towards the camera?"
+  },
+  {
+    "slug": "hwa",
+    "title": "Note: Hot-Wire Anemometry (HWA)",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "Can a longer wire make turbulence look weaker?"
+  },
+  {
+    "slug": "ldv",
+    "title": "Note: Laser Doppler Velocimetry",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "Where does separated flow reattach?"
+  },
+  {
+    "slug": "pressure",
+    "title": "Note: Pressure Taps and Surface Pressure Measurements",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "How much of a roof panel experiences peak suction at the same instant?"
+  },
+  {
+    "slug": "ffid",
+    "title": "Note: Tracer Gas Methods and Fast Flame Ionisation Detection",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "What disappears when we average a concentration record?"
+  },
+  {
+    "slug": "sonic",
+    "title": "Note: Ultrasonic Anemometry",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "Can a wind sensor sit in its own wake?"
+  },
+  {
+    "slug": "lidar",
+    "title": "Note: Doppler Wind LiDAR",
+    "author": "Haoran Du",
+    "date": "2026-12-19",
+    "category": "Research note",
+    "topic": "Flow measurement",
+    "summary": "If a turbine wake moves sideways, does the next turbine gain power?"
+  },
+  {
     "slug": "physmod-2026",
     "title": "PHYSMOD 2026: Reconstructing large-scale flow from sparse measurements",
     "author": "Haoran Du",

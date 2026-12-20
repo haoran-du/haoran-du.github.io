@@ -704,6 +704,19 @@ html:has(.figure-dialog[open]) { overflow:hidden }
   margin:30px 0
 }
 
+.post-body figure > a { display:block; cursor:zoom-in }
+.post-body figure img { width:100%; border-radius:10px; background:var(--figure) }
+.post-body figure figcaption a { overflow-wrap:anywhere }
+.post-body .table-scroll { overflow-x:auto }
+.post-body table { display:block; max-width:100%; overflow:auto }
+.post-body .table-scroll table { display:table; width:100%; border-collapse:collapse; margin-block:1.5rem; font-size:.94rem }
+.post-body th,.post-body td { padding:.65rem 1rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--line) }
+.post-body th { background:var(--white); font-weight:600 }
+@media(max-width:600px) {
+  .blog-post .page-lead,.post-body p { text-align:left }
+  .post-body th,.post-body td { font-size:.85rem; padding:.5rem .35rem; overflow-wrap:normal }
+}
+
 .post-body figcaption {
   margin-top:10px;
   color:var(--muted);
@@ -1155,7 +1168,6 @@ main {
 #knowledge-list { columns:2; padding-left:1.25rem; }
 #knowledge-list li { break-inside:avoid; margin:.65rem 0; }
 .post-body blockquote { border-left:3px solid var(--accent); margin:1.5rem 0; padding:.5rem 1.2rem; background:var(--white); }
-.post-body table { display:block; max-width:100%; overflow:auto; }
 @media(max-width:800px) {
  .graph-workspace { grid-template-columns:1fr; }
  #knowledge-graph { height:460px; }

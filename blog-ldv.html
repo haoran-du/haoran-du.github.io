@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note: Laser Doppler Velocimetry | Haoran Du</title>
+  <meta name="description" content="Where does separated flow reattach?">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/blog-ldv.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Note: Laser Doppler Velocimetry | Haoran Du">
+  <meta property="og:description" content="Where does separated flow reattach?">
+  <meta property="og:url" content="https://haoran-du.github.io/blog-ldv.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=e3baf654f67e">
+  <script src="scripts.js?v=71c26aed1287" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span class="tagline"><span>Applied Fluid Mechanics</span><span>Environmental Turbulence</span><span>Flow Prediction</span></span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="news.html">News</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><article class="container blog-post">
+  <header class="page-heading">
+    <a class="post-back" href="blog.html">← All posts</a>
+    <p class="post-meta">Research note</p>
+    <h1>Note: Laser Doppler Velocimetry</h1>
+    <p class="post-meta">By Haoran Du · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
+    <p class="page-lead">Where does separated flow reattach?</p>
+  </header>
+  <div class="post-body"><p>When a channel suddenly widens at a step, fluid near the wall can travel upstream while the main flow continues downstream. A speed reading of 0.2 m/s could describe either direction. The sign determines how we draw the recirculation region.</p>
+<p>Laser Doppler velocimetry (LDV), also known as laser Doppler anemometry (LDA), infers velocity from the frequency of light fluctuations scattered by a moving particle. The optics determine which component is measured. The passage of individual particles determines when measurements are available.</p>
+<h2>A ruler made of light</h2>
+<p>Where two coherent beams intersect, they form a pattern of bright and dark fringes. A tracer particle crossing the bright regions scatters a sequence of light pulses. A receiver collects the scattered light and a processor estimates the frequency within each burst.</p>
+<figure>
+  <a href="assets/images/measurements/ldv1.png" aria-label="Open full-size Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume."><img src="assets/images/measurements/ldv1.png" alt="Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 1. Original schematic. A particle moves across alternating light and dark fringes in the measurement volume.</figcaption>
+</figure>
+<p>The fringe spacing depends on the wavelength and the angle between the beams. For stationary fringes, multiplying this spacing by the burst frequency gives the magnitude of the velocity component perpendicular to the fringes.</p>
+<p>For example, a particle crossing fringes spaced 4 micrometres apart at 500,000 fringes per second has a component speed of <strong>2 m/s</strong>. Motion parallel to the fringes contributes nothing to that crossing rate. Another component requires a second measurement direction.</p>
+<h2>Which way did the particle go?</h2>
+<p>A problem remains. Crossing stationary fringes from left to right produces the same frequency as crossing them at the same speed from right to left. Shifting the optical frequency of one beam makes the fringes move at a known speed. A stationary particle now produces a reference frequency. Motion in opposite directions shifts the observed frequency to either side of that reference within the instrument's working range.</p>
+<h2>Mapping the return flow behind a step</h2>
+<p><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/experimental-and-theoretical-investigation-of-backwardfacing-step-flow/6F4D0F1F684A7BAF899EA1CB88B09DEC">Armaly et al. (1983)</a> used laser Doppler measurements to examine velocity profiles and reattachment downstream of a backward-facing step. Across laminar, transitional and turbulent conditions, the separation length varied with Reynolds number. They also identified additional regions of separation.</p>
+<figure>
+  <a href="assets/images/measurements/ldv3.png" aria-label="Open full-size Figure 2. A simplified mean separation bubble. Orange arrows indicate upstream motion."><img src="assets/images/measurements/ldv3.png" alt="Figure 2. A simplified mean separation bubble. Orange arrows indicate upstream motion." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 2. A simplified mean separation bubble. Orange arrows indicate upstream motion. <em>Original schematic, not to scale. Study: <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/experimental-and-theoretical-investigation-of-backwardfacing-step-flow/6F4D0F1F684A7BAF899EA1CB88B09DEC">Armaly et al. (1983)</a>.</em></figcaption>
+</figure>
+<p>To interpret such a traverse, imagine moving the measurement volume downstream at a small fixed distance above the lower wall. A change from negative to positive mean velocity brackets the end of reverse flow at that height. At the wall itself the no-slip condition gives zero velocity everywhere. Locating mean reattachment more precisely requires information about the near-wall gradient or wall shear.</p>
+<h2>From one component to three</h2>
+<p>For two beams of wavelength λ in the fluid meeting at a full angle θ, the fringe spacing is <strong>d = λ / [2 sin(θ/2)]</strong>. A larger crossing angle gives finer fringes and a higher Doppler frequency for a given projected velocity. The axis of sensitivity lies along the difference between the two beam wave vectors.</p>
+<figure>
+  <a href="assets/images/measurements/ldv2.png" aria-label="Open full-size Figure 3. Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured."><img src="assets/images/measurements/ldv2.png" alt="Figure 3. Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 3. Original schematic. Two independent sensitivity directions allow two projections of the same velocity to be measured.</figcaption>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">System</th>
+<th scope="col">Optical arrangement</th>
+<th scope="col">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1C LDV</td>
+<td>One beam pair</td>
+<td>One projection</td>
+</tr>
+<tr>
+<td>2C LDV</td>
+<td>Two independent sensitivity directions</td>
+<td>Velocity in a plane at a point</td>
+</tr>
+<tr>
+<td>3C LDV</td>
+<td>Three directions spanning space</td>
+<td>Local velocity vector</td>
+</tr>
+</tbody>
+</table></div>
+<p>In a two-component arrangement, different wavelengths can distinguish the signals from two beam pairs. Filters separate the scattered light into detector channels. In three-component systems, an additional viewing geometry supplies sensitivity outside the first two directions. The measured axes may be oblique. A coordinate transformation then gives the Cartesian components.</p>
+<p>The overlap of the measurement volumes deserves as much attention as the alignment of the axes. To calculate a covariance such as the mean product of u′ and v′, the two values should describe the same event. A coincidence window associates bursts recorded close together in time. A wide window can pair unrelated particles, while a very narrow window can discard valid pairs.</p>
+<h2>Forward scatter and backscatter</h2>
+<p>A forward scatter receiver sits on the far side of the measurement volume and often collects a stronger signal. It requires optical access on both sides. A backscatter receiver collects light returning towards the transmitting optics. The transmitter and receiver can share a probe head, which simplifies access through a single window. Either arrangement can support several velocity components.</p>
+<h2>Phase Doppler anemometry</h2>
+<p>Phase Doppler anemometry (PDA) adds spatially separated detectors. They see similar bursts with a relative phase shift. Under suitable scattering conditions, the phase difference carries information about the diameter of a spherical droplet. The burst frequency still provides velocity. The size estimate depends on optical geometry, refractive index and the assumed scattering mechanism.</p>
+<h2>Event averages and time averages</h2>
+<p>Suppose 30 out of 100 accepted bursts give negative velocities. We can report that 30% of the accepted events were negative. Can we also say the flow was reversed for 30% of the time?</p>
+<p>That conclusion requires more information. Faster flow can carry more particles through the measurement volume per second. Seeding density and the criteria used to accept bursts also affect the sample. A time fraction estimated from these events needs a defensible weighting method, such as residence time weighting where appropriate.</p>
+<p>Recording arrival times and transit times alongside the velocities preserves the information needed to examine this bias. A gap between bursts represents an interval without a validated event.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.dantecdynamics.com/solutions/fluid-mechanics/laser-doppler-anemometry-lda/measurement-principles-of-lda/">Dantec Dynamics on Doppler frequency and beam geometry</a></li>
+<li><a href="https://www.dantecdynamics.com/solutions/fluid-mechanics/laser-doppler-anemometry-lda/integrated-3d-lda/">Integrated three-component optics</a></li>
+<li><a href="https://www.dantecdynamics.com/solutions/spray-and-particle/phase-doppler-anemometry-pda/">Phase Doppler anemometry</a></li>
+</ul>
+</div>
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

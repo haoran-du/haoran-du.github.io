@@ -6,8 +6,17 @@ if (!data.nodes.length) {
   const files = await readdir(new URL('../', import.meta.url));
   assert(!files.some(name => /^note-[a-f0-9]{16}\.html$/.test(name)), 'Unpublished note pages must be removed');
   const blog = await readFile(new URL('../blog.html', import.meta.url),'utf8');
-  assert(!blog.includes('href="note-') && blog.includes('No research notes are currently available.'));
-  console.log('Verified empty graph and no public note pages.');
+  assert(!blog.includes('href="note-'));
+  const posts = JSON.parse(await readFile(new URL('../site/posts.json', import.meta.url),'utf8'));
+  const notes = posts.filter(post => post.category === 'Research note');
+  assert.equal(blog.includes('No research notes are currently available.'), !notes.length);
+  for (const note of notes) {
+    assert(note.title.startsWith('Note: '));
+    assert(blog.includes(`href="blog-${note.slug}.html"`));
+    const html = await readFile(new URL(`../blog-${note.slug}.html`, import.meta.url),'utf8');
+    assert(html.includes(`Updated <time datetime="${note.date}">`));
+  }
+  console.log('Verified empty graph and no public Obsidian pages.');
   process.exit(0);
 }
 const nodes=new Map(data.nodes.map(n=>[n.id,n]));

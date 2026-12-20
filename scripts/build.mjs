@@ -65,11 +65,15 @@ for (const hub of hubs) {
   }
   visit(hub.id);
 }
+const postTopics = new Map([...new Set(posts.map(p => p.topic).filter(Boolean))].map((label, i) => [label, 'post-topic-' + i]));
 const entries = [
-  ...posts.map(p => ({...p, url: `blog-${p.slug}.html`, search: [p.title, p.summary, p.author].join(' ')})),
+  ...posts.map(p => ({...p, url: `blog-${p.slug}.html`, updated: p.category === 'Research note',
+    groups:postTopics.get(p.topic), search: [p.title, p.summary, p.author, p.slug, p.topic].join(' ')})),
   ...researchNotes.map(n => ({title:n.title, date:n.modified, updated:true, summary:n.summary_en || n.summary, category:'Research note', url:n.url, node:n.id,
     search:[n.title,n.label,n.authors,n.summary,n.summary_en,...n.tags].join(' '), groups:[...memberships.get(n.id)].join(' ')}))
 ];
+const standaloneNotes = entries.filter(entry => entry.category === 'Research note' && !entry.node);
+const noteIndex = standaloneNotes.map(entry => `<li><a href="${entry.url}">${escape(entry.title)}</a></li>`).join('');
 const categoryCounts = new Map([...postCategories].map(([key]) => [key, entries.filter(e => e.category === key).length]));
 const postFilters = [...postCategories].map(([value, label]) => `<option value="${escape(value)}">${escape(label)} (${categoryCounts.get(value)})</option>`).join('\n');
 const postList = entries.map(entry => `<article class="blog-entry" data-category="${escape(entry.category)}" data-search="${escape(entry.search)}" data-groups="${entry.groups || ''}"${entry.node ? ` data-node="${entry.node}"` : ''}>
@@ -115,9 +119,10 @@ async function buildPage(page, content, extra = {}) {
     postFilters,
     'news.all': renderNews(news),
     'site.taglineParts': config.tagline.split(' | ').map(part => `<span>${escape(part)}</span>`).join(''),
+    'knowledge.view': knowledge.nodes.length ? 'Graph view' : 'Index',
     'knowledge.open': knowledge.nodes.length ? ' open' : '',
     'knowledge.count': knowledge.nodes.filter(n => n.kind !== 'paper').length,
-    'knowledge.groups': hubs.map(n => `<option value="${n.id}">${escape(n.title)}</option>`).join(''),
+    'knowledge.groups': [...postTopics].map(([title,id]) => `<option value="${id}">${escape(title)}</option>`).join('') + hubs.map(n => `<option value="${n.id}">${escape(n.title)}</option>`).join(''),
     'knowledge.list': knowledge.nodes.filter(n => n.kind !== 'paper').map(n => `<li data-node="${n.id}"><a href="${n.url}">${escape(n.title)}</a></li>`).join('\n'),
     ...extra
   };
@@ -128,7 +133,7 @@ async function buildPage(page, content, extra = {}) {
   if (page.file === 'blog.html') {
     tokens['knowledge.panel'] = knowledge.nodes.length
       ? render(await read('site/graph.html'))
-      : '<p class="muted" role="status">No research notes are currently available.</p>';
+      : noteIndex ? `<ul>${noteIndex}</ul>` : '<p class="muted" role="status">No research notes are currently available.</p>';
   }
   tokens.content = render(content);
   await output(page.file, `${render(layout).trim()}\n`);
@@ -144,6 +149,7 @@ for (const post of posts) {
     'post.author': escape(post.author || config.name),
     'post.summary': escape(post.summary),
     'post.category': escape(post.category || 'Note'),
+    'post.dateAction': post.category === 'Research note' ? 'Updated' : 'Published',
     'post.date': escape(post.date),
     'post.dateLabel': dateLabel(post.date),
     'post.content': await read(`site/posts/${post.slug}.html`)

@@ -1,0 +1,72 @@
+<p>A camera looking upstream at a turbine sees the shape of the rotor. The speed that matters most for the wake deficit points almost straight towards the camera. A single view of that cross section can miss the very component we want.</p>
+<p>Two questions help distinguish the main PIV configurations. <strong>Where are the vectors measured? How many components does each vector contain?</strong> In the notation 2D3C, the first number describes a plane and the second describes the three velocity components available at each position in that plane.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Configuration</th>
+<th scope="col">Region</th>
+<th scope="col">Velocity components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planar PIV</td>
+<td>Thin sheet</td>
+<td>Two in the plane</td>
+</tr>
+<tr>
+<td>Stereoscopic PIV</td>
+<td>Thin sheet</td>
+<td>All three</td>
+</tr>
+<tr>
+<td>Tomographic PIV</td>
+<td>Volume</td>
+<td>All three</td>
+</tr>
+</tbody>
+</table></div>
+<h2>From two images to one velocity field</h2>
+<p>Small tracer particles scatter light from a thin laser sheet. A camera records two images a short time apart. Look closely at one small patch of the first image. The pattern of bright spots should appear somewhere nearby in the second image.</p>
+<p>PIV software divides the image into patches called interrogation windows. For each window, it shifts one pattern relative to the other and calculates how closely they match. The peak in this cross-correlation gives the most likely displacement of the pattern. Repeating the calculation across the image produces a field of velocity vectors.</p>
+<figure>
+  <a href="assets/images/measurements/piv1.png" aria-label="Open full-size Figure 1. Original schematic. The same group of particles moves eight pixels to the right between exposures."><img src="assets/images/measurements/piv1.png" alt="Figure 1. Original schematic. The same group of particles moves eight pixels to the right between exposures." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 1. Original schematic. The same group of particles moves eight pixels to the right between exposures.</figcaption>
+</figure>
+<p>Suppose each pixel represents 0.10 mm in the measurement plane. An eight pixel shift corresponds to 0.80 mm. With 0.20 ms between exposures, the velocity in the direction of the shift is <strong>4 m/s</strong>.</p>
+<p>Two time intervals matter here. The delay between exposures determines how far the particles move within a pair. The interval between successive pairs determines how often we obtain a new velocity field. A system can measure a fast flow accurately in each pair while missing much of its evolution between pairs.</p>
+<h2>Stereoscopic PIV</h2>
+<p>Imagine looking straight down on a light sheet in the x–y plane. A particle moving towards the camera along z can leave very little displacement in the image. Now look at that motion from an angle. Part of the z displacement appears as a shift across the image.</p>
+<p>Stereoscopic PIV (SPIV) exploits this difference between views. Two synchronised cameras observe the same illuminated plane. Calibration relates physical positions to image coordinates for each camera. Locally, the two cameras supply four image displacement components from which we estimate three physical displacement components. The viewing angles affect how strongly an error in either image propagates into the reconstructed velocity.</p>
+<figure>
+  <a href="assets/images/measurements/piv2.png" aria-label="Open full-size Figure 2. Original schematic. Planar and stereo systems observe a sheet. Tomography reconstructs particles throughout a volume. Camera counts are illustrative."><img src="assets/images/measurements/piv2.png" alt="Figure 2. Original schematic. Planar and stereo systems observe a sheet. Tomography reconstructs particles throughout a volume. Camera counts are illustrative." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 2. Original schematic. Planar and stereo systems observe a sheet. Tomography reconstructs particles throughout a volume. Camera counts are illustrative.</figcaption>
+</figure>
+<p>One consequence is easy to overlook. SPIV gives w(x,y) in the sheet, so we can estimate how w changes along x or y. To measure how w changes along z directly, we need information from neighbouring depths. Even perfect measurements of all three components in one plane leave that spatial information missing.</p>
+<h2>Looking through a turbine wake</h2>
+<p><a href="https://doi.org/10.5194/wes-8-1711-2023">Raibaudo, Gilloteaux and Perret (2023)</a> used a wind tunnel model undergoing prescribed surge motion. They measured cross sections at 4.6 and 8.1 disc diameters downstream. The laser sheet lay in the y–z plane. Stereo imaging recovered the streamwise velocity u through that sheet, along with the two components within it.</p>
+<figure>
+  <a href="assets/images/measurements/piv3.png" aria-label="Open full-size Figure 3. Two alternative measurement stations. D denotes disc diameter."><img src="assets/images/measurements/piv3.png" alt="Figure 3. Two alternative measurement stations. D denotes disc diameter." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 3. Two alternative measurement stations. D denotes disc diameter. <em>Original schematic, not to scale. Study: <a href="https://doi.org/10.5194/wes-8-1711-2023">Raibaudo, Gilloteaux and Perret (2023)</a>.</em></figcaption>
+</figure>
+<p>Imagine colouring the section by u and drawing arrows for v and w. The colour shows where the flow has slowed. The arrows show how air moves across the wake. Both views come from the same image pairs at each station. The paper’s Figure 1 includes a photograph of the apparatus.</p>
+<h2>Tomographic PIV</h2>
+<p>Tomographic PIV illuminates a volume. Several cameras record different projections of the same particle distribution. An iterative reconstruction estimates the light intensity in small volume elements called voxels. The software then correlates three-dimensional interrogation volumes between exposures to recover a displacement field throughout the illuminated region.</p>
+<p>Why use several views? A bright spot in one image could lie anywhere along a viewing ray. Rays from different particles can intersect at a plausible but empty location. These spurious reconstructions are known as ghost particles. Additional independent views help constrain the solution. Calibration accuracy and particle image density also affect how many false matches survive.</p>
+<p>A volumetric field gives access to gradients in all three spatial directions. Estimating those gradients still requires enough spatial resolution, since differentiation amplifies measurement noise.</p>
+<h2>Time-resolved PIV and particle tracking</h2>
+<p>Time-resolved PIV describes the cadence of the measurements. A planar, stereo or tomographic system can operate in this mode if successive fields resolve the time scales of interest. The relevant question is how far a feature evolves between fields.</p>
+<figure>
+  <a href="assets/images/measurements/piv4.png" aria-label="Open full-size Figure 4. Original calculation. Synthetic signals at 5 and 15 Hz coincide at all the marked sample times."><img src="assets/images/measurements/piv4.png" alt="Figure 4. Original calculation. Synthetic signals at 5 and 15 Hz coincide at all the marked sample times." width="1305" height="507" loading="lazy"></a>
+  <figcaption>Figure 4. Original calculation. Synthetic signals at 5 and 15 Hz coincide at all the marked sample times.</figcaption>
+</figure>
+<p>At 20 fields per second, these two cosine signals give identical samples. Reducing the time between laser pulses within each pair can improve the displacement measurement, yet the ambiguity remains until we change the sampling of successive fields or restrict the signal bandwidth.</p>
+<p>Particle tracking velocimetry (PTV) changes the analysis. It identifies individual particles and connects their positions over time. PIV typically returns velocities on a grid, whereas tracking returns samples along particle trajectories. The distinction matters when the quantity of interest is the acceleration experienced by a moving particle.</p>
+<h2>How much detail can we trust?</h2>
+<p>Consider a 32 pixel window at the scale used above. It spans 3.2 mm. With 50% overlap, neighbouring vector centres are only 1.6 mm apart. They share some of the same particles. A closely spaced grid can therefore give a misleading impression of how much independent detail the measurement contains.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.dantecdynamics.com/solutions/fluid-mechanics/particle-image-velocimetry-piv/measurement-principles-of-piv/">Dantec Dynamics on planar and stereo PIV</a></li>
+<li><a href="https://www.lavision.de/en/products/flowmaster/tomographic-piv/">LaVision on volumetric reconstruction</a></li>
+<li><a href="https://doi.org/10.1007/s00348-010-0930-0">Ghost particles and velocity bias in tomographic PIV</a></li>
+</ul>

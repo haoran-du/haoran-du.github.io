@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note: Doppler Wind LiDAR | Haoran Du</title>
+  <meta name="description" content="If a turbine wake moves sideways, does the next turbine gain power?">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/blog-lidar.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Note: Doppler Wind LiDAR | Haoran Du">
+  <meta property="og:description" content="If a turbine wake moves sideways, does the next turbine gain power?">
+  <meta property="og:url" content="https://haoran-du.github.io/blog-lidar.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=e3baf654f67e">
+  <script src="scripts.js?v=71c26aed1287" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span class="tagline"><span>Applied Fluid Mechanics</span><span>Environmental Turbulence</span><span>Flow Prediction</span></span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="news.html">News</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><article class="container blog-post">
+  <header class="page-heading">
+    <a class="post-back" href="blog.html">← All posts</a>
+    <p class="post-meta">Research note</p>
+    <h1>Note: Doppler Wind LiDAR</h1>
+    <p class="post-meta">By Haoran Du · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
+    <p class="page-lead">If a turbine wake moves sideways, does the next turbine gain power?</p>
+  </header>
+  <div class="post-body"><p>Turning the upstream rotor away from the wind can steer its wake to one side. A lidar can track the region of slower air. To decide whether steering helped, we also need to know how much of the next rotor remained inside that region.</p>
+<p>A Doppler wind lidar measures the projection of motion along a laser beam. Three design choices shape the resulting data. How does the instrument select a distance? Which directions does the beam visit? How are the radial measurements combined to estimate a wind vector?</p>
+<h2>What the beam measures</h2>
+<p>A pulsed wind lidar sends short pulses of laser light into the atmosphere. Aerosols carried by the wind scatter some light back towards the instrument. The travel time tells us the distance to the scattering region. A frequency shift in the returned light gives the component of particle velocity along the beam.</p>
+<figure>
+  <a href="assets/images/measurements/lidar1.png" aria-label="Open full-size Figure 1. Original schematic. The same horizontal wind projects differently onto three beam directions."><img src="assets/images/measurements/lidar1.png" alt="Figure 1. Original schematic. The same horizontal wind projects differently onto three beam directions." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 1. Original schematic. The same horizontal wind projects differently onto three beam directions.</figcaption>
+</figure>
+<p>Assume the particles follow the air and take motion away from the instrument as positive. For a horizontal wind of 8 m/s and a horizontal beam aligned with it, the radial velocity is 8 m/s. Turn the beam through 60 degrees and the reading falls to 4 m/s. At 90 degrees the radial velocity is zero, even though the wind speed is unchanged.</p>
+<p>For a monostatic system, which transmits and receives at the same location, the magnitude of the Doppler shift is <strong>2 |vᵣ| / λ</strong>. The light travels to the scattering particle and back, giving the factor of two. The sign convention for radial velocity should be checked before combining data from different instruments.</p>
+<h2>Pulsed and continuous-wave systems</h2>
+<p>A pulsed system sorts the return by travel time. A delay t corresponds to the range <strong>r = ct/2</strong>, where c is the speed of light. Processing the return over successive time windows produces a series of range gates along one direction. The pulse shape and processing window spread the contribution of each gate over a finite distance. Adjacent gates may overlap.</p>
+<p>A conventional focused continuous-wave system emits light continuously. Its optical focus gives greater weight to scatterers near the selected distance. Changing the focus moves the sampled region. The effective length of this region generally increases with focus distance for fixed optics. A far measurement can therefore average over a much longer segment of the flow than a near one.</p>
+<h2>Staring, sweeping and profiling</h2>
+<figure>
+  <a href="assets/images/measurements/lidar2.png" aria-label="Open full-size Figure 2. Original schematic. A fixed beam samples one direction. PPI sweeps azimuth at fixed elevation. RHI sweeps elevation at fixed azimuth."><img src="assets/images/measurements/lidar2.png" alt="Figure 2. Original schematic. A fixed beam samples one direction. PPI sweeps azimuth at fixed elevation. RHI sweeps elevation at fixed azimuth." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 2. Original schematic. A fixed beam samples one direction. PPI sweeps azimuth at fixed elevation. RHI sweeps elevation at fixed azimuth.</figcaption>
+</figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Mode</th>
+<th scope="col">Beam motion</th>
+<th scope="col">Typical quantity obtained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stare</td>
+<td>Fixed direction</td>
+<td>Radial velocity time series</td>
+</tr>
+<tr>
+<td>PPI</td>
+<td>Azimuth sweep</td>
+<td>Sector map of radial velocity</td>
+</tr>
+<tr>
+<td>RHI</td>
+<td>Elevation sweep</td>
+<td>Vertical section of radial velocity</td>
+</tr>
+<tr>
+<td>DBS</td>
+<td>Selected beam directions</td>
+<td>Wind profile under flow assumptions</td>
+</tr>
+<tr>
+<td>VAD</td>
+<td>Fit to an azimuth scan</td>
+<td>Mean wind vector by height under flow assumptions</td>
+</tr>
+</tbody>
+</table></div>
+<p>A plan position indicator (PPI) scan at positive elevation samples progressively higher air as range increases. A range height indicator (RHI) scan follows a vertical plane. Both take time to complete. Features at opposite ends of a sweep may have evolved between observations.</p>
+<p>Doppler beam swinging (DBS) uses a small set of directions. For two opposite beams inclined at elevation α, subtracting the two radial velocities cancels a common vertical contribution. Dividing the difference by 2 cos α gives the horizontal component along that azimuth, provided the wind is the same at the two sampling locations and times.</p>
+<p>Velocity azimuth display (VAD) analysis fits the variation of radial velocity around a cone. A uniform horizontal wind produces a sinusoidal variation with azimuth. A uniform vertical velocity adds an offset. A full PPI scan can supply the observations for a VAD fit. One term describes the scan and the other describes the analysis.</p>
+<h2>Measuring the benefit of wake steering</h2>
+<p><a href="https://doi.org/10.5194/wes-5-1253-2020">Brugger et al. (2020)</a> used lidar to observe yawed turbine wakes in a wind farm. Wake deflection increased with yaw angle. In some conditions the downstream machine saw no power benefit. The authors linked this outcome to a bias in the perceived inflow direction and the steering strategy.</p>
+<figure>
+  <a href="assets/images/measurements/lidar3.png" aria-label="Open full-size Figure 3. Plan view of an illustrative deflected wake. The dark bars indicate rotor spans."><img src="assets/images/measurements/lidar3.png" alt="Figure 3. Plan view of an illustrative deflected wake. The dark bars indicate rotor spans." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 3. Plan view of an illustrative deflected wake. The dark bars indicate rotor spans. <em>Original schematic, not to scale. Study: <a href="https://doi.org/10.5194/wes-5-1253-2020">Brugger et al. (2020)</a>.</em></figcaption>
+</figure>
+<p>The centreline offset is only one part of the comparison. A broad wake may still overlap much of the downstream rotor after its centre has moved. Checking the wind direction, the measured deficit across the rotor and the power record together makes the steering result easier to interpret.</p>
+<h2>Dual and multiple Doppler lidar</h2>
+<p>Two synchronised instruments can look at the same region from different directions. Two independent projections constrain two components in the plane spanned by their beams. Nearly parallel beams make the inversion sensitive to errors. Three independent directions spanning space are needed for a full local vector without an extra constraint. Matching the sample times and volumes remains important even when the beam axes intersect exactly.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.csl.noaa.gov/groups/csl3/instruments/halo/">NOAA scanning Doppler lidar</a></li>
+<li><a href="https://amt.copernicus.org/articles/12/1871/2019/">Turbulence spectra from VAD scanning</a></li>
+<li><a href="https://amt.copernicus.org/articles/13/1357/2020/">Wind retrieval with multiple Doppler lidars</a></li>
+</ul>
+</div>
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

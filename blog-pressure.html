@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note: Pressure Taps and Surface Pressure Measurements | Haoran Du</title>
+  <meta name="description" content="How much of a roof panel experiences peak suction at the same instant?">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js?v=043b30117432"></script>
+  <link rel="canonical" href="https://haoran-du.github.io/blog-pressure.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Note: Pressure Taps and Surface Pressure Measurements | Haoran Du">
+  <meta property="og:description" content="How much of a roof panel experiences peak suction at the same instant?">
+  <meta property="og:url" content="https://haoran-du.github.io/blog-pressure.html">
+  <meta property="og:image" content="https://haoran-du.github.io/assets/images/profile-placeholder.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=e3baf654f67e">
+  <script src="scripts.js?v=71c26aed1287" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">Haoran Du<span class="tagline"><span>Applied Fluid Mechanics</span><span>Environmental Turbulence</span><span>Flow Prediction</span></span></a>
+      <div class="theme-switch" hidden>
+        <label for="theme-mode">Theme</label>
+        <select id="theme-mode" aria-describedby="theme-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <span id="theme-help" class="visually-hidden">Auto uses your local time: light from 7 am to 7 pm, dark overnight.</span>
+      </div>
+    </div>
+    <div class="navigation-wrap">
+      <div class="container navigation-inner">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="site-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="news.html">News</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<a href="contact.html">Contact</a></nav>
+        <a class="nav-cv" href="assets/CV_HaoranDu_20261029.pdf" aria-label="CV (PDF)">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><article class="container blog-post">
+  <header class="page-heading">
+    <a class="post-back" href="blog.html">← All posts</a>
+    <p class="post-meta">Research note</p>
+    <h1>Note: Pressure Taps and Surface Pressure Measurements</h1>
+    <p class="post-meta">By Haoran Du · Updated <time datetime="2026-12-19">December 19, 2026</time></p>
+    <p class="page-lead">How much of a roof panel experiences peak suction at the same instant?</p>
+  </header>
+  <div class="post-body"><p>A pressure tap near a roof corner might register an intense suction while another tap a short distance away records a much weaker event. The difference matters when we use a wind tunnel model to estimate the load on a panel spanning both locations.</p>
+<h2>From a hole in the wall to a pressure record</h2>
+<p>A pressure tap is a small opening in the surface of a model. Its mouth sits flush with the surrounding wall. A narrow passage connects it to a tube, which carries pressure fluctuations to a transducer. The transducer converts a pressure difference into an electrical signal. One side senses the tap pressure and the other sees a reference pressure.</p>
+<figure>
+  <a href="assets/images/measurements/pressure1.png" aria-label="Open full-size Figure 1. Original schematic of a surface tap connected to a differential pressure transducer. The opening is enlarged for clarity."><img src="assets/images/measurements/pressure1.png" alt="Figure 1. Original schematic of a surface tap connected to a differential pressure transducer. The opening is enlarged for clarity." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 1. Original schematic of a surface tap connected to a differential pressure transducer. The opening is enlarged for clarity.</figcaption>
+</figure>
+<p>The opening samples local wall pressure. A protruding tube or a burr at the rim can disturb the flow precisely where we want to measure it. A leak can connect the tube to the air inside the model, while a blockage can leave a deceptively steady signal. Checking the ports, testing the lines and confirming the channel map are useful steps before interpreting a pressure contour.</p>
+<p>Several arrangements are common in wind tunnel work.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th scope="col">Arrangement</th>
+<th scope="col">What it provides</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single tap and remote transducer</td>
+<td>A local pressure history</td>
+<td>Reference and tube response</td>
+</tr>
+<tr>
+<td>Tap array and electronic pressure scanner</td>
+<td>Pressure histories at many locations</td>
+<td>Channel timing and calibration</td>
+</tr>
+<tr>
+<td>Tap and nearby miniature transducer</td>
+<td>A shorter pneumatic path</td>
+<td>Space, mounting and sensor response</td>
+</tr>
+<tr>
+<td>Flush diaphragm sensor</td>
+<td>Direct sensing at the surface without a long tube</td>
+<td>Diaphragm area and mounting</td>
+</tr>
+</tbody>
+</table></div>
+<p>A scanner may read channels in sequence. For a mean pressure map, a small time offset between channels may have little effect. For a rapidly changing load, the relevant question is how that offset compares with the shortest time scale we need to resolve. The sampling rate per channel and the time skew across channels describe different things.</p>
+<h2>Reading a pressure coefficient</h2>
+<p>A convenient way to compare measurements is to divide the pressure difference by a reference dynamic pressure. With a fixed reference static pressure pᵣ and a mean reference speed Uᵣ, we obtain</p>
+<p><strong>Cₚ(t) = [p(t) − pᵣ] / (½ ρ Uᵣ²)</strong></p>
+<p>Here ρ is air density. At ρ = 1.2 kg/m³ and Uᵣ = 10 m/s, the reference dynamic pressure is 60 Pa. A tap reading 90 Pa below the reference gives Cₚ = −1.5. The negative sign denotes suction relative to that reference.</p>
+<p>The mean coefficient describes the persistent pressure pattern. The standard deviation describes the strength of fluctuations about the mean. The minimum coefficient identifies the strongest suction in a specified record. A comparison of minima needs the record duration, averaging interval and measurement bandwidth, as well as the height and location used to define Uᵣ.</p>
+<h2>Why roof corners need more taps</h2>
+<p><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167610599000446">Banks et al. (2000)</a> combined flow visualisation with pressure measurements to study conical vortices on flat roofs. With wind approaching a corner obliquely, the flow separates along two leading edges. Strong suction can occur beneath the resulting vortices.</p>
+<figure>
+  <a href="assets/images/measurements/pressure2.png" aria-label="Open full-size Figure 2. Original schematic. The shaded strips indicate possible vortex regions. Dots show an illustrative layout with finer spacing near the windward corner."><img src="assets/images/measurements/pressure2.png" alt="Figure 2. Original schematic. The shaded strips indicate possible vortex regions. Dots show an illustrative layout with finer spacing near the windward corner." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 2. Original schematic. The shaded strips indicate possible vortex regions. Dots show an illustrative layout with finer spacing near the windward corner. <em>Physical context from <a href="https://www.sciencedirect.com/science/article/abs/pii/S0167610599000446">Banks et al. (2000)</a>. The layout is illustrative.</em></figcaption>
+</figure>
+<p>A sparse grid can miss a narrow suction region entirely. Drawing a smooth contour between taps cannot recover a minimum that fell between them. Plotting the tap locations over the contour helps readers see where the pressure field is well sampled.</p>
+<h2>What happens inside the tube?</h2>
+<p>Air in a tube has inertia and compressibility. Viscous losses damp its motion. Together with the volume at the transducer, these properties give the system a frequency response. Some fluctuations arrive attenuated, others can be amplified near resonance, and the phase shift generally varies with frequency.</p>
+<figure>
+  <a href="assets/images/measurements/pressure3.png" aria-label="Open full-size Figure 3. Synthetic example at 3 Hz. The scanner signal has 68% of the input amplitude and lags by 60 degrees."><img src="assets/images/measurements/pressure3.png" alt="Figure 3. Synthetic example at 3 Hz. The scanner signal has 68% of the input amplitude and lags by 60 degrees." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 3. Synthetic example at 3 Hz. The scanner signal has 68% of the input amplitude and lags by 60 degrees.</figcaption>
+</figure>
+<p>A dynamic calibration compares a known input with the recorded output over frequency. The amplitude ratio and phase difference define a transfer function. <a href="https://doi.org/10.6028/NIST.TN.1994">NIST Technical Note 1994</a> examines this problem for wind tunnel tubing systems. Corrections are most useful within a validated frequency range. Where transmission is very weak, dividing by a small gain can greatly amplify noise.</p>
+<h2>From local suction to panel load</h2>
+<p>Assign each tap a portion of the panel called its tributary area. For a flat panel, multiply each pressure difference by its area and sum the contributions at each instant. Dividing by the total area gives the panel average. <a href="https://www.nist.gov/publications/methodology-analyze-wind-pressure-data-components-and-cladding-low-rise-buildings">Duthinh and Main (2015)</a> describe this approach using the NIST–University of Western Ontario database.</p>
+<figure>
+  <a href="assets/images/measurements/pressure4.png" aria-label="Open full-size Figure 4. Synthetic records for two equal areas. The lowest panel average occurs at sample 2. The dotted line combines two minima recorded at different times."><img src="assets/images/measurements/pressure4.png" alt="Figure 4. Synthetic records for two equal areas. The lowest panel average occurs at sample 2. The dotted line combines two minima recorded at different times." width="1305" height="580" loading="lazy"></a>
+  <figcaption>Figure 4. Synthetic records for two equal areas. The lowest panel average occurs at sample 2. The dotted line combines two minima recorded at different times.</figcaption>
+</figure>
+<p>Tap A reaches −3.0 at sample 2, when tap B reads −0.4. The panel average is <strong>−1.7</strong>. At sample 4, tap B reaches −2.4 while A reads −0.6, giving −1.5. Averaging the separate minima would give −2.7, a suction the panel never experienced in this record.</p>
+<p>For a roof exposed to internal pressure, one more step is needed. Taking inward pressure as positive, the net pressure is external minus internal pressure. Positive internal pressure can increase the outward load during external suction. An external tap array alone leaves that internal contribution unknown.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0167610599000446">Banks et al. on roof vortices and simultaneous pressure measurements</a></li>
+<li><a href="https://doi.org/10.6028/NIST.TN.1994">NIST on dynamic calibration of pressure tubing</a></li>
+<li><a href="https://www.nist.gov/publications/methodology-analyze-wind-pressure-data-components-and-cladding-low-rise-buildings">Duthinh and Main on components and cladding</a></li>
+</ul>
+</div>
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Haoran Du</p>
+    </div>
+  </footer>
+</body>
+</html>

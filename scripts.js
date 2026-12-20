@@ -9,6 +9,7 @@ const blogSearch = document.getElementById('graph-search');
 const blogGroup = document.getElementById('graph-group');
 const blogEntries = [...document.querySelectorAll('#blog-posts .blog-entry')];
 if (blogFilter && blogCategory && blogEntries.length) {
+  const explorer = document.getElementById('graph-explorer');
   const more = document.getElementById('blog-more');
   let limit = 12;
   const filterPosts = (reset = true) => {
@@ -17,7 +18,7 @@ if (blogFilter && blogCategory && blogEntries.length) {
     const research = !category || category === 'Research note';
     if (!research) blogGroup.value = '';
     blogGroup.disabled = !research;
-    document.getElementById('graph-explorer').hidden = !research;
+    if (explorer) explorer.hidden = !research;
     const query = blogSearch.value.trim().toLowerCase();
     const matching = blogEntries.filter(entry => (!category || entry.dataset.category === category)
       && (!query || entry.dataset.search.toLowerCase().includes(query))

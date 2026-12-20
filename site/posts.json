@@ -1,7 +1,7 @@
 [
   {
     "slug": "piv",
-    "title": "Note: Particle Image Velocimetry (PIV)",
+    "title": "Particle Image Velocimetry (PIV)",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",
@@ -10,7 +10,7 @@
   },
   {
     "slug": "hwa",
-    "title": "Note: Hot-Wire Anemometry (HWA)",
+    "title": "Hot-Wire Anemometry (HWA)",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",
@@ -19,7 +19,7 @@
   },
   {
     "slug": "ldv",
-    "title": "Note: Laser Doppler Velocimetry",
+    "title": "Laser Doppler Velocimetry",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",
@@ -28,7 +28,7 @@
   },
   {
     "slug": "pressure",
-    "title": "Note: Pressure Taps and Surface Pressure Measurements",
+    "title": "Pressure Taps and Surface Pressure Measurements",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",
@@ -37,7 +37,7 @@
   },
   {
     "slug": "ffid",
-    "title": "Note: Tracer Gas Methods and Fast Flame Ionisation Detection",
+    "title": "Tracer Gas Methods and Fast Flame Ionisation Detection",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",
@@ -46,7 +46,7 @@
   },
   {
     "slug": "sonic",
-    "title": "Note: Ultrasonic Anemometry",
+    "title": "Ultrasonic Anemometry",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",
@@ -55,7 +55,7 @@
   },
   {
     "slug": "lidar",
-    "title": "Note: Doppler Wind LiDAR",
+    "title": "Doppler Wind LiDAR",
     "author": "Haoran Du",
     "date": "2026-12-19",
     "category": "Research note",

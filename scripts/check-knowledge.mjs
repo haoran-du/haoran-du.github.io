@@ -9,10 +9,10 @@ if (!data.nodes.length) {
   assert(!blog.includes('href="note-'));
   const posts = JSON.parse(await readFile(new URL('../site/posts.json', import.meta.url),'utf8'));
   const notes = posts.filter(post => post.category === 'Research note');
-  assert.equal(blog.includes('No research notes are currently available.'), !notes.length);
+  assert(!blog.includes('id="graph-explorer"'));
   for (const note of notes) {
-    assert(note.title.startsWith('Note: '));
-    assert(blog.includes(`href="blog-${note.slug}.html"`));
+    assert(!/^note:/i.test(note.title));
+    assert.equal(blog.split(`href="blog-${note.slug}.html"`).length, 2);
     const html = await readFile(new URL(`../blog-${note.slug}.html`, import.meta.url),'utf8');
     assert(html.includes(`Updated <time datetime="${note.date}">`));
   }
